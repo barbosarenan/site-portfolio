@@ -1,4 +1,5 @@
 ---
+import SumarioCase from "../../components/SumarioCase.astro";
 import Base from "../../layouts/Base.astro";
 import { artigosSeoSchema } from "../../dados/perfil";
 ---
@@ -10,6 +11,7 @@ import { artigosSeoSchema } from "../../dados/perfil";
       <p class="introducao">Acompanhamento e otimização contínua dos artigos do blog de uma empresa B2B. Cada artigo responde por uma palavra-chave prioritária, e o trabalho cobre SEO, GEO e AEO.</p>
       <dl class="ficha"><div><dt>Frentes</dt><dd>SEO · GEO · AEO · conteúdo</dd></div><div><dt>Papel</dt><dd>Acompanhamento, diagnóstico e otimização</dd></div><div><dt>Ritmo</dt><dd>Ciclo mensal, com reporte ao time de marketing</dd></div></dl>
     </header>
+    <SumarioCase itens={[["contexto", "Contexto"], ["acompanhamento", "Acompanhamento"], ["otimizacoes", "Otimizações"], ["metodo", "Método"]]} />
 
     <section class="env case-secao" id="contexto">
       <div class="secao-titulo"><span class="rotulo">01 · contexto</span><h2>Publicar o artigo é só o começo.</h2></div>

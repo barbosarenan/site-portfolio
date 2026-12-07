@@ -1,4 +1,5 @@
 ---
+import SumarioCase from "../../../components/SumarioCase.astro";
 import Base from "../../../layouts/Base.astro";
 import { perfil, idPessoa } from "../../../dados/perfil";
 
@@ -23,6 +24,7 @@ const caseSchema = {
       <p class="introducao">Redesign of the WordPress website of a B2B technology and data analytics company. I led the project on my own, from content structure to theme code.</p>
       <dl class="ficha"><div><dt>Scope</dt><dd>Web · SEO · content</dd></div><div><dt>Role</dt><dd>Sole lead, from content to code</dd></div><div><dt>Timeline</dt><dd>One month, in four weekly phases</dd></div></dl>
     </header>
+    <SumarioCase idioma="en" itens={[["contexto", "Context"], ["estrutura", "Structure"], ["implementacao", "Implementation"], ["metodo", "Process"]]} />
 
     <section class="env case-secao" id="contexto">
       <div class="secao-titulo"><span class="rotulo">01 · context</span><h2>The positioning changed and the website had to follow.</h2></div>

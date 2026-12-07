@@ -43,9 +43,16 @@ const listaEstruturada = {
     <p class="resumo">Métodos e notas sobre SEO, planejamento de conteúdo e uso de IA no marketing, escritos a partir da prática e com as fontes indicadas no fim de cada texto.</p>
   </section>
 
-  <section class="env secao">
-    <div class="artigos-grade">
-      {artigos.map((a, i) => <ArtigoCard artigo={a} nivel="h2" ordem={i} prioridade={i < 2} />)}
+  <section class="env secao editorial-section" aria-labelledby="leituras-iniciais">
+    <h2 id="leituras-iniciais">Para começar</h2>
+    <div class="artigos-grade artigos-destaque">
+      {artigos.slice(0, 2).map((a, i) => <ArtigoCard artigo={a} nivel="h3" ordem={i} prioridade={true} />)}
     </div>
+  </section>
+  <section class="env secao editorial-section" aria-labelledby="mais-leituras">
+    <h2 id="mais-leituras">Mais artigos</h2>
+    <ul class="leitura-rapida artigos-indice">
+      {artigos.slice(2).map((a) => <li><a href={"/artigos/" + a.id + "/"}><div><strong>{a.data.titulo}</strong><p>{a.data.resumo}</p></div><span aria-hidden="true">↗</span></a></li>)}
+    </ul>
   </section>
 </Base>

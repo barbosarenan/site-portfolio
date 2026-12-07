@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css";
 import { perfil, idPessoa, idSite } from "../dados/perfil";
-import { getCollection } from "astro:content";
 import { textos, paresDePaginas } from "../i18n";
 
 const {
@@ -117,9 +116,6 @@ const noTrilha = trilha.length > 1 ? [{
 const grafo = { "@context": "https://schema.org", "@graph": [pessoa, website, pagina, ...noTrilha, ...schema] };
 
 // ---------- Rodapé ----------
-const recentes = (await getCollection(idioma === "en" ? "articles" : "artigos", ({ data }) => !data.rascunho))
-  .sort((a, b) => b.data.data - a.data.data)
-  .slice(0, 3);
 const ano = new Date().getFullYear();
 ---
 <!doctype html>
@@ -169,7 +165,7 @@ const ano = new Date().getFullYear();
     )}
     {tipo === "article" && <meta property="article:author" content={new URL(idioma === "en" ? "/en/about/" : "/sobre/", site).href} />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=rb" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={perfil.nome + " · artigos"} href="/rss.xml" />
 
@@ -247,13 +243,6 @@ const ano = new Date().getFullYear();
               {t.linksRodape.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
             </ul>
           </nav>
-
-          <div class="rodape-coluna">
-            <p class="rodape-titulo">{t.artigosRecentes}</p>
-            <ul>
-              {recentes.map((a) => <li><a href={t.artigosBase + a.id + "/"}>{a.data.titulo}</a></li>)}
-            </ul>
-          </div>
 
           <div class="rodape-coluna">
             <p class="rodape-titulo">{t.contato}</p>

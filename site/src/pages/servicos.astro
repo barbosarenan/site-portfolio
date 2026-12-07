@@ -5,7 +5,7 @@ import { perfil, idPessoa } from "../dados/perfil";
 const grupos = [
   {
     "rotulo": "Sites e busca",
-    "titulo": "Sites e SEO, GEO e AEO",
+    "titulo": "Sites e visibilidade na busca",
     "itens": [
       {
         "titulo": "Criação de site",
@@ -74,10 +74,11 @@ const catalogo = {
 const assunto = "Projeto freelance";
 ---
 <Base titulo="Serviços freelance: sites, SEO e edição de vídeo · Renan Barbosa" descricao="Freelance de criação de sites, SEO, GEO e AEO e edição de vídeo: cortes verticais, YouTube e vídeos institucionais. Orçamento por e-mail." tituloCurto="Serviços" schema={[catalogo]}>
-  <section class="env abertura">
+  <section class="env abertura abertura-servicos">
     <span class="rotulo status">Aceitando projetos freelance</span>
-    <h1>Sites, SEO e edição de vídeo, como freelancer.</h1>
+    <h1>Sites, SEO e edição de vídeo.</h1>
     <p class="resumo">Atendo projetos pontuais e contínuos. Você me conta o que precisa, o prazo e onde o material vai ser publicado, e eu respondo com escopo e orçamento.</p>
+    <a class="botao" href={"mailto:" + perfil.email + "?subject=" + encodeURIComponent(assunto)}>Pedir orçamento por e-mail</a>
   </section>
 
   {grupos.map((g, n) => (
@@ -85,7 +86,7 @@ const assunto = "Projeto freelance";
       <div class="section-head">
         <div><span class="rotulo">{"0" + (n + 1) + " · " + g.rotulo}</span><h2>{g.titulo}</h2></div>
       </div>
-      <div class="cards-grid three">
+      <div class="cards-grid three lista-servicos">
         {g.itens.map((s) => (
           <article class="project-card">
             <h3>{s.titulo}</h3>
@@ -106,13 +107,12 @@ const assunto = "Projeto freelance";
 
   <section class="env secao">
     <div class="section-head">
-      <div><span class="rotulo">03 · Como funciona</span><h2>Do primeiro e-mail ao início do trabalho</h2></div>
+      <div><span class="rotulo">03 · Como funciona</span><h2>Como funciona a contratação</h2></div>
     </div>
     <ol class="passos">
       <li><strong>Você me conta o projeto</strong>Por e-mail: o que precisa, o prazo e exemplos de referência.</li>
       <li><strong>Eu respondo com uma proposta</strong>Escopo, prazo e orçamento.</li>
       <li><strong>Começamos</strong>Com tudo combinado, o trabalho começa.</li>
     </ol>
-    <a class="botao" href={"mailto:" + perfil.email + "?subject=" + encodeURIComponent(assunto)}>Pedir orçamento por e-mail</a>
   </section>
 </Base>

@@ -1,4 +1,5 @@
 ---
+import SumarioCase from "../../../components/SumarioCase.astro";
 import Base from "../../../layouts/Base.astro";
 import { perfil, idPessoa } from "../../../dados/perfil";
 
@@ -22,6 +23,7 @@ const caseSchema = {
       <p class="introducao">Ongoing tracking and optimization of the blog articles of a B2B company. Each article is responsible for one priority keyword, and the work covers SEO, GEO and AEO.</p>
       <dl class="ficha"><div><dt>Scope</dt><dd>SEO · GEO · AEO · content</dd></div><div><dt>Role</dt><dd>Tracking, diagnosis and optimization</dd></div><div><dt>Cadence</dt><dd>Monthly cycle, reported to the marketing team</dd></div></dl>
     </header>
+    <SumarioCase idioma="en" itens={[["context", "Context"], ["tracking", "Tracking"], ["optimizations", "Optimizations"], ["method", "Method"]]} />
 
     <section class="env case-secao" id="context">
       <div class="secao-titulo"><span class="rotulo">01 · context</span><h2>Publishing the article is only the start.</h2></div>

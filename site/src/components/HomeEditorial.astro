@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import FiguraJornada from "./FiguraJornada.astro";
+import CasesBento from "./CasesBento.astro";
+import { getCollection } from "astro:content";
+import { perfil } from "../dados/perfil";
+
+const { idioma = "pt" } = Astro.props;
+const en = idioma === "en";
+const projetos = en ? "/en/projects/" : "/projetos/";
+const artigos = en ? "/en/articles/" : "/artigos/";
+const servicos = en ? "/en/services/" : "/servicos/";
+const destaques = en ? ["search-console-content-ideas", "audit-before-publishing"] : ["pauta-search-console", "auditoria-antes-de-publicar"];
+const publicados = await getCollection(en ? "articles" : "artigos", ({ data }) => !data.rascunho);
+const leituras = destaques.flatMap((id) => publicados.filter((artigo) => artigo.id === id));
+---
+<Base idioma={idioma} titulo={perfil.nome + (en ? " · SEO, content and applied AI" : " · SEO, conteúdo e IA aplicada")}
+  descricao={en ? "Renan Barbosa, marketing analyst in Campinas, Brazil. WordPress, technical SEO, B2B content and AI-assisted analysis." : "Renan Barbosa, analista de marketing em Campinas. WordPress, SEO técnico, conteúdo B2B e IA aplicada à análise."}>
+  <div class="portfolio-home">
+    <section class="env editorial-hero" aria-labelledby="home-titulo">
+      <div class="hero-copy">
+        <p class="rotulo">{en ? "Marketing analyst · Campinas, Brazil" : "Analista de marketing · Campinas, SP"}</p>
+        <h1 id="home-titulo">{en ? "Technical SEO and" : "SEO técnico e"} <em>{en ? "B2B content." : "conteúdo B2B."}</em></h1>
+        <p>{en ? "I build and redesign WordPress sites and use search data and AI to guide content decisions." : "Crio e reestruturo sites em WordPress e uso dados de busca e IA para orientar decisões de conteúdo."}</p>
+        <div class="acoes">
+          <a class="botao" href="#trabalhos">{en ? "See my work" : "Ver trabalhos"}</a>
+          <a class="text-link" href={servicos}>{en ? "Freelance services" : "Serviços freelance"}</a>
+        </div>
+      </div>
+      <FiguraJornada idioma={idioma} />
+    </section>
+
+    <section class="env secao editorial-section" id="trabalhos" aria-labelledby="home-projetos">
+      <div class="section-head">
+        <h2 id="home-projetos">{en ? "Selected work" : "Trabalhos selecionados"}</h2>
+        <a class="text-link" href={projetos}>{en ? "All projects" : "Todos os projetos"}</a>
+      </div>
+      <CasesBento idioma={idioma} />
+    </section>
+
+    <section class="env secao editorial-section" id="artigos" aria-labelledby="home-artigos">
+      <div class="section-head">
+        <h2 id="home-artigos">{en ? "Notes and methods" : "Notas e métodos"}</h2>
+        <a class="text-link" href={artigos}>{en ? "All articles" : "Todos os artigos"}</a>
+      </div>
+      <ul class="leitura-rapida">
+        {leituras.map((artigo) => (
+          <li><a href={artigos + artigo.id + "/"}><span>{artigo.data.titulo}</span><span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

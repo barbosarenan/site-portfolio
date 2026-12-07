@@ -1,0 +1,9 @@
+---
+interface Props { itens: Array<[string, string]>; idioma?: "pt" | "en"; }
+const { itens, idioma = "pt" } = Astro.props;
+const nome = idioma === "en" ? "In this case study" : "Neste case";
+---
+<nav class="env sumario-editorial" aria-label={nome}>
+  <p class="rotulo">{nome}</p>
+  <ul>{itens.map(([id, texto]) => <li><a href={"#" + id}>{texto}</a></li>)}</ul>
+</nav>

@@ -1,6 +1,6 @@
 ---
+import SumarioCase from "../../../components/SumarioCase.astro";
 import Base from "../../../layouts/Base.astro";
-import Chamada from "../../../components/Chamada.astro";
 import { siteInstitucionalSchema } from "../../../dados/perfil";
 ---
 <Base titulo="Redesign de site institucional B2B · Renan Barbosa" descricao="Case profissional de redesign de um site institucional em WordPress: estrutura de conteúdo, tema próprio, SEO técnico e performance, sem dados da empresa." tituloCurto="Site institucional B2B" schema={[siteInstitucionalSchema]}>
@@ -11,6 +11,7 @@ import { siteInstitucionalSchema } from "../../../dados/perfil";
       <p class="introducao">Redesign do site WordPress de uma empresa B2B de tecnologia e análise de dados. Conduzi o projeto sozinho, da estrutura do conteúdo ao código do tema.</p>
       <dl class="ficha"><div><dt>Frentes</dt><dd>Web · SEO · conteúdo</dd></div><div><dt>Papel</dt><dd>Condução individual, do conteúdo ao código</dd></div><div><dt>Prazo</dt><dd>Um mês, em quatro fases semanais</dd></div></dl>
     </header>
+    <SumarioCase itens={[["contexto", "Contexto"], ["estrutura", "Estrutura"], ["implementacao", "Implementação"], ["metodo", "Método"]]} />
 
     <section class="env case-secao" id="contexto">
       <div class="secao-titulo"><span class="rotulo">01 · contexto</span><h2>O posicionamento mudou e o site precisava acompanhar.</h2></div>
@@ -32,7 +33,6 @@ import { siteInstitucionalSchema } from "../../../dados/perfil";
       <div class="texto"><p>O cronograma foi dividido em quatro fases semanais. As mudanças passavam por um ambiente de homologação antes de chegar ao site publicado.</p><div class="nota"><strong>Sem resultados atribuídos</strong><p>Este case descreve escopo, decisões e responsabilidade. Números de tráfego e dados internos da empresa ficam fora, por regra deste portfólio.</p></div></div>
     </section>
   </article>
-  <Chamada />
 </Base>
 
 <style>

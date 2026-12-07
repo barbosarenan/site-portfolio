@@ -858,3 +858,87 @@ article .case-secao.env { padding-block: 56px; }
   .abertura-figura { grid-template-columns: 1fr; gap: 28px; }
   .abertura-figura .figura { max-width: 240px; }
 }
+
+/* Editorial hierarchy: original ink, paper, typography and figures. */
+:root { --ritmo: clamp(34px, 4.8vw, 60px); }
+.portfolio-home .editorial-hero { padding-block: clamp(36px, 6vw, 80px); gap: clamp(26px, 5vw, 72px); }
+.js .portfolio-home .hero-copy { opacity: 1; }
+.portfolio-home .hero-copy { gap: 14px; }
+.portfolio-home .hero-copy > p:not(.rotulo) { max-width: 47ch; }
+.portfolio-home .hero-copy > .rotulo { font-size: .76rem; margin: 0 0 12px; }
+.portfolio-home .hero-copy h1 { max-width: 17ch; margin-bottom: 16px; }
+.portfolio-home .hero-copy h1 em { display: block; color: #9A5A34; }
+.portfolio-home .hero-copy .acoes { gap: 8px 20px; align-items: center; }
+.portfolio-home .hero-copy .acoes .text-link,
+.editorial-section .section-head .text-link { font-size: .875rem; }
+.portfolio-home .fig-jornada { width: 100%; max-width: 400px; margin: 0; justify-self: center; }
+.portfolio-home .editorial-section { border-top: 1px solid var(--linha-suave); }
+.editorial-section .section-head { margin-bottom: clamp(12px, 2vw, 24px); }
+.editorial-section > h2 { margin-bottom: 18px; }
+.editorial-section .section-head :is(h2,p) { margin-block: 0; }
+.editorial-section .section-head .rotulo { margin-bottom: 6px; }
+.editorial-section .bento-card.destaque { box-shadow: none; }
+.editorial-section .bento-card:hover { box-shadow: 3px 3px 0 var(--orange); }
+.editorial-section .bento-visual { height: clamp(125px, 16vw, 174px); }
+.editorial-section .bento-corpo { padding: clamp(16px, 2.2vw, 26px); }
+.editorial-section .artigos-destaque { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 860px; gap: clamp(14px, 3vw, 28px); }
+.editorial-section .artigos-destaque .artigo-card:first-child { grid-column: auto; }
+.leitura-rapida { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha-suave); }
+.leitura-rapida li { border-bottom: 1px solid var(--linha-suave); }
+.leitura-rapida a {
+ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center;
+ min-height: 48px; padding: 12px 2px; text-decoration: none;
+}
+.leitura-rapida a:is(:hover,:focus-visible) span:first-child,
+.leitura-rapida a:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+.leitura-rapida a > span:last-child { font-family: var(--mono); }
+.leitura-rapida a > span:first-child, .leitura-rapida strong { font-weight: 600; }
+.leitura-rapida p { max-width: 62ch; color: var(--suave); font-size: .94rem; margin: 4px 0 0; }
+.indice-projetos { gap: clamp(20px, 4vw, 54px); }
+.indice-projetos figure { justify-self: center; max-width: 300px; }
+.abertura-servicos .botao { margin-top: 4px; }
+.servicos-grupo .lista-servicos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.servicos-grupo .lista-servicos .project-card {
+ display: grid; grid-template-columns: minmax(145px, .8fr) minmax(0, 1.35fr) minmax(0,.55fr);
+ align-items: baseline; gap: 8px clamp(12px, 2.7vw, 36px); padding: 15px 2px; border: 0;
+ border-top: 1px solid var(--linha-suave); border-radius: 0; background: transparent; box-shadow: none;
+}
+.servicos-grupo .lista-servicos :is(h3,p,.servico-entrega) { margin: 0; }
+.servicos-grupo .lista-servicos h3 { font-size: clamp(1.12rem,1.7vw,1.35rem); }
+.servicos-grupo .lista-servicos .servico-entrega { justify-self: start; background: transparent; }
+.sumario-editorial { border-block: 1px solid var(--linha-suave); padding-block: 8px; display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; }
+.sumario-editorial > p { margin: 0; }
+.sumario-editorial ul { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0; margin: 0; list-style: none; }
+.sumario-editorial a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+article .case-secao.env { grid-template-columns: minmax(0, 1fr); gap: 14px; width: min(calc(100% - 48px), 760px); padding-block: var(--ritmo); }
+article .case-secao .secao-titulo { text-align: left; }
+article .case-secao .secao-titulo h2 { text-wrap: pretty; }
+article .case-secao .secao-titulo .rotulo { margin-bottom: 6px; }
+article .case-secao .texto { max-width: 68ch; }
+article .case-secao .nota { border-left: 0; border-top: 1px solid var(--linha-suave); padding: 12px 0 0; margin: 16px 0 0; }
+article .case-secao:last-child { border-bottom: 0; }
+.prosa { line-height: 1.7; }
+.prosa p { text-wrap: pretty; }
+.rodape-grade { grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr) minmax(0,.85fr); gap: clamp(16px,4vw,38px); }
+.rodape .convite { padding-block: clamp(25px,4.5vw,52px); }
+.rodape .convite h2 { font-size: clamp(1.7rem,4vw,2.7rem); }
+.rodape .convite-email { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+ .portfolio-home .editorial-hero { grid-template-columns: minmax(0, 1fr); padding-block: 30px 24px; gap: 18px; }
+ .portfolio-home .fig-jornada { max-width: 225px; justify-self: start; }
+ .editorial-section .section-head { gap: 2px; }
+ .editorial-section .artigos-destaque { grid-template-columns: minmax(0,1fr); }
+ .indice-projetos figure { max-width: 205px; }
+ .servicos-grupo .lista-servicos .project-card { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+ article .case-secao.env { width: calc(100% - 40px); gap: 10px; }
+ article .case-abertura .ficha { gap: 10px 13px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); margin-top: 22px; padding-top: 14px; }
+ .sumario-editorial { align-items: start; flex-direction: column; gap: 0; }
+ .rodape-grade { grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: 24px; }
+ .rodape-marca { grid-column: 1/-1; }
+}
+.editorial-timeline { grid-template-columns: minmax(155px, .65fr) minmax(0, 1.5fr); gap: clamp(18px, 5vw, 56px); }
+.editorial-timeline .linha-tempo { max-width: 64ch; }
+.lab-hero { gap: clamp(20px, 5vw, 64px); padding-block: clamp(32px, 6vw, 64px) clamp(24px, 4vw, 48px); }
+@media (max-width: 760px) {
+ .editorial-timeline { grid-template-columns: minmax(0, 1fr); }
+}

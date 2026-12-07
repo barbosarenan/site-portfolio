@@ -70,10 +70,11 @@ const catalogo = {
 const assunto = "Freelance project";
 ---
 <Base idioma="en" titulo="Freelance services: websites, SEO and video editing · Renan Barbosa" descricao="Freelance website development, SEO, GEO and AEO, and video editing: vertical shorts, YouTube and company videos. Quotes by email." tituloCurto="Services" schema={[catalogo]}>
-  <section class="env abertura">
+  <section class="env abertura abertura-servicos">
     <span class="rotulo status">Open to freelance projects</span>
-    <h1>Websites, SEO and video editing, as a freelancer.</h1>
+    <h1>Websites, SEO and video editing.</h1>
     <p class="resumo">I take one-off and ongoing projects. Tell me what you need, the deadline and where the material will be published, and I will reply with a scope and a quote.</p>
+    <a class="botao" href={"mailto:" + perfil.email + "?subject=" + encodeURIComponent(assunto)}>Ask for a quote by email</a>
   </section>
 
   {grupos.map((g, n) => (
@@ -81,7 +82,7 @@ const assunto = "Freelance project";
       <div class="section-head">
         <div><span class="rotulo">{"0" + (n + 1) + " · " + g.rotulo}</span><h2>{g.titulo}</h2></div>
       </div>
-      <div class="cards-grid three">
+      <div class="cards-grid three lista-servicos">
         {g.itens.map((s) => (
           <article class="project-card">
             <h3>{s.titulo}</h3>
@@ -102,13 +103,12 @@ const assunto = "Freelance project";
 
   <section class="env secao">
     <div class="section-head">
-      <div><span class="rotulo">03 · How it works</span><h2>From the first email to getting started</h2></div>
+      <div><span class="rotulo">03 · How it works</span><h2>How we work together</h2></div>
     </div>
     <ol class="passos">
       <li><strong>You describe the project</strong>By email: what you need, the deadline and reference examples.</li>
       <li><strong>I reply with a proposal</strong>Scope, deadline and quote.</li>
       <li><strong>We get started</strong>Once everything is agreed, the work begins.</li>
     </ol>
-    <a class="botao" href={"mailto:" + perfil.email + "?subject=" + encodeURIComponent(assunto)}>Ask for a quote by email</a>
   </section>
 </Base>

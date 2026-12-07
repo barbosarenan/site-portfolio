@@ -1,6 +1,6 @@
 ---
+import SumarioCase from "../../../components/SumarioCase.astro";
 import Base from "../../../layouts/Base.astro";
-import Chamada from "../../../components/Chamada.astro";
 import { diagnostico, arquitetura, versoes } from "../../../dados/compasso";
 import { compassoSchema } from "../../../dados/perfil";
 ---
@@ -13,12 +13,12 @@ import { compassoSchema } from "../../../dados/perfil";
       <div class="case-acoes"><a class="botao" href="/demonstracoes/compasso/depois/">Explorar a página</a><a class="botao vazado" href="#diagnostico">Ver o diagnóstico</a></div>
       <dl class="ficha"><div><dt>Frentes</dt><dd>SEO · conteúdo · web</dd></div><div><dt>Entrega</dt><dd>Diagnóstico + página demonstrativa</dd></div><div><dt>Natureza</dt><dd>Estudo autoral com apoio de IA</dd></div></dl>
     </header>
+    <SumarioCase itens={[["contexto", "Contexto"], ["diagnostico", "Diagnóstico"], ["arquitetura", "Arquitetura"], ["entrega", "Entrega"], ["validacao", "Validação"]]} />
 
     <div class="env comparacao" aria-label="Comparação da mensagem principal">
       <section class="versao original"><span class="mini-label">01 · ponto de partida simulado</span><h2>{versoes.antes.h1}</h2><p>Uma mensagem abrangente, sem indicar produto, público ou utilidade.</p><a href="/demonstracoes/compasso/antes/">Abrir a versão inicial&nbsp;<span aria-hidden="true">↗</span></a></section>
       <section class="versao proposta"><span class="mini-label">02 · proposta implementada</span><h2>{versoes.depois.h1}</h2><p>Categoria, público e funções explícitos. Um próximo passo que permite conhecer a proposta.</p><a href="/demonstracoes/compasso/depois/">Abrir a versão proposta&nbsp;<span aria-hidden="true">↗</span></a></section>
     </div>
-    <nav class="env sumario" aria-label="Seções do case"><a href="#contexto">Contexto</a><a href="#diagnostico">Diagnóstico</a><a href="#arquitetura">Arquitetura</a><a href="#entrega">Entrega</a><a href="#validacao">Validação</a></nav>
 
     <section class="env case-secao" id="contexto">
       <div class="secao-titulo"><span class="rotulo">01 · contexto</span><h2>O visitante precisava entender o que estava sendo oferecido.</h2></div>
@@ -45,7 +45,6 @@ import { compassoSchema } from "../../../dados/perfil";
       <div class="texto"><ul class="validacao-lista"><li><strong>Coerência:</strong> título, abertura e seções descrevem a mesma proposta de produto.</li><li><strong>Navegação:</strong> a ação principal leva à agenda ilustrativa e os links internos conectam as seções.</li><li><strong>Estrutura:</strong> HTML estático, hierarquia de títulos e perguntas expansíveis com controles nativos.</li><li><strong>Limites:</strong> demonstrações identificadas como fictícias, com diretiva de não indexação e fora do sitemap.</li></ul><div class="nota"><strong>Entrega construída, sem resultados de negócio atribuídos.</strong><p>Este estudo não apresenta ganhos de tráfego, conversão ou posicionamento. Esses efeitos exigiriam um produto real, uma base de comparação e acompanhamento após a publicação.</p></div><h3>O próximo passo em um projeto real</h3><p>Validar a linguagem com o público, pesquisar consultas e concorrentes e instrumentar o caminho entre visita e pedido de demonstração. Essas observações ajudariam a revisar o conteúdo e decidir se a arquitetura precisa crescer.</p></div>
     </section>
   </article>
-  <Chamada />
 </Base>
 
 <style>
