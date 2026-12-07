@@ -1,0 +1,52 @@
+{
+  "home": {
+    "pt": {
+      "title": "Sites, SEO e edição de vídeo · Renan Barbosa",
+      "description": "Portfólio profissional de Renan Barbosa, analista de marketing com atuação em SEO técnico, WordPress, conteúdo B2B e edição de vídeo."
+    },
+    "paths": [
+      "/",
+      "/en/"
+    ]
+  },
+  "web": {
+    "pt": {
+      "title": "Redesign de um site B2B · Renan Barbosa",
+      "description": "A empresa mudou de posicionamento. Reorganizei a home e transformei a nova estrutura de conteúdo em um tema WordPress."
+    },
+    "paths": [
+      "/projetos/site-institucional/",
+      "/en/projects/institutional-website/"
+    ]
+  },
+  "seo": {
+    "pt": {
+      "title": "O que atualizar em cerca de 20 artigos B2B · Renan Barbosa",
+      "description": "Organizei o acompanhamento mensal para decidir quais artigos revisar e quais deixar como estavam, em vez de atualizar tudo por rotina."
+    },
+    "paths": [
+      "/projetos/artigos-seo-geo/",
+      "/en/projects/seo-geo-articles/"
+    ]
+  },
+  "video": {
+    "pt": {
+      "title": "Da gravação ao YouTube · Renan Barbosa",
+      "description": "Case profissional de Renan Barbosa sobre gravação, edição, publicação de episódios e Shorts e otimização de um canal corporativo no YouTube."
+    },
+    "paths": [
+      "/projetos/producao-videos-youtube/",
+      "/en/projects/youtube-video-production/"
+    ]
+  },
+  "career": {
+    "pt": {
+      "title": "Trajetória · Renan Barbosa",
+      "description": "Experiência, formação e trabalho de Renan Barbosa em marketing, SEO e web."
+    },
+    "paths": [
+      "/sobre/",
+      "/en/about/"
+    ]
+  }
+}

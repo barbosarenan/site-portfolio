@@ -11,7 +11,7 @@ export const perfil = {
   descricaoSite:
     "Renan Barbosa é analista de marketing em Campinas, SP, e trabalha com SEO técnico, conteúdo B2B e IA aplicada ao marketing.",
   // Foto de perfil usada no Sobre e no schema Person.
-  foto: "/sobre/renan-barbosa.jpg",
+  foto: "/portfolio/renan.webp",
   // Instituições de formação (schema alumniOf).
   formacao: ["ETEC", "Universidade Paulista (UNIP)", "PUC-Campinas", "PUCPR"],
   site: "https://barbosarenan.com.br",

@@ -116,4 +116,5 @@ export const paresDePaginas: Record<string, string> = {
   "/sobre/": "/en/about/",
   "/servicos/": "/en/services/",
   "/projetos/artigos-seo-geo/": "/en/projects/seo-geo-articles/",
+  "/projetos/producao-videos-youtube/": "/en/projects/youtube-video-production/",
 };

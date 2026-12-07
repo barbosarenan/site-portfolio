@@ -1,0 +1,181 @@
+---
+import { perfil, idPessoa, idSite } from "../dados/perfil";
+import { textos, paresDePaginas } from "../i18n";
+
+const {
+  titulo,
+  descricao,
+  tipo = "website",
+  imagem: imagemInformada,
+  dataPublicacao,
+  dataModificacao,
+  // Schema da página: WebPage, CollectionPage, ProfilePage...
+  tipoPagina = "WebPage",
+  // Nós extras de schema.org que a página quer somar ao grafo (BlogPosting, CreativeWork...).
+  schema = [],
+  // Trilha: por padrão é montada a partir da URL. "tituloCurto" nomeia o último item.
+  tituloCurto,
+  migalhas,
+  semMigalhas = false,
+  // Páginas que não devem aparecer nos buscadores (404, páginas sem links).
+  semIndexar = false,
+  // Idioma da página ("pt" ou "en") e endereço da mesma página no outro idioma, quando existe.
+  idioma = "pt",
+  alternativa,
+} = Astro.props;
+
+const t = textos[idioma];
+// Imagem de compartilhamento padrão no idioma da página (JPEG leve; o og.png antigo fica só para links já em cache).
+const imagem = imagemInformada ?? (idioma === "en" ? "/og-en.jpg" : "/og.jpg");
+const outroIdioma = idioma === "pt" ? "en" : "pt";
+
+const site = Astro.site ?? new URL(perfil.site);
+const canonica = new URL(Astro.url.pathname, site);
+const desc = descricao ?? perfil.descricaoSite;
+const imagemAbsoluta = new URL(imagem, site).href;
+const tipoImagem = imagem.endsWith(".svg") ? "image/svg+xml" : imagem.endsWith(".jpg") || imagem.endsWith(".jpeg") ? "image/jpeg" : "image/png";
+
+const rotas = t.rotas;
+
+const aqui = Astro.url.pathname;
+const estaAtiva = (href) => (href === t.inicio ? aqui === t.inicio : aqui.startsWith(href));
+
+// ---------- Versões em outro idioma (seletor e hreflang) ----------
+const invertidos = Object.fromEntries(Object.entries(paresDePaginas).map(([pt, en]) => [en, pt]));
+const aquiComBarra = aqui.endsWith("/") ? aqui : aqui + "/";
+const parAutomatico = idioma === "pt" ? paresDePaginas[aquiComBarra] : invertidos[aquiComBarra];
+const urlAlternativa = alternativa ?? parAutomatico;
+const hrefPt = idioma === "pt" ? aquiComBarra : urlAlternativa;
+const hrefEn = idioma === "en" ? aquiComBarra : urlAlternativa;
+// Sem par, o seletor leva para a página inicial do outro idioma, mas sem hreflang.
+const destinoSeletor = urlAlternativa ?? textos[outroIdioma].inicio;
+
+// ---------- Trilha de navegação (breadcrumbs) ----------
+const nomes = t.nomesTrilha;
+function montarTrilha() {
+  let partes = aqui.split("/").filter(Boolean);
+  if (idioma === "en") partes = partes.slice(1);
+  if (partes.length === 0) return [];
+  const itens = [{ nome: t.nomeInicio, href: t.inicio }];
+  let caminho = t.inicio;
+  partes.forEach((parte, i) => {
+    caminho += parte + "/";
+    const ultimo = i === partes.length - 1;
+    itens.push({ nome: ultimo ? (tituloCurto ?? titulo.split(" · ")[0]) : (nomes[parte] ?? parte), href: caminho });
+  });
+  return itens;
+}
+const trilha = semMigalhas ? [] : (migalhas ?? montarTrilha());
+
+// ---------- Dados estruturados: um único grafo por página ----------
+const pessoa = {
+  "@type": "Person",
+  "@id": idPessoa,
+  name: perfil.nome,
+  url: site.href,
+  jobTitle: t.cargo,
+  description: t.descricaoSite,
+  image: { "@type": "ImageObject", url: new URL(perfil.foto, site).href, width: 640, height: 640 },
+  email: "mailto:" + perfil.email,
+  alumniOf: perfil.formacao.map((f) => ({ "@type": "EducationalOrganization", name: f })),
+  address: { "@type": "PostalAddress", addressLocality: "Campinas", addressRegion: "SP", addressCountry: "BR" },
+  knowsAbout: perfil.conhecimentos,
+  sameAs: [perfil.linkedin, perfil.github, perfil.instagram],
+};
+const website = {
+  "@type": "WebSite",
+  "@id": idSite,
+  url: site.href,
+  name: perfil.nome,
+  description: textos.pt.descricaoSite,
+  inLanguage: ["pt-BR", "en"],
+  author: { "@id": idPessoa },
+  publisher: { "@id": idPessoa },
+};
+const idTrilha = canonica.href + "#trilha";
+const pagina = {
+  "@type": tipoPagina,
+  "@id": canonica.href + "#pagina",
+  url: canonica.href,
+  name: titulo,
+  description: desc,
+  inLanguage: t.lang,
+  isPartOf: { "@id": idSite },
+  primaryImageOfPage: { "@type": "ImageObject", url: imagemAbsoluta, width: 1200, height: 630 },
+  ...(tipoPagina === "ProfilePage" ? { mainEntity: { "@id": idPessoa } } : { about: { "@id": idPessoa } }),
+  ...(trilha.length > 1 ? { breadcrumb: { "@id": idTrilha } } : {}),
+  ...(dataPublicacao ? { datePublished: dataPublicacao } : {}),
+  ...(dataModificacao ? { dateModified: dataModificacao } : {}),
+};
+const noTrilha = trilha.length > 1 ? [{
+  "@type": "BreadcrumbList",
+  "@id": idTrilha,
+  itemListElement: trilha.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nome, item: new URL(m.href, site).href })),
+}] : [];
+const grafo = { "@context": "https://schema.org", "@graph": [pessoa, website, pagina, ...noTrilha, ...schema] };
+
+// ---------- Rodapé ----------
+const ano = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/inter-700.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/roboto-mono-400.woff" as="font" type="font/woff" crossorigin />
+
+    <title>{titulo}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={perfil.nome} />
+    <meta name="robots" content={semIndexar ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <link rel="canonical" href={canonica} />
+
+    <meta property="og:site_name" content={perfil.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content={t.ogLocale} />
+    {urlAlternativa && <meta property="og:locale:alternate" content={textos[outroIdioma].ogLocale} />}
+    {hrefPt && hrefEn && <link rel="alternate" hreflang="pt-BR" href={new URL(hrefPt, site).href} />}
+    {hrefPt && hrefEn && <link rel="alternate" hreflang="en" href={new URL(hrefEn, site).href} />}
+    {hrefPt && hrefEn && <link rel="alternate" hreflang="x-default" href={new URL(hrefPt, site).href} />}
+    <meta property="og:image" content={imagemAbsoluta} />
+    <meta property="og:image:type" content={tipoImagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={imagemAbsoluta} />
+
+    {tipo === "article" && dataPublicacao && (
+      <meta property="article:published_time" content={dataPublicacao} />
+    )}
+    {tipo === "article" && dataModificacao && (
+      <meta property="article:modified_time" content={dataModificacao} />
+    )}
+    {tipo === "article" && <meta property="article:author" content={new URL(idioma === "en" ? "/en/about/" : "/sobre/", site).href} />}
+
+    <link rel="icon" href="/favicon.svg?v=rb" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={perfil.nome + " · artigos"} href="/rss.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(grafo)} />
+    <!-- Vercel Web Analytics: sem cookies; o script é servido pela própria Vercel depois que a análise é ativada no projeto. -->
+    <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+    <link rel="stylesheet" href="/portfolio/portfolio.css?v=1" />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

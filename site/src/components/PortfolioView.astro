@@ -1,0 +1,43 @@
+---
+import Portfolio from "../layouts/Portfolio.astro";
+import metadata from "../portfolio/metadata.json";
+import { idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../dados/perfil";
+
+const { page, idioma = "pt" } = Astro.props;
+const en = idioma === "en";
+const details = metadata[page];
+const english = {
+  home: ["SEO, websites and video editing", "Portfolio of Renan Barbosa, a marketing analyst working with technical SEO, WordPress, B2B content and video editing."],
+  web: ["Redesigning a B2B website", "A WordPress redesign case study covering content architecture, a new theme and technical SEO."],
+  seo: ["What to update across about 20 B2B articles", "How I use search data and AI visibility checks to prioritize updates to B2B articles."],
+  video: ["From recording to YouTube", "How I record, edit, publish and optimize videos for a corporate channel."],
+  career: ["About Renan Barbosa", "Experience, education, skills and tools used by marketing analyst Renan Barbosa."]
+};
+const title = en ? english[page][0] + (page === "career" ? "" : " · Renan Barbosa") : details.pt.title;
+const description = en ? english[page][1] : details.pt.description;
+const { paths } = details;
+const path = paths[Number(en)];
+const files = import.meta.glob("../portfolio/*.html", { eager: true, query: "?raw", import: "default" });
+const content = files["../portfolio/" + page + "-" + idioma + ".html"];
+if (!content) throw new Error("Missing portfolio page: " + page + "-" + idioma);
+const caseWork = page === "web" ? siteInstitucionalSchema : page === "seo" ? artigosSeoSchema : null;
+const isCase = ["web","seo","video"].includes(page);
+const schema = isCase ? [{
+  ...(caseWork ?? { "@type": "CreativeWork", author: { "@id": idPessoa } }),
+  "@id": new URL(path + "#case", Astro.site).href,
+  url: new URL(path, Astro.site).href,
+  name: en ? english[page][0] : (caseWork?.name ?? "Da gravação ao YouTube"),
+  description,
+  inLanguage: en ? "en" : "pt-BR",
+}] : [];
+const crumbs = isCase ? [
+  { nome: en ? "Home" : "Início", href: en ? "/en/" : "/" },
+  { nome: en ? "Projects" : "Projetos", href: en ? "/en/projects/" : "/projetos/" },
+  { nome: title.split(" · ")[0], href: path },
+] : undefined;
+---
+<Portfolio titulo={title} descricao={description} idioma={idioma}
+  alternativa={paths[Number(!en)]} tipoPagina={page === "career" ? "ProfilePage" : "WebPage"}
+  migalhas={crumbs} schema={schema}>
+  <Fragment set:html={content} />
+</Portfolio>
