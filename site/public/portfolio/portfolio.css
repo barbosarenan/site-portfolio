@@ -457,3 +457,19 @@ h3 {font-size:clamp(1.16rem,1.65vw,1.47rem);letter-spacing:-.028em;line-height:1
 .footer-inner>div a {white-space:nowrap}
 .footer-inner>div a[hreflang] {font:600 .875rem/1.4 var(--font)}
 @media(max-width:420px){ .footer-inner>div {column-gap:14px} }
+
+/* Transitions.dev Texts reveal, adapted to reveal content once on entry.
+   https://transitions.dev/transitions/texts-reveal/ */
+@media (prefers-reduced-motion: no-preference) {
+  .rb-revealed:not(:focus-within) {
+    animation: rb-in-view 440ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes rb-in-view {
+    from { translate: 0 8px; opacity: .72; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  @media (min-width: 641px) {
+    :is(.work-grid,.service-grid,.detail-grid,.skills-mosaic) > .rb-revealed:nth-child(even) {animation-delay: 40ms}
+    :is(.work-grid,.service-grid,.skills-mosaic) > .rb-revealed:nth-child(3) {animation-delay: 80ms}
+  }
+}
