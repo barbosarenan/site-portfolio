@@ -164,6 +164,7 @@ const ano = new Date().getFullYear();
     )}
     {tipo === "article" && <meta property="article:author" content={new URL(idioma === "en" ? "/en/about/" : "/sobre/", site).href} />}
 
+    <link rel="icon" href="/favicon-rb.png" type="image/png" sizes="64x64" />
     <link rel="icon" href="/favicon.svg?v=rb" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={perfil.nome + " · artigos"} href="/rss.xml" />
