@@ -221,43 +221,19 @@ const ano = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="rodape">
+    <footer class="rodape rodape-essencial">
       <div class="env">
-        <div class="convite" id="contato">
-          <div>
-            <h2>{t.convite} <em>{t.conviteDestaque}</em></h2>
-            <p>{t.freela}{aqui !== t.servicosHref && <>{" "}<a class="convite-servicos" href={t.servicosHref}>{t.verServicos}&nbsp;<span aria-hidden="true">↗</span></a></>}</p>
-          </div>
-          <a class="convite-email" href={"mailto:" + perfil.email}>{perfil.email}</a>
+        <div id="contato" class="rodape-contato">
+          <h2>{idioma === "en" ? "Let’s talk." : "Vamos conversar?"}</h2>
+          <a class="rodape-email" href={"mailto:" + perfil.email}>{perfil.email}</a>
         </div>
-
-        <div class="rodape-grade">
-          <div class="rodape-marca">
-            <span class="assinatura"><span class="selo" aria-hidden="true">RB</span> {perfil.nome}</span>
-            <p>{t.rodapeDescricao} {idioma === "en" ? "Campinas, Brazil" : perfil.local}.</p>
-          </div>
-
-          <nav class="rodape-coluna" aria-label={t.paginasSite}>
-            <p class="rodape-titulo">{t.navegacao}</p>
-            <ul>
-              {t.linksRodape.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
-            </ul>
-          </nav>
-
-          <div class="rodape-coluna">
-            <p class="rodape-titulo">{t.contato}</p>
-            <ul>
-              <li><a href={"mailto:" + perfil.email}>{t.email}</a></li>
-              <li><a href={perfil.linkedin} rel="me noopener">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a></li>
-              <li><a href={perfil.github} rel="me noopener">GitHub&nbsp;<span aria-hidden="true">↗</span></a></li>
-              {idioma === "pt" && <li><a href="/rss.xml">{t.rss}</a></li>}
-            </ul>
-          </div>
-        </div>
-
-        <div class="rodape-base">
-          <span>© {ano} {perfil.nome}</span>
-          <a href="#topo">{t.voltarTopo}&nbsp;<span aria-hidden="true">↑</span></a>
+        <div class="rodape-fecho">
+          <small>© {ano} {perfil.nome}</small>
+          <ul class="rodape-links" aria-label={idioma === "en" ? "Profiles and article feed" : "Perfis e feed de artigos"}>
+            <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
+            <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
+            {idioma === "pt" && <li><a href="/rss.xml" aria-label={t.rss}>RSS</a></li>}
+          </ul>
         </div>
       </div>
     </footer>
