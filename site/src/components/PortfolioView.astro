@@ -1,5 +1,6 @@
 ---
 import Portfolio from "../layouts/Portfolio.astro";
+import RelatedWork from "./RelatedWork.astro";
 import metadata from "../portfolio/metadata.json";
 import { idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../dados/perfil";
 
@@ -22,6 +23,8 @@ const content = files["../portfolio/" + page + "-" + idioma + ".html"];
 if (!content) throw new Error("Missing portfolio page: " + page + "-" + idioma);
 const caseWork = page === "web" ? siteInstitucionalSchema : page === "seo" ? artigosSeoSchema : null;
 const isCase = ["web","seo","video"].includes(page);
+const [beforeRelated, afterRelated] = content.split("<!-- related-work -->");
+if (isCase && afterRelated === undefined) throw new Error("Missing related-work slot on " + page);
 const schema = isCase ? [{
   ...(caseWork ?? { "@type": "CreativeWork", author: { "@id": idPessoa } }),
   "@id": new URL(path + "#case", Astro.site).href,
@@ -39,5 +42,7 @@ const crumbs = isCase ? [
 <Portfolio titulo={title} descricao={description} idioma={idioma}
   alternativa={paths[Number(!en)]} tipoPagina={page === "career" ? "ProfilePage" : "WebPage"}
   migalhas={crumbs} schema={schema}>
-  <Fragment set:html={content} />
+  <Fragment set:html={beforeRelated} />
+  {isCase && <RelatedWork current={page} idioma={idioma} />}
+  {isCase && <Fragment set:html={afterRelated} />}
 </Portfolio>
