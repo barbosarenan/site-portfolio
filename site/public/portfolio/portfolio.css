@@ -479,3 +479,38 @@ h3 {font-size:clamp(1.16rem,1.65vw,1.47rem);letter-spacing:-.028em;line-height:1
     :is(.work-grid,.service-grid,.skills-mosaic) > .rb-revealed:nth-child(3) {animation-delay: 80ms}
   }
 }
+
+/* Header utilities stay grouped with Contact, above the navigation on mobile. */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;justify-self:end}
+.header-lang,.site-theme-toggle{
+  display:inline-grid;place-items:center;flex:none;width:44px;height:44px;
+  border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);
+  text-decoration:none;font:600 .82rem/1 var(--font);padding:0;
+}
+.site-theme-toggle[hidden]{display:none}
+.header-lang:is(:hover,:focus-visible),.site-theme-toggle:is(:hover,:focus-visible){background:var(--sage);border-color:var(--primary)}
+.site-theme-toggle .theme-sun,[data-theme="dark"] .site-theme-toggle .theme-moon{display:none}
+[data-theme="dark"] .site-theme-toggle .theme-sun{display:block}
+@media(max-width:760px){.header-actions{grid-column:2;grid-row:1}}
+@media(max-width:380px){.header .mark>span{display:none}.header-actions{gap:5px}}
+@media(forced-colors:active){.header-lang,.site-theme-toggle{border-color:ButtonText}}
+
+/* Dark palette keeps the same green and copper accents, with distinct reading surfaces. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#151d18;--card:#202d24;--ink:#e7eee4;--muted:#c0d1c3;
+  --line:#465b4c;--primary:#afd9bb;--deep:#23372a;--accent:#e4a481;
+  --sage:#2d4033;--mint:#33493a;--scroll-thumb:#719780;--scroll-track:#151d18;
+}
+[data-theme="dark"] .case-hero{background:var(--card)}
+[data-theme="dark"] :is(.badge,.pills li,.career-teaser .label,.edit-labels){color:var(--ink)}
+[data-theme="dark"] :is(.button,.hero .button-white){background:var(--primary);color:var(--page)}
+[data-theme="dark"] :is(.button,.hero .button-white):hover{background:#c5ead0;color:var(--page)}
+[data-theme="dark"] :is(.button-light,.hero .button-ghost){background:var(--card);color:var(--ink);border-color:var(--primary)}
+[data-theme="dark"] :is(.button-light,.hero .button-ghost):hover{background:var(--sage);color:var(--ink)}
+[data-theme="dark"] .contact{background:var(--deep);color:var(--ink);border:1px solid var(--line)}
+[data-theme="dark"] :is(.art-web,.art-search,.art-video){background:var(--sage);border-color:var(--line)}
+[data-theme="dark"] .art-search{color:#214b35}
+[data-theme="dark"] .edit-preview{border-color:var(--line)}
+[data-theme="dark"] .career-portrait{border-color:#749081}
+[data-theme="dark"] .related :is(.related-card:hover,.related-card:focus-visible) .related-arrow{color:var(--page)}

@@ -1,6 +1,7 @@
 ---
 import Portfolio from "../layouts/Portfolio.astro";
 import RelatedWork from "./RelatedWork.astro";
+import PortfolioHeader from "./PortfolioHeader.astro";
 import metadata from "../portfolio/metadata.json";
 import { idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../dados/perfil";
 
@@ -42,6 +43,7 @@ const crumbs = isCase ? [
 <Portfolio titulo={title} descricao={description} idioma={idioma}
   alternativa={paths[Number(!en)]} tipoPagina={page === "career" ? "ProfilePage" : "WebPage"}
   migalhas={crumbs} schema={schema}>
+  <PortfolioHeader idioma={idioma} alternative={paths[Number(!en)]} current={page} />
   <Fragment set:html={beforeRelated} />
   {isCase && <RelatedWork current={page} idioma={idioma} />}
   {isCase && <Fragment set:html={afterRelated} />}

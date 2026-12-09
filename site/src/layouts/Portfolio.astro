@@ -1,4 +1,5 @@
 ---
+import ThemeHead from "../components/ThemeHead.astro";
 import { perfil, idPessoa, idSite } from "../dados/perfil";
 import { textos, paresDePaginas } from "../i18n";
 
@@ -122,8 +123,9 @@ const ano = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F4F1EA" />
+    <ThemeHead />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="/fonts/inter-700.woff" as="font" type="font/woff" crossorigin />
@@ -173,7 +175,7 @@ const ano = new Date().getFullYear();
     <!-- Vercel Web Analytics: sem cookies; o script é servido pela própria Vercel depois que a análise é ativada no projeto. -->
     <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script is:inline defer src="/_vercel/insights/script.js"></script>
-    <link rel="stylesheet" href="/portfolio/portfolio.css?v=3" />
+    <link rel="stylesheet" href="/portfolio/portfolio.css?v=4" />
   </head>
 
   <body>

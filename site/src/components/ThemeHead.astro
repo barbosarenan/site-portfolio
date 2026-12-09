@@ -1,0 +1,37 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const key = "rb-portfolio-theme";
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    let preferred;
+    try { preferred = localStorage.getItem(key); } catch {}
+    if (preferred !== "light" && preferred !== "dark") preferred = null;
+    const paint = () => {
+      const dark = (preferred ?? (system.matches ? "dark" : "light")) === "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#151d18" : "#F4F1EA");
+      for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+        button.setAttribute("aria-pressed", String(dark));
+        button.title = dark ? button.dataset.lightTitle : button.dataset.darkTitle;
+      }
+    };
+    paint();
+    system.addEventListener("change", paint);
+    addEventListener("storage", event => {
+      if (event.key !== key && event.key !== null) return;
+      preferred = event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
+      paint();
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          preferred = root.dataset.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem(key, preferred); } catch {}
+          paint();
+        });
+      });
+      paint();
+    }, { once: true });
+  })();
+</script>

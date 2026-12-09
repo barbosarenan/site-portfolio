@@ -1,4 +1,6 @@
 ---
+import ThemeHead from "../components/ThemeHead.astro";
+import ThemeButton from "../components/ThemeButton.astro";
 import "../styles/global.css";
 import { perfil, idPessoa, idSite } from "../dados/perfil";
 import { textos, paresDePaginas } from "../i18n";
@@ -123,8 +125,9 @@ const ano = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F4F1EA" />
+    <ThemeHead />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="/fonts/inter-700.woff" as="font" type="font/woff" crossorigin />
@@ -197,10 +200,13 @@ const ano = new Date().getFullYear();
               {r.texto}
             </a>
           ))}
-          <a class="seletor-idioma" href={destinoSeletor} hreflang={textos[outroIdioma].lang} lang={textos[outroIdioma].lang} aria-label={t.idioma + ": " + (outroIdioma === "en" ? "English" : "Português")}>
-            <span class:list={{ ativo: idioma === "pt" }}>PT</span><span class:list={{ ativo: idioma === "en" }}>EN</span>
-          </a>
-          <a class="nav-cta" href="#contato">{t.faleComigo}</a>
+          <div class="legacy-header-actions">
+            <a class="seletor-idioma" href={destinoSeletor} hreflang={textos[outroIdioma].lang} lang={textos[outroIdioma].lang} aria-label={t.idioma + ": " + (outroIdioma === "en" ? "English" : "Português")}>
+              <span class:list={{ ativo: idioma === "pt" }}>PT</span><span class:list={{ ativo: idioma === "en" }}>EN</span>
+            </a>
+            <ThemeButton idioma={idioma} />
+            <a class="nav-cta" href="#contato">{t.faleComigo}</a>
+          </div>
         </nav>
       </div>
     </header>

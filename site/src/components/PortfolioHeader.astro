@@ -1,0 +1,28 @@
+---
+import ThemeButton from "./ThemeButton.astro";
+
+const { idioma, alternative, current } = Astro.props;
+const en = idioma === "en";
+const home = en ? "/en/" : "/";
+const about = en ? "/en/about/" : "/sobre/";
+const nextLang = en ? "pt-BR" : "en";
+const switchLabel = en ? "Ver esta página em português" : "View this page in English";
+---
+<a class="skip" href="#conteudo">{en ? "Skip to content" : "Pular para o conteúdo"}</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a href={home} class="mark" aria-label={en ? "Renan Barbosa, home" : "Renan Barbosa, início"}>
+      <img src="/portfolio/rb.svg" alt="" width="42" height="42"><span>Renan Barbosa</span>
+    </a>
+    <nav aria-label={en ? "Main navigation" : "Navegação principal"}>
+      <a href={home + "#trabalhos"}>{en ? "Projects" : "Trabalhos"}</a>
+      <a href={home + "#servicos"}>{en ? "Services" : "Serviços"}</a>
+      <a href={about} aria-current={current === "career" ? "page" : undefined}>{en ? "About" : "Trajetória"}</a>
+    </nav>
+    <div class="header-actions">
+      <a href={alternative} class="header-lang" hreflang={nextLang} lang={nextLang} aria-label={switchLabel} title={switchLabel}>{en ? "PT" : "EN"}</a>
+      <ThemeButton idioma={idioma} />
+      <a href="#contato" class="nav-contact">{en ? "Contact" : "Contato"}</a>
+    </div>
+  </div>
+</header>
