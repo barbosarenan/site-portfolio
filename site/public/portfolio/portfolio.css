@@ -208,11 +208,11 @@ h3{font-size:clamp(1.25rem,2.55vw,1.8rem)}
   html::-webkit-scrollbar-thumb:hover {background:var(--primary)}
  }
 
- body {cursor:url("/portfolio/cursor-default.svg") 3 3, default}
+ body {cursor:var(--rb-cursor, url("/portfolio/cursor-default.svg") 3 3), default}
  :is(h1,h2,h3,p,li,blockquote,input,textarea,[contenteditable="true"]) {cursor:text}
  :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"])),
  :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"])) * {
-  cursor:url("/portfolio/cursor-click.svg") 10 3, pointer;
+  cursor:var(--rb-cursor-link, url("/portfolio/cursor-click.svg") 10 3), pointer;
  }
 }
 
@@ -495,22 +495,40 @@ h3 {font-size:clamp(1.16rem,1.65vw,1.47rem);letter-spacing:-.028em;line-height:1
 @media(max-width:380px){.header .mark>span{display:none}.header-actions{gap:5px}}
 @media(forced-colors:active){.header-lang,.site-theme-toggle{border-color:ButtonText}}
 
-/* Dark palette keeps the same green and copper accents, with distinct reading surfaces. */
+
+/* Dark mode: graphite for reading, a sage/copper accent, and distinct project art. */
 html[data-theme="dark"]{
   color-scheme:dark;
-  --page:#151d18;--card:#202d24;--ink:#e7eee4;--muted:#c0d1c3;
-  --line:#465b4c;--primary:#afd9bb;--deep:#23372a;--accent:#e4a481;
-  --sage:#2d4033;--mint:#33493a;--scroll-thumb:#719780;--scroll-track:#151d18;
+  --page:#1b1a18;--card:#282622;--ink:#f3ece1;--muted:#d3c8b9;
+  --line:#5d564d;--primary:#b5d8bf;--deep:#382c25;--accent:#e8ae88;
+  --sage:#34463a;--mint:#37342e;
+  --chip-warm:#4e352b;--chip-warm-ink:#f8d8c2;--chip-neutral:#3b3b42;
+  --scroll-thumb:#d8c9b3;--scroll-track:#38342e;--scroll-hover:#f3e7d6;
+  --rb-cursor:url("/portfolio/cursor-default-dark.svg") 3 3;
+  --rb-cursor-link:url("/portfolio/cursor-click-dark.svg") 10 3;
 }
 [data-theme="dark"] .case-hero{background:var(--card)}
 [data-theme="dark"] :is(.badge,.pills li,.career-teaser .label,.edit-labels){color:var(--ink)}
-[data-theme="dark"] :is(.button,.hero .button-white){background:var(--primary);color:var(--page)}
-[data-theme="dark"] :is(.button,.hero .button-white):hover{background:#c5ead0;color:var(--page)}
-[data-theme="dark"] :is(.button-light,.hero .button-ghost){background:var(--card);color:var(--ink);border-color:var(--primary)}
-[data-theme="dark"] :is(.button-light,.hero .button-ghost):hover{background:var(--sage);color:var(--ink)}
-[data-theme="dark"] .contact{background:var(--deep);color:var(--ink);border:1px solid var(--line)}
-[data-theme="dark"] :is(.art-web,.art-search,.art-video){background:var(--sage);border-color:var(--line)}
-[data-theme="dark"] .art-search{color:#214b35}
+[data-theme="dark"] .skills-cluster--c .pills li{background:var(--chip-warm);color:var(--chip-warm-ink)}
+[data-theme="dark"] .tools-row .pills li{background:var(--chip-neutral);color:var(--ink)}
+[data-theme="dark"] :is(.button,.hero .button-white){background:var(--accent);color:var(--page)}
+[data-theme="dark"] :is(.button,.hero .button-white):hover{background:#f2c5a7;color:var(--page)}
+[data-theme="dark"] :is(.button-light,.hero .button-ghost){background:var(--card);color:var(--ink);border-color:#9e9281}
+[data-theme="dark"] :is(.button-light,.hero .button-ghost):hover{background:var(--mint);color:var(--ink)}
+[data-theme="dark"] .contact{background:var(--deep);color:var(--ink);border:1px solid #795c4b}
+[data-theme="dark"] .art-web{background:#303e34}
+[data-theme="dark"] .art-search{background:#343541;color:var(--ink)}
+[data-theme="dark"] .art-video{background:#423229}
+[data-theme="dark"] :is(.window,.query,.signal){background:var(--card);border-color:#777064}
+[data-theme="dark"] .window-bar{background:#37352f;border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .wire-lower{color:var(--ink)}
+[data-theme="dark"] .wire-lower span{background:#3a3b35}
+[data-theme="dark"] .signal-action{background:#4b4460;color:#f0e7fb}
+[data-theme="dark"] .signal-action i{background:#cdb9ee}
 [data-theme="dark"] .edit-preview{border-color:var(--line)}
-[data-theme="dark"] .career-portrait{border-color:#749081}
+[data-theme="dark"] .edit-screen{background:#664838;color:var(--ink)}
+[data-theme="dark"] .career-portrait{border-color:#958575;background:#544438}
 [data-theme="dark"] .related :is(.related-card:hover,.related-card:focus-visible) .related-arrow{color:var(--page)}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  html[data-theme="dark"]::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover)}
+}

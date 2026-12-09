@@ -990,13 +990,23 @@ article .case-secao:last-child { border-bottom: 0; }
 }
 html[data-theme="dark"]{
  color-scheme:dark;
- --bg:#151d18;--surface:#202d24;--surface-2:#2d4033;--card:#202d24;
- --text:#e7eee4;--dark:#23372a;--muted:#c0d1c3;--faint:#adbdaf;
- --line:#465b4c;--line-strong:#719780;--accent:#afd9bb;
- --accent-soft:#2d4033;--on-accent:#151d18;--orange:#e4a481;
- --linha-suave:#465b4c;
+ --bg:#1b1a18;--surface:#282622;--surface-2:#37342e;--card:#282622;
+ --text:#f3ece1;--dark:#382c25;--muted:#d3c8b9;--faint:#c4b7a7;
+ --line:#5d564d;--line-strong:#a29380;--accent:#b5d8bf;
+ --accent-soft:#34463a;--on-accent:#1b1a18;--orange:#e8ae88;
+ --linha-suave:#5d564d;
 }
 [data-theme="dark"] :is(.rodape,.rodape a,.rodape a:hover,.github-card,.sobre-faixa,.selo){color:var(--text)}
 [data-theme="dark"] .cabecalho nav a.nav-cta{color:var(--text);border:1px solid var(--line);box-shadow:none}
 [data-theme="dark"] .cabecalho nav a.nav-cta:hover{color:var(--text)}
 [data-theme="dark"] :is(.convite-email,.repos a){color:var(--text)}
+
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+ html[data-theme="dark"]{scrollbar-color:#d8c9b3 #38342e}
+ [data-theme="dark"] body{cursor:url("/portfolio/cursor-default-dark.svg") 3 3,default}
+ [data-theme="dark"] :is(h1,h2,h3,p,li,blockquote,input,textarea,[contenteditable="true"]){cursor:text}
+ [data-theme="dark"] :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"])),
+ [data-theme="dark"] :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"])) * {
+   cursor:url("/portfolio/cursor-click-dark.svg") 10 3,pointer
+ }
+}
