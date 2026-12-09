@@ -26,6 +26,7 @@
       document.querySelectorAll("[data-theme-toggle]").forEach(button => {
         button.hidden = false;
         button.addEventListener("click", () => {
+          button.dataset.themeInteracted = "";
           preferred = root.dataset.theme === "dark" ? "light" : "dark";
           try { localStorage.setItem(key, preferred); } catch {}
           paint();

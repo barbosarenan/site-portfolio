@@ -980,9 +980,8 @@ article .case-secao:last-child { border-bottom: 0; }
 /* Theme control for secondary pages, paired with language and contact. */
 .legacy-header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .site-theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
-.site-theme-toggle[hidden],.site-theme-toggle .theme-sun,[data-theme="dark"] .site-theme-toggle .theme-moon{display:none}
+.site-theme-toggle[hidden]{display:none}
 .site-theme-toggle:is(:hover,:focus-visible){background:var(--surface-2)}
-[data-theme="dark"] .site-theme-toggle .theme-sun{display:block}
 .cabecalho .legacy-header-actions .seletor-idioma{min-height:44px}
 @media(max-width:760px){
  .cabecalho nav.menu-ready.aberto .legacy-header-actions{margin-top:10px}

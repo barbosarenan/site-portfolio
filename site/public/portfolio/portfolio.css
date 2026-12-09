@@ -489,8 +489,6 @@ h3 {font-size:clamp(1.16rem,1.65vw,1.47rem);letter-spacing:-.028em;line-height:1
 }
 .site-theme-toggle[hidden]{display:none}
 .header-lang:is(:hover,:focus-visible),.site-theme-toggle:is(:hover,:focus-visible){background:var(--sage);border-color:var(--primary)}
-.site-theme-toggle .theme-sun,[data-theme="dark"] .site-theme-toggle .theme-moon{display:none}
-[data-theme="dark"] .site-theme-toggle .theme-sun{display:block}
 @media(max-width:760px){.header-actions{grid-column:2;grid-row:1}}
 @media(max-width:380px){.header .mark>span{display:none}.header-actions{gap:5px}}
 @media(forced-colors:active){.header-lang,.site-theme-toggle{border-color:ButtonText}}
@@ -531,4 +529,22 @@ html[data-theme="dark"]{
 [data-theme="dark"] .related :is(.related-card:hover,.related-card:focus-visible) .related-arrow{color:var(--page)}
 @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
   html[data-theme="dark"]::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover)}
+}
+
+/* Edge Light (Bencho) inspired the warm accent, not the moving spotlight or tilt. */
+@supports (mask-composite:exclude) {
+  @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+    .work-card{position:relative}
+    .work-card::after{
+      content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+      padding:2px;border-radius:inherit;opacity:0;
+      background:linear-gradient(142deg,transparent 35%,color-mix(in srgb,var(--accent) 72%,transparent) 64%,transparent 90%);
+      mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+      mask-composite:exclude;
+    }
+    .work-card:is(:hover,:focus-within)::after{opacity:1}
+    @media(prefers-reduced-motion:no-preference){
+      .work-card::after{transition:opacity 180ms ease-out}
+    }
+  }
 }
