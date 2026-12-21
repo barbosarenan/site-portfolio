@@ -1,6 +1,5 @@
 ---
 import ThemeHead from "../components/ThemeHead.astro";
-import ThemeButton from "../components/ThemeButton.astro";
 import "../styles/global.css";
 import { perfil, idPessoa, idSite } from "../dados/perfil";
 import { textos, paresDePaginas } from "../i18n";
@@ -125,7 +124,7 @@ const ano = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#F4F1EA" />
     <ThemeHead />
     <script is:inline>document.documentElement.classList.add("js");</script>
@@ -204,7 +203,6 @@ const ano = new Date().getFullYear();
             <a class="seletor-idioma" href={destinoSeletor} hreflang={textos[outroIdioma].lang} lang={textos[outroIdioma].lang} aria-label={t.idioma + ": " + (outroIdioma === "en" ? "English" : "Português")}>
               <span class:list={{ ativo: idioma === "pt" }}>PT</span><span class:list={{ ativo: idioma === "en" }}>EN</span>
             </a>
-            <ThemeButton idioma={idioma} />
             <a class="nav-cta" href="#contato">{t.faleComigo}</a>
           </div>
         </nav>
