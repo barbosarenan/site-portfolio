@@ -30,7 +30,7 @@ const related = (Object.keys(work) as (keyof typeof work)[]).filter(key => key !
   <ul class="related-grid" role="list">
     {related.map(key => (
       <li>
-        <a class="related-card" href={metadata[key].paths[Number(en)]} aria-labelledby={`related-title-${key}`}>
+        <a class="related-card" href={metadata[key].paths[Number(en)]}>
           <span class="related-category">{work[key].category}</span>
           <h3 id={`related-title-${key}`}>{work[key].title}</h3>
           <p>{work[key].summary}</p>
