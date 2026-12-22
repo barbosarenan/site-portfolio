@@ -1,0 +1,17 @@
+---
+const { idioma = "pt", alternative } = Astro.props;
+const en = idioma === "en";
+const links = en
+  ? [["Projects", "/en/projects/"], ["Services", "/en/services/"], ["About", "/en/about/"]]
+  : [["Projetos", "/projetos/"], ["Serviços", "/servicos/"], ["Trajetória", "/sobre/"]];
+const lang = en ? "pt-BR" : "en";
+---
+<footer class="footer"><div class="wrap footer-inner">
+  <p>Renan Barbosa <span aria-hidden="true">·</span> Campinas, SP</p>
+  <div>
+    {links.map(([nome, href]) => <a href={href}>{nome}</a>)}
+    <a href="https://www.linkedin.com/in/barbosa-renan/" rel="me">LinkedIn</a>
+    <a href="https://github.com/barbosarenan" rel="me">GitHub</a>
+    <a href={alternative} lang={lang} hreflang={lang}>{en ? "PT" : "EN"}<span class="sr-only">{en ? ": ler em português" : ": read in English"}</span></a>
+  </div>
+</div></footer>

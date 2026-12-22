@@ -1,5 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
+import Moldura from "../Moldura.astro";
 import { perfil, idPessoa } from "../../dados/perfil";
 import { servicos } from "../../dados/servicos";
 const { idioma = "pt" } = Astro.props;
@@ -14,26 +14,25 @@ const catalogo = {
   })),
 };
 ---
-<Base idioma={idioma} titulo={c.titulo} descricao={c.descricao} tituloCurto={c.curto} schema={[catalogo]} contato={c.contato}>
-  <header class="moldura abre">
+<Moldura atual="services" idioma={idioma} titulo={c.titulo} descricao={c.descricao} tituloCurto={c.curto} schema={[catalogo]} contato={c.contato}>
+  <header class="wrap abre">
     <h1>{c.h1}</h1>
-    <p class="abertura-texto"><strong>{c.aberto}</strong> {c.abertura}</p>
-    <a class="botao" href={`mailto:${perfil.email}?subject=${encodeURIComponent(c.assunto)}`}>{c.pedir}</a>
+    <p><strong>{c.aberto}</strong> {c.abertura}</p>
+    <a class="button" href={`mailto:${perfil.email}?subject=${encodeURIComponent(c.assunto)}`}>{c.pedir}</a>
   </header>
 
   {c.grupos.map((g) => (
-    <section class="moldura secao">
-      <h2>{g.titulo}</h2>
-      <ul class="linhas" role="list">
-        {g.itens.map((s) => <li><h3>{s.titulo}</h3><p>{s.texto}</p><span class="fim detalhe">{s.entrega}</span></li>)}
-      </ul>
-      {g.nota && <p class="apoio">{g.nota}</p>}
-      <div class="provas"><span class="apoio">{c.exemplos}</span>{g.provas.map((p) => <a class="link" href={p.href}>{p.texto}</a>)}</div>
+    <section class="wrap section">
+      <header class="section-intro"><h2>{g.titulo}</h2>{g.nota && <p>{g.nota}</p>}</header>
+      <div class="detail-grid tres">
+        {g.itens.map((s) => <article><h3>{s.titulo}</h3><p>{s.texto}</p><ul class="pills" role="list"><li>{s.entrega}</li></ul></article>)}
+      </div>
+      <p class="provas"><span>{c.exemplos}</span>{g.provas.map((p) => <a class="quiet" href={p.href}>{p.texto}</a>)}</p>
     </section>
   ))}
 
-  <section class="moldura secao">
-    <h2>{c.como}</h2>
-    <ol class="etapas" role="list">{c.etapas.map((e) => <li><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ol>
+  <section class="wrap section" aria-labelledby="t-como">
+    <header class="section-intro"><h2 id="t-como">{c.como}</h2></header>
+    <ol class="como-grid tres" role="list">{c.etapas.map((e, i) => <li><span class="como-n" aria-hidden="true">{i + 1}</span><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ol>
   </section>
-</Base>
+</Moldura>

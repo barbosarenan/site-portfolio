@@ -1,6 +1,6 @@
 # Site do Renan Barbosa
 
-Portfólio pessoal em Astro, com geração estática, conteúdo em Markdown, sitemap, RSS, Open Graph e dados estruturados para artigos.
+Portfólio pessoal em Astro, com geração estática, sitemap, Open Graph e dados estruturados.
 
 ## Desenvolvimento
 
@@ -24,16 +24,15 @@ npm run preview
 
 ~~~
 site/
-  public/                 arquivos públicos, favicon e assets
+  public/portfolio/       sistema visual (portfolio.css, tokens no topo), ilustrações e scripts
   src/
-    components/           cabeçalho, rodapé, pranchas dos cases, figura do índice
-    components/paginas/   uma página por arquivo, em PT e EN (recebe idioma)
+    portfolio/            conteúdo da home, trajetória e cases, PT e EN
+    components/           PortfolioView (essas páginas), Moldura (Projetos, Serviços, 404), cabeçalho e rodapé
+    components/paginas/   Projetos e Serviços, PT e EN (recebe idioma)
     dados/perfil.ts       conteúdo profissional centralizado
-    dados/cases.ts        textos dos três cases, PT e EN
     dados/servicos.ts     textos da página de serviços, PT e EN
-    layouts/Base.astro    estrutura, metadata e navegação
+    layouts/Portfolio.astro  estrutura, metadata e dados estruturados
     pages/                rotas do site
-    styles/site.css       sistema visual (tokens no topo do arquivo)
   astro.config.mjs
   package.json
   package-lock.json

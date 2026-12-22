@@ -1,0 +1,25 @@
+---
+// Estrutura das páginas escritas em Astro (Projetos, Serviços e 404): cabeçalho, volta ao início, contato e rodapé.
+import Portfolio from "../layouts/Portfolio.astro";
+import PortfolioHeader from "./PortfolioHeader.astro";
+import PortfolioFooter from "./PortfolioFooter.astro";
+import { perfil } from "../dados/perfil";
+import { textos, paresDePaginas } from "../i18n";
+const { idioma = "pt", contato, volta = true, atual, ...pagina } = Astro.props;
+const en = idioma === "en";
+const aqui = Astro.url.pathname.replace(/\/?$/, "/");
+const pares = Object.entries(paresDePaginas);
+const alternativa = (en ? pares.find(([, e]) => e === aqui)?.[0] : paresDePaginas[aqui]) ?? textos[en ? "pt" : "en"].inicio;
+---
+<Portfolio idioma={idioma} {...pagina}>
+  <PortfolioHeader idioma={idioma} alternative={alternativa} current={atual} />
+  <main id="conteudo">
+    {volta && <nav class="wrap back back-inicio" aria-label={en ? "Back to home" : "Voltar ao início"}><a href={en ? "/en/" : "/"}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M6.5 9.5v10h11v-10M10 19.5v-5h4v5"/></svg><span>{en ? "Home" : "Início"}</span></a></nav>}
+    <slot />
+    {contato && <section class="wrap contact" id="contato" aria-labelledby="contato-titulo">
+      <div><p class="label">{en ? "Contact" : "Contato"}</p><h2 id="contato-titulo">{contato.titulo}</h2><p>{contato.texto}</p><p class="contact-mail">{perfil.email}</p></div>
+      <a class="button button-white" href={`mailto:${perfil.email}?subject=${encodeURIComponent(contato.assunto)}`}>{en ? "Send an email" : "Enviar e-mail"}</a>
+    </section>}
+  </main>
+  <PortfolioFooter idioma={idioma} alternative={alternativa} />
+</Portfolio>

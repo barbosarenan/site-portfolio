@@ -1,7 +1,7 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Obra from "../Obra.astro";
-import { ordemCases } from "../../dados/cases";
+import Moldura from "../Moldura.astro";
+import trabalhosPt from "../../portfolio/trabalhos-pt.html?raw";
+import trabalhosEn from "../../portfolio/trabalhos-en.html?raw";
 import { perfil, siteInstitucionalSchema, artigosSeoSchema } from "../../dados/perfil";
 const { idioma = "pt" } = Astro.props;
 const en = idioma === "en";
@@ -11,12 +11,14 @@ const c = en ? {
   curto: "Projects", h1: "SEO, content and web projects.",
   abertura: "Professional cases, with the context, decisions and my role in each.",
   cases: "Professional cases",
+  contato: { titulo: "Let’s talk?", texto: "For professional opportunities or projects, email me.", assunto: "Professional contact" },
 } : {
   titulo: "Projetos de SEO, conteúdo e web · " + perfil.nome,
   descricao: "Cases profissionais de Renan Barbosa em SEO, GEO, conteúdo e web.",
   curto: "Projetos", h1: "Projetos de SEO, conteúdo e web.",
   abertura: "Cases profissionais, com o contexto, as decisões e o meu papel em cada trabalho.",
   cases: "Cases profissionais",
+  contato: { titulo: "Vamos conversar?", texto: "Para oportunidades profissionais ou projetos, me escreva por e-mail.", assunto: "Contato profissional" },
 };
 const itens = en
   ? [{ "@id": perfil.site + "/en/projects/institutional-website/#case" }, { "@id": perfil.site + "/en/projects/seo-geo-articles/#case" }, { "@id": perfil.site + "/en/projects/youtube-video-production/#case" }]
@@ -26,10 +28,10 @@ const lista = {
   itemListElement: itens.map((i, n) => ({ "@type": "ListItem", position: n + 1, item: i })),
 };
 ---
-<Base idioma={idioma} titulo={c.titulo} descricao={c.descricao} tipoPagina="CollectionPage" tituloCurto={c.curto} schema={en ? [lista] : [siteInstitucionalSchema, artigosSeoSchema, lista]}>
-  <header class="moldura abre"><h1>{c.h1}</h1><p class="abertura-texto">{c.abertura}</p></header>
-  <section class="moldura secao" aria-labelledby="t-cases">
-    <h2 id="t-cases">{c.cases}</h2>
-    <ul class="obras" role="list">{ordemCases.map((k) => <Obra chave={k} idioma={idioma} />)}</ul>
+<Moldura atual="projects" idioma={idioma} titulo={c.titulo} descricao={c.descricao} tipoPagina="CollectionPage" tituloCurto={c.curto} schema={en ? [lista] : [siteInstitucionalSchema, artigosSeoSchema, lista]} contato={c.contato}>
+  <header class="wrap abre"><h1>{c.h1}</h1><p>{c.abertura}</p></header>
+  <section class="wrap section" aria-labelledby="t-cases">
+    <header class="section-intro"><h2 id="t-cases">{c.cases}</h2></header>
+    <Fragment set:html={en ? trabalhosEn : trabalhosPt} />
   </section>
-</Base>
+</Moldura>

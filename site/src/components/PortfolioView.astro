@@ -2,6 +2,7 @@
 import Portfolio from "../layouts/Portfolio.astro";
 import RelatedWork from "./RelatedWork.astro";
 import PortfolioHeader from "./PortfolioHeader.astro";
+import PortfolioFooter from "./PortfolioFooter.astro";
 import metadata from "../portfolio/metadata.json";
 import { idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../dados/perfil";
 
@@ -24,7 +25,10 @@ const content = files["../portfolio/" + page + "-" + idioma + ".html"];
 if (!content) throw new Error("Missing portfolio page: " + page + "-" + idioma);
 const caseWork = page === "web" ? siteInstitucionalSchema : page === "seo" ? artigosSeoSchema : null;
 const isCase = ["web","seo","video"].includes(page);
-const [beforeRelated, afterRelated] = content.split("<!-- related-work -->");
+// Os cards da home e da página de projetos vêm do mesmo arquivo.
+const works = files["../portfolio/trabalhos-" + idioma + ".html"];
+const [body, scripts = ""] = content.replace("<!-- trabalhos -->", () => works).split("<!-- rodape -->");
+const [beforeRelated, afterRelated] = body.split("<!-- related-work -->");
 if (isCase && afterRelated === undefined) throw new Error("Missing related-work slot on " + page);
 const schema = isCase ? [{
   ...(caseWork ?? { "@type": "CreativeWork", author: { "@id": idPessoa } }),
@@ -47,4 +51,6 @@ const crumbs = isCase ? [
   <Fragment set:html={beforeRelated} />
   {isCase && <RelatedWork current={page} idioma={idioma} />}
   {isCase && <Fragment set:html={afterRelated} />}
+  <PortfolioFooter idioma={idioma} alternative={paths[Number(!en)]} />
+  <Fragment set:html={scripts} />
 </Portfolio>

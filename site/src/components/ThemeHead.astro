@@ -1,45 +1,6 @@
----
-// Aplica o tema antes da primeira pintura. Sem escolha salva, o site segue o sistema.
-// A escolha só fica guardada quando é diferente do sistema; voltar ao tema do sistema apaga o registro.
----
+<!-- O site usa só o tema claro, independente da preferência do sistema.
+     Limpa a escolha antiga do botão de tema para ninguém ficar preso no escuro. -->
 <script is:inline>
-  (() => {
-    const root = document.documentElement;
-    const key = "rb-portfolio-theme";
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    const valid = value => value === "light" || value === "dark" ? value : null;
-    let preferred = null;
-    try { preferred = valid(localStorage.getItem(key)); } catch {}
-    const paint = () => {
-      const dark = (preferred ?? (system.matches ? "dark" : "light")) === "dark";
-      if (preferred) root.dataset.theme = preferred; else delete root.dataset.theme;
-      document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.content = dark ? "#13231a" : "#f1f2ea");
-      for (const button of document.querySelectorAll("[data-theme-toggle]")) {
-        button.setAttribute("aria-pressed", String(dark));
-        button.title = dark ? button.dataset.lightTitle : button.dataset.darkTitle;
-      }
-    };
-    root.classList.add("js");
-    paint();
-    system.addEventListener("change", paint);
-    addEventListener("storage", event => {
-      if (event.key !== key && event.key !== null) return;
-      preferred = valid(event.newValue);
-      paint();
-    });
-    document.addEventListener("DOMContentLoaded", () => {
-      for (const button of document.querySelectorAll("[data-theme-toggle]")) {
-        button.hidden = false;
-        button.addEventListener("click", () => {
-          const current = preferred ?? (system.matches ? "dark" : "light");
-          const target = current === "dark" ? "light" : "dark";
-          preferred = target === (system.matches ? "dark" : "light") ? null : target;
-          try { preferred ? localStorage.setItem(key, preferred) : localStorage.removeItem(key); } catch {}
-          const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (document.startViewTransition && !calm) document.startViewTransition(paint); else paint();
-        });
-      }
-      paint();
-    }, { once: true });
-  })();
+  document.documentElement.dataset.theme = "light";
+  try { localStorage.removeItem("rb-portfolio-theme"); } catch {}
 </script>

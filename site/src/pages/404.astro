@@ -1,17 +1,15 @@
 ---
-import Base from "../layouts/Base.astro";
+import Moldura from "../components/Moldura.astro";
 ---
-<Base titulo="Página não encontrada · Renan Barbosa" descricao="A página que você procurou não existe." semMigalhas semIndexar>
-  <section class="moldura perdido">
+<Moldura titulo="Página não encontrada · Renan Barbosa" descricao="A página que você procurou não existe." semMigalhas semIndexar volta={false}
+  contato={{ titulo: "Vamos conversar?", texto: "Para oportunidades profissionais ou projetos, me escreva por e-mail.", assunto: "Contato profissional" }}>
+  <section class="wrap hero3">
     <div>
       <h1>Essa página tomou outro caminho.</h1>
-      <p class="abertura-texto">O endereço não existe, mas o site continua por aqui.</p>
-      <div class="acoes"><a class="botao" href="/">Voltar para o início</a><a class="botao contorno" href="/projetos/">Ver projetos</a></div>
+      <p class="hero3-lead">O endereço não existe, mas o site continua por aqui.</p>
+      <div class="hero3-actions"><a class="button" href="/">Voltar para o início</a><a class="button button-light" href="/projetos/">Ver projetos</a></div>
     </div>
-    <svg viewBox="0 0 260 300" aria-hidden="true">
-      <path class="haste" d="M80 240C84 160 60 130 72 60" /><path class="haste" d="M80 240C90 170 130 160 126 96" />
-      <path class="haste" style="stroke:var(--cobre);stroke-width:3.5" d="M80 240C120 170 190 220 190 160S232 90 252 118" stroke-dasharray="7 9" />
-      <circle class="disco" cx="80" cy="240" r="52" /><circle class="disco" cx="72" cy="56" r="13" /><circle class="disco" cx="126" cy="94" r="9" />
-    </svg>
+    <div class="boil" aria-hidden="true"><svg id="boil" viewBox="0 0 420 360" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg></div>
   </section>
-</Base>
+  <script is:inline defer src="/portfolio/boil.js?v=1"></script>
+</Moldura>

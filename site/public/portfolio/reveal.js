@@ -2,7 +2,7 @@
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   if (preference.matches || !("IntersectionObserver" in window)) return;
   const targets = document.querySelectorAll(
-    ".work-card, .service-card, .detail-grid > article, .skills-group, .tools-panel, .career-teaser",
+    ".work-card, .como-grid > li, .detail-grid > article, .related-grid > li, .bento > article:not(.bento-soft)",
   );
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
