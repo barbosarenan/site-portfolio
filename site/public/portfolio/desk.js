@@ -12,6 +12,7 @@
 
   const fr = document.getElementById("desk-fr");
   const bar = desk.querySelector(".desk-bar");
+  const phone = matchMedia("(max-width: 760px)");
   let lastW = 0, lastH = 0;
   const draw = () => {
     const w = desk.clientWidth, h = desk.clientHeight;
@@ -19,12 +20,25 @@
     lastW = w; lastH = h;
     fr.setAttribute("viewBox", `0 0 ${w} ${h}`);
     const ly = bar.offsetTop + bar.offsetHeight + 8;
-    frames(fr, [
-      { p: rr(10, 10, w - 12, h - 12, 26), c: 1, f: "var(--shadow-ink)" },
-      { p: rr(2, 2, w - 12, h - 12, 26), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.6 },
-      { p: rr(16, 16, w - 40, h - 40, 16), c: 1, f: "url(#desk-wall)", s: "var(--line-strong)", w: 2 },
-      { p: [[16, ly], [w - 24, ly]], s: "var(--line-strong)", w: 2 },
-    ], 2.4, 60);
+    // No celular, o monitor vira um smartphone: botões laterais, câmera e barra de início.
+    if (phone.matches) {
+      const x = w / 2;
+      frames(fr, [
+        { p: rr(w - 13, 118, 9, 58, 3), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2 },
+        { p: rr(12, 12, w - 18, h - 14, 42), c: 1, f: "var(--shadow-ink)" },
+        { p: rr(4, 3, w - 14, h - 14, 42), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.6 },
+        { p: rr(14, 13, w - 34, h - 34, 32), c: 1, f: "url(#desk-wall)", s: "var(--line-strong)", w: 2 },
+        { p: rr(x - 36, 23, 66, 15, 7), c: 1, f: "var(--line-strong)" },
+        { p: [[x - 41, h - 31], [x + 35, h - 31]], s: "var(--line-strong)", w: 4 },
+      ], 1.8, 60);
+    } else {
+      frames(fr, [
+        { p: rr(10, 10, w - 12, h - 12, 26), c: 1, f: "var(--shadow-ink)" },
+        { p: rr(2, 2, w - 12, h - 12, 26), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.6 },
+        { p: rr(16, 16, w - 40, h - 40, 16), c: 1, f: "url(#desk-wall)", s: "var(--line-strong)", w: 2 },
+        { p: [[16, ly], [w - 24, ly]], s: "var(--line-strong)", w: 2 },
+      ], 2.4, 60);
+    }
     fr.insertAdjacentHTML("afterbegin", '<defs><linearGradient id="desk-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wall-1)"/><stop offset="1" stop-color="var(--wall-2)"/></linearGradient></defs>');
   };
   new ResizeObserver(draw).observe(desk);
