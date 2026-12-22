@@ -219,7 +219,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 
 /* Card: uma regra para todos. Mesmo canto, mesmo contorno, mesma sombra.
    O recuo interno tem dois tamanhos: --inset (cards em grade) e --inset-lg (cards de largura total). */
-:is(.hd2-in,.case-hero,.work-card,.related-card,.detail-grid>article,.como-grid>li,.bento-card,.bento-main,.svc,.tl3,.video-note,.contact){
+:is(.hd2-in,.case-hero,.work-card,.related-card,.detail-grid>article,.como-grid>li,.bento-card,.bento-main,.tl3,.video-note,.contact){
   border:var(--stroke) solid var(--line-strong);border-radius:var(--r-card);background:var(--card);box-shadow:var(--sh-card)}
 
 /* Contato: o único bloco verde da página */
@@ -352,18 +352,33 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .is-paused,.is-paused *{animation-play-state:paused!important}
 
 /* Home: serviços numa frase, dentro de um painel */
-.svc{margin-top:var(--s-sec);padding:var(--inset-lg)}
-.svc-mais{margin-top:var(--s-grid)}
-.svc-frase{max-width:24ch;margin:0;font:650 clamp(2rem,1.2rem + 3.6vw,4.2rem)/1.55 var(--display);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.svc{margin-top:var(--s-sec);text-align:center}
+.svc-mais{margin-top:var(--s-head)}
+.svc-frase{max-width:22ch;margin:0 auto;font:650 clamp(2rem,1.2rem + 3.6vw,4.2rem)/1.55 var(--display);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
 .svc-chip{display:inline-block;padding:0 .32em;border:var(--stroke) solid var(--line-strong);border-radius:var(--r-pill);box-shadow:var(--sh-control);line-height:1.15}
 .svc-junto{white-space:nowrap}   /* a pontuação não cai sozinha na outra linha */
 .svc-a{background:var(--card)}
 .svc-b{background:var(--accent);color:#10261B}
 .svc-c{background:var(--fill);color:var(--on-fill)}
-.svc-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-grid);margin:var(--s-head) 0 0}
-.svc-list li{padding-top:14px;border-top:var(--stroke) solid var(--line-strong);color:var(--muted);line-height:1.5}
-.svc-list b{display:block;margin-bottom:8px;color:var(--ink);font:700 var(--fs-h3)/1.2 var(--display);letter-spacing:-.025em}
-@media(max-width:700px){.svc-list{grid-template-columns:minmax(0,1fr)}}
+/* Serviços: ícone no traço da ilustração do topo, na cor da etiqueta correspondente da frase */
+.svc-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.6 * var(--s-grid));max-width:1040px;margin:clamp(28px,3.6vw,48px) auto 0}
+.svc-list h3{margin:14px 0 6px}
+.svc-list p{max-width:32ch;margin-inline:auto;color:var(--muted);line-height:1.5;text-wrap:pretty}
+.svc-ico{width:84px;height:84px;margin-inline:auto;overflow:visible;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;--t:var(--ink)}
+.svc-ico .h{fill:var(--shadow-ink)}
+.svc-ico .t{fill:var(--card);stroke:var(--line-strong)}
+.svc-ico .l{stroke:var(--t)}
+.svc-ico .g{stroke-width:3.6}
+.svc-ico .s{fill:var(--t);stroke:var(--t)}
+.svc-ico-b{--t:#10261B}.svc-ico-b .t{fill:var(--accent)}
+.svc-ico-c{--t:var(--on-fill)}.svc-ico-c .t{fill:var(--fill)}.svc-ico-c .q{stroke:var(--accent);stroke-width:3.4}
+@media(max-width:700px){
+  .svc-list{grid-template-columns:minmax(0,1fr);gap:20px;text-align:left}
+  .svc-list li{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px}
+  .svc-ico{grid-row:1/3;width:60px;height:60px;margin:0 0 0 -3px}
+  .svc-list h3{margin:0 0 3px}
+  .svc-list p{max-width:none;margin:0;font-size:.95rem;line-height:1.45}
+}
 
 /* Home: como eu trabalho */
 .como-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-grid)}
@@ -532,7 +547,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 /* Alto contraste: devolve bordas e foco ao sistema */
 @media(forced-colors:active){
   .hd2-bars i{background:ButtonText}
-  :is(.button,.hd2-cta,.work-card,.related-card,.contact,.case-hero,.tl3,.bento-main,.bento-card,.como-grid li,.detail-grid>article,.svc,.svc-chip){box-shadow:none;border-color:CanvasText}
+  :is(.button,.hd2-cta,.work-card,.related-card,.contact,.case-hero,.tl3,.bento-main,.bento-card,.como-grid li,.detail-grid>article,.svc-chip){box-shadow:none;border-color:CanvasText}
   .app{opacity:1!important}
 }
 
