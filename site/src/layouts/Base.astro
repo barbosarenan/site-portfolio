@@ -1,7 +1,8 @@
 ---
 import ThemeHead from "../components/ThemeHead.astro";
-import ThemeButton from "../components/ThemeButton.astro";
-import "../styles/global.css";
+import Cabecalho from "../components/Cabecalho.astro";
+import Rodape from "../components/Rodape.astro";
+import "../styles/site.css";
 import { perfil, idPessoa, idSite } from "../dados/perfil";
 import { textos, paresDePaginas } from "../i18n";
 
@@ -20,6 +21,8 @@ const {
   tituloCurto,
   migalhas,
   semMigalhas = false,
+  // Título, texto e assunto do bloco de contato (ver Rodape.astro).
+  contato,
   // Páginas que não devem aparecer nos buscadores (404, páginas sem links).
   semIndexar = false,
   // Idioma da página ("pt" ou "en") e endereço da mesma página no outro idioma, quando existe.
@@ -38,10 +41,7 @@ const desc = descricao ?? perfil.descricaoSite;
 const imagemAbsoluta = new URL(imagem, site).href;
 const tipoImagem = imagem.endsWith(".svg") ? "image/svg+xml" : imagem.endsWith(".jpg") || imagem.endsWith(".jpeg") ? "image/jpeg" : "image/png";
 
-const rotas = t.rotas;
-
 const aqui = Astro.url.pathname;
-const estaAtiva = (href) => (href === t.inicio ? aqui === t.inicio : aqui.startsWith(href));
 
 // ---------- Versões em outro idioma (seletor e hreflang) ----------
 const invertidos = Object.fromEntries(Object.entries(paresDePaginas).map(([pt, en]) => [en, pt]));
@@ -117,21 +117,16 @@ const noTrilha = trilha.length > 1 ? [{
 }] : [];
 const grafo = { "@context": "https://schema.org", "@graph": [pessoa, website, pagina, ...noTrilha, ...schema] };
 
-// ---------- Rodapé ----------
-const ano = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang={t.lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F4F1EA" />
+    <meta name="theme-color" content="#f1f2ea" />
     <ThemeHead />
-    <script is:inline>document.documentElement.classList.add("js");</script>
-    <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="/fonts/inter-700.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="/fonts/roboto-mono-400.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
     <title>{titulo}</title>
     <meta name="description" content={desc} />
@@ -181,100 +176,20 @@ const ano = new Date().getFullYear();
   </head>
 
   <body>
-    <a class="pular-conteudo" href="#conteudo">{t.pularConteudo}</a>
-
-    <header class="cabecalho" id="topo">
-      <div class="env">
-        <a class="marca" href={t.inicio} aria-label={perfil.nome + ", " + t.nomeInicio.toLowerCase()}>
-          <span class="selo" aria-hidden="true">RB</span>
-          <span class="marca-texto"><b>{perfil.nome}</b><small>{t.subtitulo}</small></span>
-        </a>
-
-        <button class="menu-toggle" type="button" aria-label={t.abrirMenu} data-abrir={t.abrirMenu} data-fechar={t.fecharMenu} aria-expanded="false" aria-controls="menu-principal" hidden><svg width="18" height="16" viewBox="0 0 20 18" aria-hidden="true"><path d="M0 1H20M0 9H20M0 17H20" fill="none" stroke="currentColor" stroke-width="2" /></svg></button>
-        <nav id="menu-principal" aria-label={t.menuPrincipal}>
-          {rotas.map((r) => (
-            <a
-              href={r.href}
-              aria-current={estaAtiva(r.href) ? "page" : undefined}
-            >
-              {r.texto}
-            </a>
-          ))}
-          <div class="legacy-header-actions">
-            <a class="seletor-idioma" href={destinoSeletor} hreflang={textos[outroIdioma].lang} lang={textos[outroIdioma].lang} aria-label={t.idioma + ": " + (outroIdioma === "en" ? "English" : "Português")}>
-              <span class:list={{ ativo: idioma === "pt" }}>PT</span><span class:list={{ ativo: idioma === "en" }}>EN</span>
-            </a>
-            <ThemeButton idioma={idioma} />
-            <a class="nav-cta" href="#contato">{t.faleComigo}</a>
-          </div>
-        </nav>
-      </div>
-    </header>
-
+    <Cabecalho idioma={idioma} destinoIdioma={destinoSeletor} />
     <main id="conteudo">
-      {trilha.length > 1 && (
-        <nav class="env migalhas" aria-label={t.trilha}>
-          <ol>
-            {trilha.map((m, i) => (
-              <li>
-                {i < trilha.length - 1
-                  ? <a href={m.href}>{m.nome}</a>
-                  : <span aria-current="page">{m.nome}</span>}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
       <slot />
     </main>
-
-    <footer class="rodape rodape-essencial">
-      <div class="env">
-        <div id="contato" class="rodape-contato">
-          <h2>{idioma === "en" ? "Let’s talk." : "Vamos conversar?"}</h2>
-          <a class="rodape-email" href={"mailto:" + perfil.email}>{perfil.email}</a>
-        </div>
-        <div class="rodape-fecho">
-          <small>© {ano} {perfil.nome}</small>
-          <ul class="rodape-links" aria-label={idioma === "en" ? "Profiles and article feed" : "Perfis e feed de artigos"}>
-            <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
-            <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
-            {idioma === "pt" && <li><a href="/rss.xml" aria-label={t.rss}>RSS</a></li>}
-          </ul>
-        </div>
-      </div>
-    </footer>
+    <Rodape idioma={idioma} destinoIdioma={destinoSeletor} contato={contato} />
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-      const nav = document.querySelector<HTMLElement>("#menu-principal");
-      if (toggle && nav) {
-        toggle.hidden = false;
-        nav.classList.add("menu-ready");
-        const close = () => { toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", toggle.dataset.abrir); nav.classList.remove("aberto"); };
-        toggle.addEventListener("click", () => { const open = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(open)); toggle.setAttribute("aria-label", open ? toggle.dataset.fechar : toggle.dataset.abrir); nav.classList.toggle("aberto", open); });
-        nav.addEventListener("click", (event) => { if ((event.target as HTMLElement).closest("a")) close(); });
-        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { close(); toggle.focus(); } });
-        matchMedia("(min-width: 761px)").addEventListener("change", close);
-      }
-
-      // Revela seções e dispara as animações das figuras quando entram na tela.
-      // As figuras continuam observadas: a classe "em-tela" pausa os laços quando saem da tela.
-      const animados = document.querySelectorAll("[data-revela], [data-anima]");
-      if (!("IntersectionObserver" in window)) {
-        animados.forEach((el) => el.classList.add("visivel"));
-      } else {
-        const observador = new IntersectionObserver((entradas) => {
-          for (const entrada of entradas) {
-            const alvo = entrada.target;
-            if (alvo.hasAttribute("data-anima")) alvo.classList.toggle("em-tela", entrada.isIntersecting);
-            if (entrada.isIntersecting) {
-              alvo.classList.add("visivel");
-              if (!alvo.hasAttribute("data-anima")) observador.unobserve(alvo);
-            }
-          }
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.15 });
-        animados.forEach((el) => observador.observe(el));
-      }
+      // As pranchas dos cases mostram a decisão uma vez, quando entram na tela.
+      const pranchas = document.querySelectorAll("[data-anima]");
+      if ("IntersectionObserver" in window) {
+        const olho = new IntersectionObserver((itens) => {
+          for (const item of itens) if (item.isIntersecting) { item.target.classList.add("vista"); olho.unobserve(item.target); }
+        }, { threshold: 0.45 });
+        pranchas.forEach((p) => olho.observe(p));
+      } else pranchas.forEach((p) => p.classList.add("vista"));
     </script>
   </body>
 </html>

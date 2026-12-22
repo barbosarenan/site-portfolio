@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import { perfil } from "../../dados/perfil";
+const { idioma = "pt" } = Astro.props;
+const c = {
+  pt: {
+    titulo: "Trajetória · Renan Barbosa", descricao: "Experiência, formação e trabalho de Renan Barbosa em marketing, SEO e web.",
+    abertura: "Sou analista de marketing em Campinas, com foco em SEO técnico, conteúdo B2B e sites em WordPress. Uso IA para apoiar análise e revisão, sem delegar a decisão editorial.",
+    linkedin: "Ver LinkedIn", trabalhos: "Ver trabalhos", projetos: "/projetos/", foto: "Retrato de Renan Barbosa",
+    experiencia: "Experiência e formação",
+    fatos: [
+      { titulo: "Analista de Marketing", rotulo: "Experiência atual", texto: "Atuo com SEO técnico, conteúdo B2B e WordPress. Meu trabalho passa da análise de busca à implementação de ajustes nas páginas." },
+      { titulo: "De informática a marketing", rotulo: "Formação", texto: "Técnico em Informática, graduação em Propaganda e Marketing e pós-graduação em Marketing: Estratégias, Negócios Digitais e Experiência do Cliente pela PUC-Campinas e pela PUCPR." },
+    ],
+    competencias: "Competências",
+    tecnicas: [["Sites e SEO", ["Gestão de sites", "SEO técnico", "SEO on-page"]], ["Conteúdo e dados", ["Conteúdo B2B", "Análise de dados de busca", "Análise de desempenho", "IA aplicada ao marketing"]], ["Vídeo", ["Edição de vídeo", "Cortes verticais", "Otimização para YouTube"]]],
+    como: "Como eu trabalho",
+    modos: [["Comunicação", ["Clareza na escrita", "Explicação de temas técnicos"]], ["Colaboração", ["Alinhamento entre áreas", "Organização de revisões"]], ["Tomada de decisão", ["Priorização por impacto", "Pensamento analítico"]]],
+    ferramentas: "Ferramentas que uso", ferramentasTexto: "Da análise de busca à publicação, estas são as ferramentas que fazem parte do meu trabalho.",
+    tabela: [["Sites e publicação", "WordPress, Elementor, GitHub, Vercel"], ["SEO e análise", "Google Search Console, Google Analytics 4, Semrush, PageSpeed Insights"], ["Organização editorial", "Airtable, Google Sheets"], ["IA aplicada ao marketing", "ChatGPT, Claude"], ["Edição de vídeo", "CapCut"]],
+  },
+  en: {
+    titulo: "About Renan Barbosa", descricao: "Experience, education, skills and tools used by marketing analyst Renan Barbosa.",
+    abertura: "I’m a marketing analyst in Campinas, Brazil, focused on technical SEO, B2B content and WordPress sites. I use AI to support analysis and review, while keeping editorial decisions with people.",
+    linkedin: "See LinkedIn", trabalhos: "See my work", projetos: "/en/projects/", foto: "Portrait of Renan Barbosa",
+    experiencia: "Experience and education",
+    fatos: [
+      { titulo: "Marketing Analyst", rotulo: "Current role", texto: "I work with technical SEO, B2B content and WordPress. My work spans search analysis and implementing improvements on the site." },
+      { titulo: "From IT to marketing", rotulo: "Education", texto: "Technical training in IT, an undergraduate degree in Advertising and Marketing, and a postgraduate qualification in Marketing: Strategy, Digital Business and Customer Experience from PUC-Campinas and PUCPR." },
+    ],
+    competencias: "Skills",
+    tecnicas: [["Websites and SEO", ["Website management", "Technical SEO", "On-page SEO"]], ["Content and data", ["B2B content", "Search data analysis", "Performance analysis", "AI in marketing"]], ["Video", ["Video editing", "Vertical cuts", "YouTube optimization"]]],
+    como: "How I work",
+    modos: [["Communication", ["Clear writing", "Explaining technical topics"]], ["Collaboration", ["Cross-team alignment", "Coordinating reviews"]], ["Decision-making", ["Prioritizing by impact", "Analytical thinking"]]],
+    ferramentas: "Tools I use", ferramentasTexto: "From search analysis to publishing, these are the tools I use in my work.",
+    tabela: [["Websites and publishing", "WordPress, Elementor, GitHub, Vercel"], ["SEO and analytics", "Google Search Console, Google Analytics 4, Semrush, PageSpeed Insights"], ["Editorial organization", "Airtable, Google Sheets"], ["AI in marketing", "ChatGPT, Claude"], ["Video editing", "CapCut"]],
+  },
+}[idioma];
+---
+<Base titulo={c.titulo} descricao={c.descricao} idioma={idioma} tipoPagina="ProfilePage" tituloCurto={idioma === "en" ? "About" : "Trajetória"}>
+  <section class="moldura perfil">
+    <div>
+      <h1>Renan Barbosa</h1>
+      <p class="abertura-texto">{c.abertura}</p>
+      <div class="acoes"><a class="botao" href={perfil.linkedin} rel="me noopener">{c.linkedin}</a><a class="botao contorno" href={c.projetos}>{c.trabalhos}</a></div>
+    </div>
+    <img class="retrato" src="/portfolio/renan.webp?v=2" alt={c.foto} width="640" height="640" fetchpriority="high" />
+  </section>
+
+  <section class="moldura secao par" aria-labelledby="t-exp">
+    <h2 id="t-exp">{c.experiencia}</h2>
+    <div class="fatos">{c.fatos.map((f) => <div><p>{f.rotulo}</p><h3>{f.titulo}</h3><p>{f.texto}</p></div>)}</div>
+  </section>
+
+  <section class="moldura secao par" id="competencias" aria-labelledby="t-comp">
+    <h2 id="t-comp">{c.competencias}</h2>
+    <div class="colunas">{c.tecnicas.map(([nome, itens]) => <div><h3>{nome}</h3><ul role="list">{itens.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+  </section>
+
+  <section class="moldura secao par" aria-labelledby="t-como">
+    <h2 id="t-como">{c.como}</h2>
+    <div class="colunas">{c.modos.map(([nome, itens]) => <div><h3>{nome}</h3><ul role="list">{itens.map((i) => <li>{i}</li>)}</ul></div>)}</div>
+  </section>
+
+  <section class="moldura secao par" id="ferramentas" aria-labelledby="t-ferr">
+    <div><h2 id="t-ferr">{c.ferramentas}</h2><p class="apoio tabela-nota">{c.ferramentasTexto}</p></div>
+    <dl class="tabela">{c.tabela.map(([nome, itens]) => <div><dt>{nome}</dt><dd>{itens}</dd></div>)}</dl>
+  </section>
+</Base>

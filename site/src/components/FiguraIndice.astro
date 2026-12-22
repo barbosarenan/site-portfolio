@@ -1,0 +1,106 @@
+---
+// Índice vivo do site: cada ponto é uma página publicada, ligada à frente de trabalho a que pertence.
+// É montado no build a partir das coleções: um artigo novo vira um ponto novo, sem editar este arquivo.
+// O desenho é um extra visual (aria-hidden); os botões e a legenda são o conteúdo acessível, e as mesmas
+// páginas estão nas listas da home, de Projetos e de Artigos.
+import { getCollection } from "astro:content";
+import { cases } from "../dados/cases";
+import { textos } from "../i18n";
+const { idioma = "pt" } = Astro.props;
+const en = idioma === "en";
+const base = textos[idioma].artigosBase;
+
+const frentes = [
+  { nome: en ? "Sites" : "Sites", sobre: en ? "about websites" : "sobre sites", inicio: cases[idioma].web },
+  { nome: "SEO", sobre: en ? "about SEO and content" : "sobre SEO e conteúdo", inicio: cases[idioma].seo },
+  { nome: en ? "AI" : "IA", sobre: en ? "about AI in marketing" : "sobre IA no marketing", inicio: { titulo: "AI Lab", href: en ? "/en/lab/" : "/lab/" } },
+  { nome: en ? "Video" : "Vídeo", sobre: en ? "about video" : "sobre vídeo", inicio: cases[idioma].video },
+];
+const temas = [/^(ux|portf[oó]lio|copywriting)$/, /^(seo|geo|conte[uú]do|content|search console|mensura[cç][aã]o|measurement|planejamento|planning)$/, /^(ia|ai)$/];
+type No = { titulo: string; href: string; tipo: string; f: number[]; r: number };
+const nomeCase = en ? "Case study" : "Case", nomeArtigo = en ? "Article" : "Artigo";
+const artigos: No[] = (await getCollection(en ? "articles" : "artigos", ({ data }) => !data.rascunho))
+  .sort((a, b) => (a.data.ordem ?? 999) - (b.data.ordem ?? 999))
+  .map((a) => {
+    const f = temas.flatMap((t, i) => (a.data.tags.some((tag: string) => t.test(tag)) ? [i] : []));
+    return { titulo: a.data.titulo, href: base + a.id + "/", tipo: nomeArtigo, f: f.length ? f : [1], r: 9 };
+  });
+const nos: No[] = [
+  { ...cases[idioma].web, tipo: nomeCase, f: [0, 1], r: 17 },
+  { titulo: "Compasso", href: "/projetos/compasso/", tipo: en ? "Demo project (in Portuguese)" : "Projeto demonstrativo", f: [0, 1], r: 12 },
+  { ...cases[idioma].seo, tipo: nomeCase, f: [1, 2], r: 17 },
+  { titulo: "AI Lab", href: en ? "/en/lab/" : "/lab/", tipo: en ? "Experiments" : "Experimentos", f: [2], r: 12 },
+  { ...cases[idioma].video, tipo: nomeCase, f: [3], r: 17 },
+  ...artigos,
+];
+
+// Posição: ordena pela frente média e distribui na largura; a altura alterna para vizinhos não se tocarem.
+const cx = [88, 243, 397, 552], cy = 505, R = 66;
+const media = (n: No) => n.f.reduce((s, i) => s + cx[i], 0) / n.f.length;
+const alturas = [170, 70, 236, 118, 292, 34, 204];
+const ordenados = [...nos].sort((a, b) => media(a) - media(b) || b.r - a.r);
+const passo = 560 / (ordenados.length - 1);
+const pontos = ordenados.map((n, i) => {
+  // os extremos ficam mais baixos, para a copa formar um arco
+  const x = 40 + i * passo, arco = Math.pow(Math.abs(x - 320) / 280, 2) * 70;
+  return { ...n, x, y: n.r === 17 ? 40 + arco + (i % 2) * 46 : alturas[i % alturas.length] + 30 + arco * 0.6 };
+});
+const haste = (n: { x: number; y: number }, f: number) => {
+  const x0 = cx[f], dx = n.x - x0;
+  return `M${x0} ${cy} C ${x0 + dx * 0.12} ${cy - 150}, ${n.x - dx * 0.1} ${n.y + 150}, ${n.x.toFixed(1)} ${n.y.toFixed(1)}`;
+};
+const total = (i: number) => nos.filter((n) => n.f.includes(i)).length;
+const paginas = (n: number) => (en ? `${n} ${n === 1 ? "page" : "pages"}` : `${n} ${n === 1 ? "página" : "páginas"}`);
+const convite = en ? "Each dot is a page on this site. Pick a field." : "Cada ponto é uma página deste site. Escolha uma frente.";
+---
+<div class="indice" data-indice>
+  <div class="indice-quadro">
+    <svg viewBox="0 0 640 575" aria-hidden="true">
+      <defs>
+        <pattern id="ret" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="reticula" cx="3.5" cy="3.5" r="1.35" /></pattern>
+        <linearGradient id="deg" x1="0" y1="0" x2="1" y2="1"><stop offset=".48" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
+        <mask id="som" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#deg)" /></mask>
+      </defs>
+      {pontos.flatMap((n, i) => n.f.map((f) => <path class={`haste f${f}`} style={`--i:${i}`} d={haste(n, f)} pathLength="1" />))}
+      {cx.map((x) => <><circle class="disco" cx={x} cy={cy} r={R} /><circle cx={x} cy={cy} r={R} fill="url(#ret)" mask="url(#som)" opacity=".8" /></>)}
+      {pontos.map((n, i) => (
+        <a class={`no ${n.f.map((f) => "f" + f).join(" ")}`} href={n.href} tabindex="-1" data-titulo={n.titulo} data-tipo={n.tipo} style={`--i:${i}`}>
+          <circle class="alvo" cx={n.x} cy={n.y} r="19" /><circle class="ponto" cx={n.x} cy={n.y} r={n.r} />
+        </a>
+      ))}
+    </svg>
+    {frentes.map((f, i) => (
+      <button class="frente" type="button" aria-pressed="false" data-n={i} style={`left:${(cx[i] / 640) * 100}%;top:${(cy / 575) * 100}%`}
+        data-total={paginas(total(i))} data-sobre={f.sobre} data-inicio={f.inicio.titulo} data-href={f.inicio.href}>{f.nome}</button>
+    ))}
+  </div>
+  <p class="legenda" aria-live="polite" data-convite={convite} data-comece={en ? "Start with" : "Comece por"}>{convite}</p>
+</div>
+<script>
+  for (const figura of document.querySelectorAll<HTMLElement>("[data-indice]")) {
+    const legenda = figura.querySelector<HTMLElement>(".legenda")!;
+    const botoes = [...figura.querySelectorAll<HTMLButtonElement>(".frente")];
+    let fixa: HTMLButtonElement | null = null;
+    const forte = (texto: string) => Object.assign(document.createElement("strong"), { textContent: texto });
+
+    const mostra = (b: HTMLButtonElement | null) => {
+      if (!b) { delete figura.dataset.frente; legenda.textContent = legenda.dataset.convite!; return; }
+      figura.dataset.frente = b.dataset.n;
+      const link = Object.assign(document.createElement("a"), { href: b.dataset.href!, textContent: b.dataset.inicio! });
+      legenda.replaceChildren(forte(`${b.dataset.total} ${b.dataset.sobre}.`), ` ${legenda.dataset.comece} `, link, ".");
+    };
+    for (const b of botoes) {
+      b.addEventListener("click", () => {
+        fixa = fixa === b ? null : b;
+        botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === fixa)));
+        mostra(fixa);
+      });
+      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") mostra(b); });
+      b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") mostra(fixa); });
+    }
+    for (const no of figura.querySelectorAll<SVGAElement>(".no")) {
+      no.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") legenda.replaceChildren(forte(no.dataset.titulo!), document.createElement("br"), no.dataset.tipo!); });
+      no.addEventListener("pointerleave", () => mostra(fixa));
+    }
+  }
+</script>

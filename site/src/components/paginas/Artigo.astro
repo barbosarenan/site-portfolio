@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import LinhaArtigo from "../LinhaArtigo.astro";
+import Volta from "../Volta.astro";
+import { perfil, idPessoa } from "../../dados/perfil";
+import { render } from "astro:content";
+const { a, todos, idioma = "pt", alternativa } = Astro.props;
+const en = idioma === "en";
+const { Content } = await render(a);
+const c = en
+  ? { rota: "/en/articles/", voltar: "Articles", por: "By", sobre: "/en/about/", atualizado: "Updated", leitura: "min read", autor: "About the author", mais: "Read next", todosOs: "All articles", capa: "/og-en.jpg", locale: "en-US", lang: "en" }
+  : { rota: "/artigos/", voltar: "Artigos", por: "Por", sobre: "/sobre/", atualizado: "Atualizado em", leitura: "min de leitura", autor: "Sobre o autor", mais: "Leia também", todosOs: "Todos os artigos", capa: "/og.jpg", locale: "pt-BR", lang: "pt-BR" };
+const fmt = (d) => d.toLocaleDateString(c.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+// A capa segue nos metadados (redes sociais e dados estruturados). Na página ela só repetiria o título.
+const capa = a.data.capa ?? c.capa;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const publicado = a.data.data.toISOString();
+const modificado = (a.data.atualizado ?? a.data.data).toISOString();
+const palavras = (a.body ?? "").split(/\s+/).filter(Boolean).length;
+const minutos = Math.max(1, Math.round(palavras / 200));
+// Leia também: artigos com mais tags em comum, depois os mais recentes.
+const relacionados = todos
+  .filter((o) => o.id !== a.id)
+  .map((o) => ({ o, comum: o.data.tags.filter((t) => a.data.tags.includes(t)).length }))
+  .sort((x, y) => y.comum - x.comum || y.o.data.data - x.o.data.data)
+  .slice(0, 3)
+  .map((r) => r.o);
+const schema = {
+  "@type": "BlogPosting", "@id": url + "#artigo", headline: a.data.titulo, description: a.data.resumo,
+  datePublished: publicado, dateModified: modificado, inLanguage: c.lang,
+  ...(en ? { translationOfWork: { "@id": new URL("/artigos/" + a.data.pt + "/", Astro.site).href + "#artigo" } } : {}),
+  keywords: a.data.tags.join(", "), wordCount: palavras, timeRequired: "PT" + minutos + "M", url,
+  author: { "@id": idPessoa }, publisher: { "@id": idPessoa }, mainEntityOfPage: { "@id": url + "#pagina" },
+  isPartOf: { "@type": "Blog", "@id": new URL(c.rota, Astro.site).href + "#blog" },
+  image: { "@type": "ImageObject", url: new URL(capa, Astro.site).href, width: 1200, height: 630 },
+};
+---
+<Base idioma={idioma} alternativa={alternativa} titulo={a.data.titulo + " · " + perfil.nome} descricao={a.data.descricao ?? a.data.resumo}
+  tipo="article" imagem={capa} dataPublicacao={publicado} dataModificacao={modificado} tituloCurto={a.data.titulo} schema={[schema]}>
+  {a.data.tags.map((t) => <meta property="article:tag" content={t} slot="cabeca" />)}
+  <article class="artigo">
+    <header>
+      <Volta href={c.rota} texto={c.voltar} />
+      <h1>{a.data.titulo}</h1>
+      <p class="abertura-texto">{a.data.resumo}</p>
+      <p class="artigo-dados">
+        <span>{c.por} <a href={c.sobre} rel="author">{perfil.nome}</a></span>
+        <time datetime={publicado}>{fmt(a.data.data)}</time>
+        {a.data.atualizado && <span>{c.atualizado} <time datetime={modificado}>{fmt(a.data.atualizado)}</time></span>}
+        <span>{minutos} {c.leitura}</span>
+      </p>
+    </header>
+    <div class="prosa"><Content /></div>
+    <aside class="autoria" aria-label={c.autor}>
+      <img src="/sobre/renan-barbosa.webp" alt="" width="80" height="80" loading="lazy" decoding="async" />
+      <div>
+        {en
+          ? <p><a href={c.sobre} rel="author">{perfil.nome}</a> is a marketing analyst in Campinas, Brazil, working with SEO, content strategy and AI applied to marketing. The articles document methods and tests from practice, with sources listed at the end of each piece. They were originally written in Portuguese.</p>
+          : <p><a href={c.sobre} rel="author">{perfil.nome}</a> é analista de marketing em {perfil.local} e trabalha com SEO, estratégia de conteúdo e IA aplicada ao marketing. Os artigos registram métodos e testes feitos na prática, com as fontes indicadas no fim de cada texto.</p>}
+        <p class="acoes"><a class="link" href={perfil.linkedin} rel="me noopener">LinkedIn</a><a class="link" href={perfil.github} rel="me noopener">GitHub</a></p>
+      </div>
+    </aside>
+  </article>
+  {relacionados.length > 0 && (
+    <section class="moldura secao" aria-labelledby="leia-tambem">
+      <div class="cabeca"><h2 id="leia-tambem">{c.mais}</h2><a class="link" href={c.rota}>{c.todosOs}</a></div>
+      <ul class="linhas artigos-lista" role="list">{relacionados.map((r) => <LinhaArtigo artigo={r} idioma={idioma} />)}</ul>
+    </section>
+  )}
+</Base>

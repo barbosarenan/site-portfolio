@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import Prancha from "../Prancha.astro";
+import Obra from "../Obra.astro";
+import Volta from "../Volta.astro";
+import { cases, ordemCases } from "../../dados/cases";
+import { idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../../dados/perfil";
+const { chave, idioma = "pt" } = Astro.props;
+const en = idioma === "en";
+const c = cases[idioma][chave];
+const r = en
+  ? { projetos: "Projects", href: "/en/projects/", inicio: "Home", tipo: "Type", profissional: "Professional case study", frentes: "Scope", outros: "Other work", todos: "All projects" }
+  : { projetos: "Projetos", href: "/projetos/", inicio: "Início", tipo: "Natureza", profissional: "Case profissional", frentes: "Frentes", outros: "Outros trabalhos", todos: "Todos os projetos" };
+const obra = chave === "web" ? siteInstitucionalSchema : chave === "seo" ? artigosSeoSchema : null;
+const schema = [{
+  ...(obra ?? { "@type": "CreativeWork", author: { "@id": idPessoa } }),
+  "@id": new URL(c.href + "#case", Astro.site).href,
+  url: new URL(c.href, Astro.site).href,
+  name: en ? c.titulo : (obra?.name ?? c.titulo),
+  description: c.descricao,
+  inLanguage: en ? "en" : "pt-BR",
+}];
+const migalhas = [
+  { nome: r.inicio, href: en ? "/en/" : "/" },
+  { nome: r.projetos, href: r.href },
+  { nome: c.titulo, href: c.href },
+];
+---
+<Base titulo={c.tituloPagina} descricao={c.descricao} idioma={idioma} migalhas={migalhas} schema={schema} contato={c.contato}>
+  <article>
+    <header class="moldura case-abre">
+      <Volta href={r.href} texto={r.projetos} />
+      <div><h1>{c.titulo}</h1><p class="abertura-texto">{c.abertura}</p></div>
+      <dl class="ficha">
+        <div><dt>{r.tipo}</dt><dd>{r.profissional}</dd></div>
+        <div><dt>{r.frentes}</dt><dd>{c.assuntos.join(", ")}</dd></div>
+      </dl>
+    </header>
+    <Prancha tipo={chave} idioma={idioma} class="moldura case-prancha" />
+    <p class="moldura case-nota-prancha">{c.nota}</p>
+
+    <section class="moldura secao" aria-labelledby="processo">
+      <div class="passos-intro"><h2 id="processo">{c.secao}</h2>{c.introducao && <p class="abertura-texto" style="margin-top:1rem">{c.introducao}</p>}</div>
+      <div class="passos-case">
+        {c.passos.map((p) => (
+          <div id={p.id}>
+            <div>{p.etapa && <p class="apoio">{p.etapa}</p>}<h3>{p.titulo}</h3></div>
+            <p>{p.texto}</p>
+          </div>
+        ))}
+      </div>
+      {c.destaque && <aside class="destaque" aria-labelledby="destaque"><h3 id="destaque">{c.destaque.titulo}</h3><p>{c.destaque.texto}</p></aside>}
+    </section>
+  </article>
+
+  <nav class="moldura secao" aria-labelledby="mais-cases">
+    <div class="cabeca"><h2 id="mais-cases">{r.outros}</h2><a class="link" href={r.href}>{r.todos}</a></div>
+    <ul class="outros" role="list">{ordemCases.filter((k) => k !== chave).map((k) => <Obra chave={k} idioma={idioma} curto />)}</ul>
+  </nav>
+</Base>

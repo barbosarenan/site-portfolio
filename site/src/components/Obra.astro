@@ -1,0 +1,15 @@
+---
+import Prancha from "./Prancha.astro";
+import { cases } from "../dados/cases";
+const { chave, idioma = "pt", curto = false, nivel: Titulo = "h3" } = Astro.props;
+const c = cases[idioma][chave];
+const tipo = idioma === "en" ? "Professional case study" : "Case profissional";
+---
+<li class="obra">
+  <Prancha tipo={chave} idioma={idioma} anima />
+  <div class="obra-texto">
+    <Titulo><a href={c.href}>{c.titulo}</a></Titulo>
+    <p class="apoio">{curto ? c.curto : c.resumo}</p>
+    {!curto && <p class="obra-tipo">{tipo}, {c.assunto}</p>}
+  </div>
+</li>

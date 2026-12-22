@@ -2,12 +2,16 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base titulo="Página não encontrada · Renan Barbosa" descricao="A página que você procurou não existe." semMigalhas semIndexar>
-  <section class="env abertura erro">
-    <p class="rotulo">404</p>
-    <h1 class="linha-um">Essa página tomou outro caminho.</h1>
-    <p class="resumo">
-      O endereço não existe, mas o site continua por aqui.
-    </p>
-    <a class="botao" href="/">voltar para o início</a>
+  <section class="moldura perdido">
+    <div>
+      <h1>Essa página tomou outro caminho.</h1>
+      <p class="abertura-texto">O endereço não existe, mas o site continua por aqui.</p>
+      <div class="acoes"><a class="botao" href="/">Voltar para o início</a><a class="botao contorno" href="/projetos/">Ver projetos</a></div>
+    </div>
+    <svg viewBox="0 0 260 300" aria-hidden="true">
+      <path class="haste" d="M80 240C84 160 60 130 72 60" /><path class="haste" d="M80 240C90 170 130 160 126 96" />
+      <path class="haste" style="stroke:var(--cobre);stroke-width:3.5" d="M80 240C120 170 190 220 190 160S232 90 252 118" stroke-dasharray="7 9" />
+      <circle class="disco" cx="80" cy="240" r="52" /><circle class="disco" cx="72" cy="56" r="13" /><circle class="disco" cx="126" cy="94" r="9" />
+    </svg>
   </section>
 </Base>

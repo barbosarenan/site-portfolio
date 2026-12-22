@@ -26,12 +26,15 @@ npm run preview
 site/
   public/                 arquivos públicos, favicon e assets
   src/
-    components/           blocos reutilizáveis
+    components/           cabeçalho, rodapé, pranchas dos cases, figura do índice
+    components/paginas/   uma página por arquivo, em PT e EN (recebe idioma)
     content/artigos/      artigos em Markdown
     dados/perfil.ts       conteúdo profissional centralizado
+    dados/cases.ts        textos dos três cases, PT e EN
+    dados/servicos.ts     textos da página de serviços, PT e EN
     layouts/Base.astro    estrutura, metadata e navegação
     pages/                rotas do site
-    styles/global.css     sistema visual
+    styles/site.css       sistema visual (tokens no topo do arquivo)
   astro.config.mjs
   package.json
   package-lock.json

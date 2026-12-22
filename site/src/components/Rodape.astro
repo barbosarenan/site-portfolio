@@ -1,0 +1,53 @@
+---
+// Contato e rodapé, presentes em todas as páginas. Título, texto e assunto do e-mail mudam conforme a página.
+import { perfil } from "../dados/perfil";
+import { textos } from "../i18n";
+const { idioma = "pt", destinoIdioma, contato = {} } = Astro.props;
+const t = textos[idioma];
+const outro = idioma === "pt" ? "en" : "pt";
+const { titulo, texto, assunto } = { ...t.contatoPadrao, ...contato };
+---
+<footer class="contato" id="contato">
+  <div class="moldura">
+    <h2>{titulo}</h2>
+    <p class="contato-texto">{texto}</p>
+    <div class="contato-email">
+      <a href={`mailto:${perfil.email}?subject=${encodeURIComponent(assunto)}`}>{perfil.email}</a>
+      <button class="copiar" type="button" data-copia={perfil.email} hidden>
+        <span class="antes">{t.copiarEmail}</span><span class="feito" aria-hidden="true" data-ok={t.copiado} data-erro={t.copiaFalhou}></span>
+      </button>
+      <span class="so-leitor" role="status"></span>
+    </div>
+    <div class="rodape">
+      <small>{perfil.nome}, {perfil.local}</small>
+      <nav aria-label={t.rodape}>
+        <ul role="list">
+          {t.rotas.map((r) => <li><a href={r.href}>{r.texto}</a></li>)}
+          <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
+          <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
+          {idioma === "pt" && <li><a href="/rss.xml">RSS</a></li>}
+          <li><a href={destinoIdioma} hreflang={textos[outro].lang} lang={textos[outro].lang}>{textos[outro].nomeIdioma}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>
+  // Muita gente não tem programa de e-mail configurado: copiar o endereço evita o clique perdido no mailto.
+  const botao = document.querySelector<HTMLButtonElement>("[data-copia]")!;
+  const aviso = botao.nextElementSibling as HTMLElement;
+  const feito = botao.querySelector<HTMLElement>(".feito")!;
+  let relogio = 0;
+  if (navigator.clipboard) botao.hidden = false;
+  botao.addEventListener("click", async () => {
+    clearTimeout(relogio);
+    let ok = true;
+    try { await navigator.clipboard.writeText(botao.dataset.copia!); } catch { ok = false; }
+    const texto = (ok ? feito.dataset.ok : feito.dataset.erro)!;
+    aviso.textContent = "";
+    requestAnimationFrame(() => (aviso.textContent = texto));
+    feito.textContent = texto;
+    botao.dataset.estado = ok ? "feito" : "falhou";
+    relogio = window.setTimeout(() => { delete botao.dataset.estado; aviso.textContent = ""; }, 2200);
+  });
+</script>

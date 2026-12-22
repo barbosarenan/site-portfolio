@@ -1,0 +1,74 @@
+---
+// Ilustração de cada case, em duas tintas. Cada uma mostra a decisão do trabalho, não uma tela do cliente:
+// web = o bloco de decisão sobe para o começo da página; seo = 20 folhas, algumas marcadas para revisão;
+// video = um trecho do episódio vira corte vertical.
+// Com "anima", começa no estado anterior e passa ao final quando entra na tela (ver Base.astro).
+const { tipo, idioma = "pt", anima = false, class: classe } = Astro.props;
+const en = idioma === "en";
+const blocos = [
+  { nome: en ? "What it helps decide" : "O que ajuda a decidir", y: 66, h: 110, antes: 156, decisao: true },
+  { nome: en ? "Process" : "Processo", y: 184, h: 44, antes: -66 },
+  { nome: en ? "Results" : "Resultado", y: 236, h: 44, antes: -66 },
+  { nome: en ? "Technology" : "Tecnologia", y: 288, h: 44, antes: -222 },
+];
+// "antes": ordem original Tecnologia, Processo, Resultado, Decisão.
+blocos[1].antes = 118 - 184; blocos[2].antes = 170 - 236; blocos[3].antes = 66 - 288; blocos[0].antes = 222 - 66;
+const marcadas = [2, 6, 9, 13, 15, 18];
+const quadros = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+const onda = Array.from({ length: 150 }, (_, i) => 7 + Math.abs(Math.sin(i * 0.9) * 13 + Math.sin(i * 0.37) * 12));
+---
+<div class:list={["prancha", tipo, classe]} data-anima={anima ? "" : undefined} aria-hidden="true" style={`view-transition-name: prancha-${tipo}`}>
+  {tipo === "web" && (
+    <svg viewBox="0 0 480 400">
+      <rect class="p-escuro" x="98" y="26" width="276" height="364" />
+      <rect class="p-papel" x="90" y="18" width="276" height="364" />
+      <circle class="p-verde" cx="112" cy="42" r="8" />
+      {[250, 284, 318].map((x) => <rect class="p-claro" x={x} y="39" width="24" height="6" />)}
+      {blocos.map((b) => (
+        <g class:list={["bloco", { decisao: b.decisao }]} style={`--antes:${b.antes}px`}>
+          <rect class={b.decisao ? "p-cobre" : "p-claro"} x="104" y={b.y} width="248" height={b.h} />
+          <text x="118" y={b.y + 28} fill="#16291e">{b.nome}</text>
+          {b.decisao && <><rect x="118" y={b.y + 46} width="150" height="6" fill="#16291e" opacity=".35" /><rect x="118" y={b.y + 60} width="112" height="6" fill="#16291e" opacity=".35" /><rect class="p-escuro" x="118" y={b.y + 80} width="62" height="16" rx="8" /></>}
+        </g>
+      ))}
+      <path class="p-traco ligacao" d="M384 277 C 440 277, 440 121, 392 121" pathLength="1" stroke-dasharray="1" />
+      <path class="p-traco fim-ligacao" d="M401 112 392 121 401 130" />
+    </svg>
+  )}
+  {tipo === "seo" && (
+    <svg viewBox="0 0 440 440">
+      {Array.from({ length: 20 }, (_, i) => {
+        const x = 26 + (i % 5) * 82, y = 18 + Math.floor(i / 5) * 106, n = marcadas.indexOf(i);
+        return (
+          <g class="folha">
+            {n >= 0 && <rect x={x} y={y} width="60" height="84" />}
+            <g class:list={[{ "marcada folha": n >= 0 }]} style={n >= 0 ? `--n:${n}` : undefined}>
+              <rect class="capa-folha" x={x} y={y} width="60" height="84" />
+              <path d={`M${x + 11} ${y + 19}h${26 + (i * 7) % 12}M${x + 11} ${y + 36}h38M${x + 11} ${y + 47}h38M${x + 11} ${y + 58}h${18 + (i * 5) % 16}`} />
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  )}
+  {tipo === "video" && (
+    <svg viewBox="0 0 640 400">
+      <g>
+        {quadros.map((q) => <g>
+          <rect class="p-escuro" x={232 + q * 184 - 184} y="128" width="176" height="99" />
+          <circle cx={232 + q * 184 - 96} cy="166" r="13" fill="#d8824f" opacity=".55" />
+          <path d={`M${232 + q * 184 - 122} 227c0-34 52-34 52 0z`} fill="#d8824f" opacity=".55" />
+        </g>)}
+      </g>
+      {onda.map((h, i) => <rect class="p-escuro" x={-704 + i * 14} y={286 - h / 2} width="6" height={h} rx="3" />)}
+      <g class="cursor"><path d="M424 104v210" stroke="#f1f2ea" stroke-width="3" /><circle cx="424" cy="102" r="7" fill="#f1f2ea" /></g>
+      <g class="corte">
+        <rect class="p-escuro" x="260" y="66" width="135" height="240" />
+        <rect class="p-papel" x="252" y="58" width="135" height="240" />
+        <circle class="p-verde" cx="320" cy="152" r="31" />
+        <path class="p-verde" d="M252 298c0-124 135-124 135 0z" />
+        <path d="M269 76h44M269 88h28" stroke="#d8824f" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </svg>
+  )}
+</div>

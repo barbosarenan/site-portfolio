@@ -1,109 +1,101 @@
 ---
-import SumarioCase from "../../../components/SumarioCase.astro";
+import Volta from "../../../components/Volta.astro";
 import Base from "../../../layouts/Base.astro";
 import { diagnostico, arquitetura, versoes } from "../../../dados/compasso";
 import { compassoSchema } from "../../../dados/perfil";
 ---
 <Base titulo="Compasso: SEO e arquitetura de conteúdo · Renan Barbosa" descricao="Estudo demonstrativo de SEO e conteúdo para uma empresa fictícia de agendamento. Explore o diagnóstico, as decisões e a página construída." tituloCurto="Compasso" schema={[compassoSchema]}>
   <article class="compasso-case">
-    <header class="env case-abertura">
-      <p class="etiqueta">Projeto demonstrativo · empresa fictícia</p>
+    <header class="moldura abre">
+      <Volta href="/projetos/" texto="Projetos" />
       <h1>Uma página que explica<br class="quebra" /> antes de convencer.</h1>
-      <p class="introducao">Compasso. SEO e arquitetura de conteúdo para um software fictício de agendamento, da mensagem inicial à demonstração navegável.</p>
-      <div class="case-acoes"><a class="botao" href="/demonstracoes/compasso/depois/">Explorar a página</a><a class="botao vazado" href="#diagnostico">Ver o diagnóstico</a></div>
-      <dl class="ficha"><div><dt>Frentes</dt><dd>SEO · conteúdo · web</dd></div><div><dt>Entrega</dt><dd>Diagnóstico + página demonstrativa</dd></div><div><dt>Natureza</dt><dd>Estudo autoral com apoio de IA</dd></div></dl>
+      <p class="abertura-texto">Compasso. SEO e arquitetura de conteúdo para um software fictício de agendamento, da mensagem inicial à demonstração navegável.</p>
+      <div class="acoes"><a class="botao" href="/demonstracoes/compasso/depois/">Explorar a página</a><a class="botao contorno" href="#diagnostico">Ver o diagnóstico</a></div>
+      <dl class="ficha ficha-larga"><div><dt>Natureza</dt><dd>Projeto demonstrativo, empresa fictícia</dd></div><div><dt>Frentes</dt><dd>SEO, conteúdo e web</dd></div><div><dt>Entrega</dt><dd>Diagnóstico e página demonstrativa</dd></div><div><dt>Autoria</dt><dd>Estudo autoral com apoio de IA</dd></div></dl>
     </header>
-    <SumarioCase itens={[["contexto", "Contexto"], ["diagnostico", "Diagnóstico"], ["arquitetura", "Arquitetura"], ["entrega", "Entrega"], ["validacao", "Validação"]]} />
+    <nav class="moldura sumario" aria-label="Neste case">
+      <ul role="list">{[["contexto", "Contexto"], ["diagnostico", "Diagnóstico"], ["arquitetura", "Arquitetura"], ["entrega", "Entrega"], ["validacao", "Validação"]].map(([id, texto]) => <li><a class="link" href={"#" + id}>{texto}</a></li>)}</ul>
+    </nav>
 
-    <div class="env comparacao" aria-label="Comparação da mensagem principal">
-      <section class="versao original"><span class="mini-label">01 · ponto de partida simulado</span><h2>{versoes.antes.h1}</h2><p>Uma mensagem abrangente, sem indicar produto, público ou utilidade.</p><a href="/demonstracoes/compasso/antes/">Abrir a versão inicial&nbsp;<span aria-hidden="true">↗</span></a></section>
-      <section class="versao proposta"><span class="mini-label">02 · proposta implementada</span><h2>{versoes.depois.h1}</h2><p>Categoria, público e funções explícitos. Um próximo passo que permite conhecer a proposta.</p><a href="/demonstracoes/compasso/depois/">Abrir a versão proposta&nbsp;<span aria-hidden="true">↗</span></a></section>
+    <div class="moldura comparacao" aria-label="Comparação da mensagem principal">
+      <section class="versao original"><span class="apoio">Ponto de partida simulado</span><h2>{versoes.antes.h1}</h2><p>Uma mensagem abrangente, sem indicar produto, público ou utilidade.</p><a class="link" href="/demonstracoes/compasso/antes/">Abrir a versão inicial</a></section>
+      <section class="versao proposta"><span class="apoio">Proposta implementada</span><h2>{versoes.depois.h1}</h2><p>Categoria, público e funções explícitos. Um próximo passo que permite conhecer a proposta.</p><a class="link" href="/demonstracoes/compasso/depois/">Abrir a versão proposta</a></section>
     </div>
 
-    <section class="env case-secao" id="contexto">
-      <div class="secao-titulo"><span class="rotulo">01 · contexto</span><h2>O visitante precisava entender o que estava sendo oferecido.</h2></div>
+    <section class="moldura secao par" id="contexto">
+      <div class="secao-titulo"><h2>O visitante precisava entender o que estava sendo oferecido.</h2></div>
       <div class="texto"><p>No briefing fictício, a Compasso oferece uma agenda online para profissionais autônomos. O desafio é transformar uma apresentação genérica em uma página que permita reconhecer o produto, entender seu uso e avaliar se ele faz sentido para a rotina do visitante.</p><p>A versão inicial foi criada especificamente para este exercício, com problemas de mensagem e estrutura documentados. Não corresponde a um site de cliente nem a um diagnóstico de desempenho real.</p><div class="nota"><strong>Escopo do estudo</strong><p>Análise do cenário, priorização, arquitetura de conteúdo, redação e implementação estática em Astro. O material foi desenvolvido com apoio de IA na estruturação, na redação e no código. Não inclui pesquisa com usuários, dados de ferramentas de busca ou operação de um software real.</p></div></div>
     </section>
 
-    <section class="env case-secao" id="diagnostico">
-      <div class="secao-titulo"><span class="rotulo">02 · diagnóstico</span><h2>Primeiro, clareza da oferta. Depois, aprofundamento.</h2><p>Prioridades qualitativas definidas para este cenário. Não representam impacto medido em tráfego.</p></div>
-      <div class="achados">{diagnostico.map((item) => <article class="achado"><div class="achado-top"><span>{item.id}</span><span>Prioridade {item.prioridade.toLowerCase()} · esforço {item.esforco.toLowerCase()}</span></div><h3>{item.problema}</h3><p>{item.evidencia}</p><p class="decisao"><strong>Decisão:</strong> {item.decisao}</p><details><summary>Como verificar e do que depende</summary><p>{item.validacao}</p><p><strong>Dependência:</strong> {item.dependencia}</p></details></article>)}</div>
+    <section class="moldura secao par" id="diagnostico">
+      <div class="secao-titulo"><h2>Primeiro, clareza da oferta. Depois, aprofundamento.</h2><p>Prioridades qualitativas definidas para este cenário. Não representam impacto medido em tráfego.</p></div>
+      <div class="achados">{diagnostico.map((item) => <article class="achado"><h3>{item.problema}</h3><p class="achado-peso">Prioridade {item.prioridade.toLowerCase()}, esforço {item.esforco.toLowerCase()}</p><p>{item.evidencia}</p><p class="decisao"><strong>Decisão:</strong> {item.decisao}</p><details><summary>Como verificar e do que depende</summary><p>{item.validacao}</p><p><strong>Dependência:</strong> {item.dependencia}</p></details></article>)}</div>
     </section>
 
-    <section class="env case-secao" id="arquitetura">
-      <div class="secao-titulo"><span class="rotulo">03 · arquitetura</span><h2>Organizar o conteúdo pelo momento de decisão.</h2></div>
-      <div class="texto"><p>“Agendamento online para autônomos” é uma hipótese de tema comercial coerente com a oferta. A escolha não foi baseada em volume de busca ou dificuldade de palavra-chave. Em um projeto real, essa hipótese precisaria ser confrontada com pesquisas de busca e linguagem do público.</p><div class="mapa" aria-label="Arquitetura proposta para o site fictício">{arquitetura.map((pagina) => <div class="mapa-item"><span class="mini-label">{pagina.estado}</span><h3>{pagina.objetivo}</h3><code>{pagina.rota}</code><p>{pagina.conteudo}</p></div>)}</div><p class="legenda">As rotas acima representam a arquitetura do produto fictício. Apenas a página inicial foi implementada, dentro da área de demonstrações do portfólio.</p><h3>Uma decisão de escopo</h3><p>Recursos e dúvidas aparecem primeiro na página principal. Criar diversas páginas rasas apenas para acomodar termos de busca fragmentaria a explicação. A expansão proposta dependeria de conteúdo suficiente para responder a uma necessidade distinta.</p></div>
+    <section class="moldura secao par" id="arquitetura">
+      <div class="secao-titulo"><h2>Organizar o conteúdo pelo momento de decisão.</h2></div>
+      <div class="texto"><p>“Agendamento online para autônomos” é uma hipótese de tema comercial coerente com a oferta. A escolha não foi baseada em volume de busca ou dificuldade de palavra-chave. Em um projeto real, essa hipótese precisaria ser confrontada com pesquisas de busca e linguagem do público.</p><div class="mapa" aria-label="Arquitetura proposta para o site fictício">{arquitetura.map((pagina) => <div class="mapa-item"><span class="apoio">{pagina.estado}</span><h3>{pagina.objetivo}</h3><code>{pagina.rota}</code><p>{pagina.conteudo}</p></div>)}</div><p class="legenda">As rotas acima representam a arquitetura do produto fictício. Apenas a página inicial foi implementada, dentro da área de demonstrações do portfólio.</p><h3>Uma decisão de escopo</h3><p>Recursos e dúvidas aparecem primeiro na página principal. Criar diversas páginas rasas apenas para acomodar termos de busca fragmentaria a explicação. A expansão proposta dependeria de conteúdo suficiente para responder a uma necessidade distinta.</p></div>
     </section>
 
-    <section class="env case-secao" id="entrega">
-      <div class="secao-titulo"><span class="rotulo">04 · entrega</span><h2>Do diagnóstico a uma experiência navegável.</h2></div>
-      <div class="texto"><p>A página construída apresenta o produto, explica o funcionamento e conduz a uma agenda ilustrativa. Os recursos são descritos em linguagem concreta e as perguntas frequentes deixam o escopo da demonstração explícito.</p><div class="sequencia" aria-label="Sequência de conteúdo da página"><span>Oferta</span><span aria-hidden="true">→</span><span>Funcionamento</span><span aria-hidden="true">→</span><span>Agenda</span><span aria-hidden="true">→</span><span>Dúvidas</span></div><div class="metadados"><span class="mini-label">Título e descrição implementados</span><strong>{versoes.depois.titulo}</strong><p>{versoes.depois.descricao}</p></div><p class="legenda">Exemplo de metadados da página. A apresentação em buscadores pode variar.</p><div class="case-acoes"><a class="botao" href="/demonstracoes/compasso/depois/">Navegar na demonstração</a><a class="botao vazado" href="/materiais/compasso-estudo.md" download>Baixar o estudo (.md)</a></div></div>
+    <section class="moldura secao par" id="entrega">
+      <div class="secao-titulo"><h2>Do diagnóstico a uma experiência navegável.</h2></div>
+      <div class="texto"><p>A página construída apresenta o produto, explica o funcionamento e conduz a uma agenda ilustrativa. Os recursos são descritos em linguagem concreta e as perguntas frequentes deixam o escopo da demonstração explícito.</p><ol class="sequencia" aria-label="Sequência de conteúdo da página"><li>Oferta</li><li>Funcionamento</li><li>Agenda</li><li>Dúvidas</li></ol><div class="metadados"><span class="apoio">Título e descrição implementados</span><strong>{versoes.depois.titulo}</strong><p>{versoes.depois.descricao}</p></div><p class="legenda">Exemplo de metadados da página. A apresentação em buscadores pode variar.</p><div class="acoes"><a class="botao" href="/demonstracoes/compasso/depois/">Navegar na demonstração</a><a class="botao contorno" href="/materiais/compasso-estudo.md" download>Baixar o estudo (.md)</a></div></div>
     </section>
 
-    <section class="env case-secao" id="validacao">
-      <div class="secao-titulo"><span class="rotulo">05 · validação</span><h2>O que a entrega permite avaliar.</h2></div>
+    <section class="moldura secao par" id="validacao">
+      <div class="secao-titulo"><h2>O que a entrega permite avaliar.</h2></div>
       <div class="texto"><ul class="validacao-lista"><li><strong>Coerência:</strong> título, abertura e seções descrevem a mesma proposta de produto.</li><li><strong>Navegação:</strong> a ação principal leva à agenda ilustrativa e os links internos conectam as seções.</li><li><strong>Estrutura:</strong> HTML estático, hierarquia de títulos e perguntas expansíveis com controles nativos.</li><li><strong>Limites:</strong> demonstrações identificadas como fictícias, com diretiva de não indexação e fora do sitemap.</li></ul><div class="nota"><strong>Entrega construída, sem resultados de negócio atribuídos.</strong><p>Este estudo não apresenta ganhos de tráfego, conversão ou posicionamento. Esses efeitos exigiriam um produto real, uma base de comparação e acompanhamento após a publicação.</p></div><h3>O próximo passo em um projeto real</h3><p>Validar a linguagem com o público, pesquisar consultas e concorrentes e instrumentar o caminho entre visita e pedido de demonstração. Essas observações ajudariam a revisar o conteúdo e decidir se a arquitetura precisa crescer.</p></div>
     </section>
   </article>
 </Base>
 
 <style>
-  .compasso-case { --verde: #2A6041; --verde-claro: #F4F1EA; }
-  .case-abertura { padding-block: 36px 40px; }
-  .voltar { display: inline-block; padding: 8px 0; margin-bottom: 32px; font-size: 13px; color: var(--muted); }
-  .etiqueta, .mini-label { font: 11px/1.6 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-  .etiqueta { color: var(--muted); margin-bottom: 18px; }
-  h1 { max-width: 21ch; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; }
-  .introducao { margin: 24px 0; max-width: 62ch; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
-  .case-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ficha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin: 40px 0 0; }
-  dt { font: 11px var(--mono); text-transform: uppercase; color: var(--muted); }
-  dd { margin: 8px 0 0; font-size: 14px; }
-  .comparacao { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--line); border-radius: var(--raio); overflow: hidden; }
-  .versao { padding: clamp(24px, 4vw, 46px); display: flex; flex-direction: column; }
-  .original { background: var(--surface-2); }
-  .proposta { background: var(--tinta-verde); background-blend-mode: normal, multiply, normal; color: #F4F1EA; }
-  .versao h2 { margin: 28px 0 20px; max-width: 20ch; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.12; }
-  .versao p { font-size: 15px; max-width: 40ch; }
-  .original p, .original .mini-label { color: var(--muted); }
-  .proposta p, .proposta .mini-label { color: #F4F1EA; }
-  .versao a { padding: 10px 0; margin-top: auto; font-size: 13px; }
-  .proposta a:hover { color: #F4F1EA; }
-  .sumario { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 24px; border-bottom: 1px solid var(--line); }
-  .sumario a { padding: 8px 0; font-size: 13px; }
-  .case-secao { display: grid; grid-template-columns: 1fr 1.65fr; gap: 64px; padding-block: 64px; border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
-  .secao-titulo h2 { font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
-  .secao-titulo > p { color: var(--muted); font-size: 14px; margin-top: 20px; }
-  .texto > p { color: var(--muted); }
-  .texto h3 { margin: 28px 0 14px; }
-  .nota { margin: 24px 0; padding: 22px; border-left: 3px solid var(--line-strong); background: var(--surface-2); border-radius: 0; }
-  .nota p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-  .achados { display: grid; gap: 16px; }
-  .achado { padding: 24px; border: 1.5px solid var(--line); border-radius: var(--raio); background: var(--card); }
-  .achado-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: 12px/1.5 var(--mono); color: var(--muted); margin-bottom: 16px; }
-  .achado h3 { margin-bottom: 12px; }
-  .achado p { font-size: 14px; color: var(--muted); }
-  .achado .decisao { color: var(--text); }
-  details { border-top: 1px solid var(--line); padding-top: 12px; }
-  summary { cursor: pointer; font-size: 13px; padding: 5px 0; }
-  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  details p { margin-top: 12px; }
-  .mapa { display: grid; gap: 12px; margin-top: 24px; }
-  .mapa-item { padding: 20px; border: 1.5px solid var(--line); border-radius: var(--raio); background: var(--card); }
-  .mapa-item:first-child { box-shadow: 4px 4px 0 var(--orange); }
-  .mapa-item .mini-label { color: var(--muted); }
-  .mapa-item h3 { margin: 8px 0; }
-  .mapa-item code { font: 12px var(--mono); overflow-wrap: anywhere; color: var(--muted); }
-  .mapa-item p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-  .texto .legenda { font-size: 12px; margin-top: 12px; }
-  .sequencia { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 24px 0; font: 12px var(--mono); }
-  .sequencia span:not([aria-hidden]) { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
-  .metadados { padding: 24px; border: 1.5px solid var(--line); border-radius: var(--raio); background: var(--card); }
-  .metadados .mini-label { color: var(--muted); }
-  .metadados strong { display: block; font-size: 20px; margin: 14px 0 8px; }
-  .metadados p { color: var(--muted); font-size: 14px; margin: 0; }
-  .validacao-lista { padding-left: 20px; margin: 0; }
-  .validacao-lista li { margin-bottom: 14px; color: var(--muted); }
-  .validacao-lista strong { color: var(--text); }
-  @media (max-width: 760px) { .case-secao { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; } .comparacao { grid-template-columns: 1fr; } .ficha { grid-template-columns: 1fr; gap: 20px; } .quebra { display: none; } .sumario { gap: 4px 18px; } }
+  .ficha-larga { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0 var(--vao); margin-top: var(--e-3); }
+  .quebra { display: none; }
+  .sumario { margin-block: var(--e-2) var(--e-4); }
+  .sumario ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .comparacao { display: grid; grid-template-columns: 1fr 1fr; }
+  .versao { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); padding: clamp(1.5rem, 1rem + 2.4vw, 3.5rem); }
+  .versao h2 { margin-top: var(--e-2); }
+  .versao p { max-width: 38ch; }
+  .versao a { margin-top: auto; }
+  .original { background: var(--papel-fundo); }
+  .original h2 { color: var(--tinta-2); }
+  .proposta { background: var(--prancha-web); color: #f1f2ea; }
+  .proposta .apoio { color: #dfe8dc; }
+  .proposta :focus-visible { outline-color: #f1f2ea; }
+  .secao-titulo { display: grid; gap: var(--e-2); }
+  .secao-titulo h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); }
+  .secao-titulo p, .legenda-case, .achado p, .mapa-item p, .metadados p { color: var(--tinta-2); }
+  .texto { display: grid; gap: var(--e-3); justify-items: start; }
+  .texto > p { font: 400 clamp(1.125rem, 1.05rem + .3vw, 1.25rem)/1.65 var(--leitura); max-width: 60ch; }
+  .texto .legenda { min-height: 0; margin: 0; max-width: 60ch; text-align: left; font: 400 1rem/1.5 var(--sans); }
+  .texto h3 { margin-top: var(--e-2); }
+  .nota { width: 100%; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); background: var(--papel-fundo); }
+  .nota p { margin-top: .5rem; color: var(--tinta-2); max-width: 60ch; }
+  .achado { padding-block: var(--e-3); border-top: 1px solid var(--linha); display: grid; gap: .6rem; }
+  .achado:last-child { border-bottom: 1px solid var(--linha); }
+  .achado p { max-width: 62ch; }
+  .achado .decisao { color: var(--tinta); }
+  .achado .achado-peso { font-size: 1rem; }
+  summary { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; padding-bottom: .1em; border-radius: 50%; background: var(--figura); color: var(--sobre-figura); line-height: 1; }
+  details[open] summary::before { content: "–"; }
+  details p + p { margin-top: .5rem; }
+  .mapa { width: 100%; }
+  .mapa-item { padding-block: 1.25rem; border-top: 1px solid var(--linha); display: grid; gap: .35rem; }
+  .mapa-item:last-child { border-bottom: 1px solid var(--linha); }
+  .mapa-item h3 { margin: 0; }
+  .mapa-item code { overflow-wrap: anywhere; font-size: 1rem; }
+  .sequencia { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 0; font-weight: 600; }
+  .sequencia li { display: inline-flex; align-items: center; }
+  .sequencia li:not(:last-child)::after { content: ""; width: 1.75rem; height: 2px; margin-inline: .75rem; background: var(--cobre); }
+  .metadados { width: 100%; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); background: var(--papel-fundo); }
+  .metadados strong { display: block; margin-block: .5rem; font-size: 1.375rem; line-height: 1.25; }
+  .metadados p { max-width: 60ch; }
+  .validacao-lista { padding-left: 1.2em; display: grid; gap: .8rem; max-width: 62ch; color: var(--tinta-2); }
+  .validacao-lista strong { color: var(--tinta); }
+  .validacao-lista li::marker { color: var(--cobre-texto); }
+  @media (max-width: 759px) { .comparacao { grid-template-columns: 1fr; width: 100%; } .versao { padding: 1.75rem var(--margem); } }
 </style>
