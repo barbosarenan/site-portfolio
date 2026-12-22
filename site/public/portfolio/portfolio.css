@@ -6,11 +6,6 @@
    ========================================================================== */
 
 /* 1. Fontes: auto-hospedadas (a CSP do vercel.json só aceita fontes do domínio) */
-@font-face{font-family:"Inter";src:url("/fonts/inter-400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Inter";src:url("/fonts/inter-600.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Inter";src:url("/fonts/inter-700.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Roboto Mono";src:url("/fonts/roboto-mono-400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Roboto Mono";src:url("/fonts/roboto-mono-500.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* 2. Tokens */
@@ -43,9 +38,8 @@
   --wall-1:#E3EADF;--wall-2:#EFE5D6;   /* tela da área de trabalho */
   --scroll:#50775B #D6D3C6;
   /* tipografia */
-  --font:"Inter",system-ui,sans-serif;
-  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
-  --mono:"Roboto Mono","Inter",monospace;
+  --font:"Bricolage Grotesque",system-ui,sans-serif;   /* uma família só: títulos, textos e rótulos */
+  --display:var(--font);
   --fs-h1:clamp(2.5rem,1.55rem + 4.3vw,5.4rem);
   --fs-h2:clamp(1.75rem,1.3rem + 1.9vw,2.75rem);
   --fs-h3:clamp(1.125rem,1rem + .55vw,1.4rem);
@@ -101,7 +95,7 @@ h1,h2,h3{font-family:var(--display);font-optical-sizing:auto;font-weight:700;let
 h1{font-size:var(--fs-h1);line-height:1}
 h2{font-size:var(--fs-h2);line-height:1.1}
 h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
-.label{font:500 var(--fs-small)/1.45 var(--mono);letter-spacing:.02em}
+.label{font:500 var(--fs-small)/1.45 var(--font);letter-spacing:.02em}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;z-index:50;top:8px;left:8px;transform:translateY(-160%);padding:10px 16px;background:var(--fill);color:var(--on-fill);font-weight:600}
 .skip:focus{transform:none}
@@ -325,7 +319,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   color:var(--ink);text-decoration:none;
   transition:translate var(--dur-2) var(--ease-out),box-shadow var(--dur-2) var(--ease-out)}
 @media(hover:hover) and (pointer:fine){.related-card:hover{translate:-2px -2px;box-shadow:var(--sh-hover)}}
-.related-category{justify-self:start;padding:3px 9px;border-radius:var(--r-pill);background:var(--sage);font:500 .75rem/1.45 var(--mono)}
+.related-category{justify-self:start;padding:3px 9px;border-radius:var(--r-pill);background:var(--sage);font:500 .75rem/1.45 var(--font)}
 .related-card p{color:var(--muted)}
 @media(max-width:640px){.related-grid{grid-template-columns:minmax(0,1fr)}}
 
@@ -389,7 +383,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 /* Home: como eu trabalho */
 .como-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-grid)}
 .como-grid li{padding:var(--inset);}
-.como-n{display:block;margin-bottom:10px;color:var(--accent-text);font:500 var(--fs-small)/1 var(--mono)}
+.como-n{display:block;margin-bottom:10px;color:var(--accent-text);font:500 var(--fs-small)/1 var(--font)}
 .como-grid h3{margin-bottom:8px}
 .como-grid p{color:var(--muted)}
 @media(max-width:1000px){.como-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -497,11 +491,11 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .bento .bento-main{grid-row:span 2;justify-content:center;padding:var(--inset-lg);background:var(--fill)}
 .bento-main h3{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.5rem);color:var(--on-fill)}
 .bento-main p{max-width:46ch;color:var(--on-fill-muted)!important}
-.bento-main .bento-kicker{color:var(--on-fill-warm)!important;font:500 var(--fs-small)/1.4 var(--mono)}
+.bento-main .bento-kicker{color:var(--on-fill-warm)!important;font:500 var(--fs-small)/1.4 var(--font)}
 .bento-card{padding:var(--inset);}
 .bento-soft{grid-column:1/-1;padding-top:6px}
 .bento-soft ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-.bento-soft li{display:inline-flex;padding:5px 12px;border-radius:var(--r-pill);background:var(--sage);color:var(--ink);font:600 var(--fs-small)/1.38 var(--font)}
+.bento-soft li{display:inline-flex;padding:4px 12px;border:1px solid var(--art-mark);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:600 var(--fs-small)/1.38 var(--font)}
 @media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .bento-main{grid-column:1/-1;grid-row:auto}}
 @media(max-width:480px){.bento{grid-template-columns:minmax(0,1fr)}}
 
