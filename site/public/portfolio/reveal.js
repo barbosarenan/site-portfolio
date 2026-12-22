@@ -1,17 +1,22 @@
+// Entrada suave dos cards que ainda não estão na tela. Sem JS ou com redução de movimento, nada fica escondido.
 (() => {
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  if (preference.matches || !("IntersectionObserver" in window)) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  if (calm.matches || !("IntersectionObserver" in window)) return;
   const targets = document.querySelectorAll(
     ".work-card, .como-grid > li, .detail-grid > article, .related-grid > li, .bento > article:not(.bento-soft)",
   );
   const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (!preference.matches && !entry.target.matches(":focus-within")) {
-        entry.target.classList.add("rb-revealed");
-      }
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!target.classList.contains("rb-wait")) continue;
+      target.classList.replace("rb-wait", "rb-revealed");
+      // Sem a classe, o card volta a responder ao mouse.
+      target.addEventListener("animationend", (e) => e.target === target && target.classList.remove("rb-revealed"));
     }
-  }, { threshold: 0.12 });
-  for (const target of targets) observer.observe(target);
+  }, { threshold: 0.08 });
+  for (const target of targets) {
+    if (target.getBoundingClientRect().top > innerHeight) target.classList.add("rb-wait");
+    observer.observe(target);
+  }
 })();

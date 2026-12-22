@@ -1,4 +1,4 @@
-// Ilustração da home em traço tremido (boiled lines): 3 quadros com ruído e troca por CSS.
+// Ilustração da home em traço vivo: 3 versões do mesmo contorno, e uma vira a outra sem corte.
 (() => {
 const svg=document.getElementById('boil');if(!svg)return;
 const R=(sd=>()=>((sd=Math.imul(sd^sd>>>15,1|sd)+0x6D2B79F5|0)>>>0)/4294967296);
@@ -27,7 +27,8 @@ const S=[
 ];
 const F=[1,2,3].map(k=>{const rnd=R(k*977);return S.map(e=>path(e.p,e.c,rnd,e.w>6?2.4:2.2))});
 const AQ=['mark','spark','spark2','prog'];
-const one=(e,i)=>{const aq=e.r&&e.r.split(' ').some(x=>AQ.includes(x));return `<g class="el ${e.r?e.r.split(' ').map(x=>'r-'+x).join(' '):''}"${aq?' filter="url(#aq-ilus)"':''}>`+(aq?F.slice(0,1):F).map((fr,k)=>`<path class="f f${k+1}" d="${fr[i]}" fill="${e.f||'none'}" stroke="${e.s}" stroke-width="${e.w||0}"${e.o?` stroke-opacity="${e.o}"`:''}${e.d?' pathLength="1"':''}/>`).join('')+'</g>'};
+const flow=v=>`<animate attributeName="d" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${[...v,v[0]].join(';')}"/>`;
+const one=(e,i)=>{const aq=e.r&&e.r.split(' ').some(x=>AQ.includes(x));return `<g class="el ${e.r?e.r.split(' ').map(x=>'r-'+x).join(' '):''}"${aq?' filter="url(#aq-ilus)"':''}>`+F.slice(0,1).map(fr=>`<path d="${fr[i]}" fill="${e.f||'none'}" stroke="${e.s}" stroke-width="${e.w||0}"${e.o?` stroke-opacity="${e.o}"`:''}>${aq?'':flow(F.map(x=>x[i]))}</path>`).join('')+'</g>'};
 let h='',i=0;while(i<S.length){if(S[i].r&&S[i].r.startsWith('vid')){let g='';while(i<S.length&&S[i].r&&S[i].r.startsWith('vid')){g+=one(S[i],i);i++}h+=`<g class="r-vidbox">${g}</g>`}else{h+=one(S[i],i);i++}}
 const DEFS='<defs><filter id="aq-ilus" x="-20%" y="-300%" width="140%" height="700%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045 0.03" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="5s" values="0.05 0.03;0.03 0.055;0.055 0.035;0.05 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"><animate attributeName="scale" dur="5s" values="5;7;3.5;5" repeatCount="indefinite"/></feDisplacementMap><feGaussianBlur in="d" stdDeviation=".5" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.05" result="ga"/><feComposite in="b" in2="ga" operator="in"/></filter></defs>';
 svg.innerHTML=DEFS+h;

@@ -65,8 +65,8 @@
   --sh-card:5px 5px 0 var(--shadow-ink);      /* todo card */
   --sh-hover:7px 7px 0 var(--shadow-ink);     /* card clicável sob o mouse */
   /* movimento */
-  --ease-out:cubic-bezier(.22,1,.36,1);
-  --dur-1:140ms;--dur-2:240ms;--dur-3:440ms;
+  --ease-out:cubic-bezier(.25,.75,.3,1);   /* chega devagar, sem tranco */
+  --dur-1:220ms;--dur-2:420ms;--dur-3:760ms;
 }
 /* tema escuro: ThemeHead.astro define data-theme a partir do sistema ou da escolha no botão */
 :root[data-theme="dark"]{
@@ -117,14 +117,14 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   border:var(--stroke) solid var(--line-strong);border-radius:var(--r-pill);
   background:var(--fill);color:var(--on-fill);box-shadow:var(--sh-control);
   font:600 .95rem/1.2 var(--font);text-decoration:none;text-align:center;
-  transition:translate var(--dur-1) ease,box-shadow var(--dur-1) ease,background-color var(--dur-1) ease}
+  transition:translate var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out),background-color var(--dur-1) ease}
 .button:hover{background:var(--fill-hover)}
 .button-light{background:var(--card);color:var(--ink)}
 .button-light:hover{background:var(--sage)}
 .button-white{background:var(--on-fill);color:#1B4D35}
 .button-white:hover{background:var(--on-fill-muted)}
 @media(hover:hover) and (pointer:fine){.button:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--shadow-ink)}}
-.button:active{translate:3px 3px;box-shadow:0 0 0 var(--shadow-ink)}
+.button:active{transition-duration:90ms;translate:3px 3px;box-shadow:0 0 0 var(--shadow-ink)}
 
 /* Links de texto com seta */
 .reading,.quiet{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -159,9 +159,9 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .theme-sun,:root[data-theme="dark"] .theme-moon{opacity:0;transform:rotate(-18deg) scale(.7)}
 :root[data-theme="dark"] .theme-sun{opacity:1;transform:none}
 @media(prefers-reduced-motion:no-preference){.site-theme-toggle[data-theme-interacted] svg{transition:opacity 190ms ease-out,transform 220ms var(--ease-out)}}
-.hd2-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:var(--stroke) solid var(--line-strong);border-radius:var(--r-pill);background:var(--fill);color:var(--on-fill);box-shadow:var(--sh-control);font-weight:600;font-size:.95rem;text-decoration:none;transition:translate var(--dur-1) ease,box-shadow var(--dur-1) ease}
+.hd2-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:var(--stroke) solid var(--line-strong);border-radius:var(--r-pill);background:var(--fill);color:var(--on-fill);box-shadow:var(--sh-control);font-weight:600;font-size:.95rem;text-decoration:none;transition:translate var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out)}
 @media(hover:hover) and (pointer:fine){.hd2-cta:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--shadow-ink)}}
-.hd2-cta:active{translate:3px 3px;box-shadow:0 0 0 var(--shadow-ink)}
+.hd2-cta:active{transition-duration:90ms;translate:3px 3px;box-shadow:0 0 0 var(--shadow-ink)}
 @media(min-width:761px){.hd2{position:sticky;top:0}}
 @media(min-width:761px) and (max-width:860px){.hd2-nav a{padding:0 10px}}
 @media(max-width:760px){
@@ -304,26 +304,21 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .hero3-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.6vw,32px)}
 @media(max-width:820px){.hero3{grid-template-columns:minmax(0,1fr);gap:8px}}
 
-/* Ilustração em traço tremido (3 quadros alternados) */
+/* Ilustração em traço vivo: o contorno ondula devagar (boil.js e desk.js) */
 .boil{position:relative;isolation:isolate;justify-self:end;width:min(100%,460px)}
 .boil::before{content:"";position:absolute;inset:-6% -4% -10% -8%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
 .boil svg{width:100%;height:auto;overflow:visible}
 @media(max-width:820px){.boil{justify-self:center;width:min(76%,300px)}}
 .bl{overflow:visible}
-:is(.boil,.bl) .f{opacity:0;animation:boil .48s steps(1,end) infinite}
-:is(.boil,.bl) .f2{animation-delay:-.16s}
-:is(.boil,.bl) .f3{animation-delay:-.32s}
-@keyframes boil{0%{opacity:1}33.34%,100%{opacity:0}}
-.boil .el[filter] .f{opacity:1;animation:none}
 .boil .el{transform-box:fill-box}
-.boil .r-cur{transform-origin:0 0;animation:b-cur 10s cubic-bezier(.45,0,.2,1) infinite}
-.boil .r-mark{transform-origin:0 50%;animation:b-mark 10s cubic-bezier(.3,0,.2,1) infinite}
-.boil .r-prog{transform-origin:0 50%;animation:b-prog 10s cubic-bezier(.45,.05,.55,.95) infinite}
-.boil .r-spark{transform-origin:50% 50%;animation:b-spark 5s ease-in-out infinite}
-@keyframes b-cur{0%,8%{translate:46px -34px;scale:1}34%{translate:0 0;scale:1}38%{scale:.88}42%,80%{translate:0 0;scale:1}100%{translate:46px -34px}}
+.boil .r-cur{transform-origin:0 0;animation:b-cur 12s cubic-bezier(.5,0,.3,1) infinite}
+.boil .r-mark{transform-origin:0 50%;animation:b-mark 12s cubic-bezier(.4,0,.3,1) infinite}
+.boil .r-prog{transform-origin:0 50%;animation:b-prog 12s cubic-bezier(.45,.05,.55,.95) infinite}
+.boil .r-spark{transform-origin:50% 50%;animation:b-spark 7s ease-in-out infinite}
+@keyframes b-cur{0%,8%{translate:46px -34px;scale:1}34%{translate:0 0;scale:1}38%{scale:.93}43%,80%{translate:0 0;scale:1}100%{translate:46px -34px}}
 @keyframes b-mark{0%,38%{scale:0 1;opacity:1}56%,84%{scale:1 1;opacity:1}96%,100%{scale:1 1;opacity:0}}
-@keyframes b-prog{from{scale:.12 1}to{scale:1 1}}
-@keyframes b-spark{0%,100%{rotate:0deg;scale:1}50%{rotate:12deg;scale:1.12}}
+@keyframes b-prog{0%{scale:.12 1;opacity:0}5%{scale:.12 1;opacity:1}86%{scale:1 1;opacity:1}96%,100%{scale:1 1;opacity:0}}
+@keyframes b-spark{0%,100%{rotate:0deg;scale:1}50%{rotate:9deg;scale:1.08}}
 /* Fora da tela, tudo para (boil.js e desk.js marcam .is-paused) */
 .is-paused,.is-paused *{animation-play-state:paused!important}
 
@@ -495,22 +490,24 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 
 /* 6. Movimento: discreto, uma vez, e nunca com redução de movimento */
 @media (prefers-reduced-motion:no-preference){
-  @keyframes rb-text-reveal{from{opacity:.62;transform:translateY(8px)}to{opacity:1;transform:none}}
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}          /* troca de página em esmaecimento */
+  ::view-transition-group(root){animation-duration:320ms}
+  @keyframes rb-text-reveal{from{opacity:.4;translate:0 10px}to{opacity:1;translate:0 0}}
   :is(.hero3,.case-hero) h1,.hero3-lead,.case-hero h1+p{animation:rb-text-reveal var(--dur-3) var(--ease-out) backwards}
-  .hero3-lead,.case-hero h1+p{animation-delay:60ms}
-  .rb-revealed:not(:focus-within){animation:rb-in-view var(--dur-3) var(--ease-out) both}
-  @keyframes rb-in-view{from{translate:0 10px;opacity:.7}to{translate:0 0;opacity:1}}
+  .hero3-lead,.case-hero h1+p{animation-delay:90ms}
+  /* reveal.js: .rb-wait antes de entrar na tela; .rb-revealed só durante a entrada */
+  @media screen{.rb-wait:not(:focus-within){opacity:0}}
+  .rb-revealed{animation:rb-in-view var(--dur-3) var(--ease-out) backwards}
+  @keyframes rb-in-view{from{translate:0 16px;opacity:0}to{translate:0 0;opacity:1}}
   @media(min-width:641px){
-    :is(.work-grid,.como-grid,.detail-grid,.related-grid)>.rb-revealed:nth-child(2){animation-delay:50ms}
-    :is(.work-grid,.como-grid,.detail-grid,.related-grid)>.rb-revealed:nth-child(3){animation-delay:100ms}
-    .como-grid>.rb-revealed:nth-child(4){animation-delay:150ms}
+    :is(.work-grid,.como-grid,.detail-grid,.related-grid)>.rb-revealed:nth-child(2){animation-delay:80ms}
+    :is(.work-grid,.como-grid,.detail-grid,.related-grid)>.rb-revealed:nth-child(3){animation-delay:160ms}
+    .como-grid>.rb-revealed:nth-child(4){animation-delay:240ms}
   }
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
-  :is(.boil,.bl) .f{opacity:0}
-  :is(.boil,.bl) .f1{opacity:1}
-  .boil .el[filter] .f{opacity:1}
   .boil :is(.r-cur,.r-mark,.r-prog,.r-spark){animation:none}
   :is(.button,.hd2-cta,.work-card,.related-card):is(:hover,:active){translate:none}
 }

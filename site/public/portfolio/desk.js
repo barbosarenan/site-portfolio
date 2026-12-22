@@ -1,4 +1,4 @@
-// Sobre: "área de trabalho" desenhada à mão, no mesmo traço tremido da home.
+// Sobre: "área de trabalho" desenhada à mão, no mesmo traço vivo da home.
 (() => {
   const desk = document.getElementById("desk");
   if (!desk) return;
@@ -6,7 +6,9 @@
   const sub = (pts, closed, seg) => { const o = []; const n = pts.length; for (let i = 0; i < (closed ? n : n - 1); i++) { const a = pts[i], b = pts[(i + 1) % n]; const k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / seg)); for (let j = 0; j < k; j++) o.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]); } if (!closed) o.push(pts[n - 1]); return o; };
   const path = (pts, closed, rnd, amp, seg = 40) => { const q = sub(pts, closed, seg).map(([x, y]) => [x + (rnd() - .5) * amp, y + (rnd() - .5) * amp]); const n = q.length; const g = i => closed ? q[(i + n) % n] : q[Math.max(0, Math.min(n - 1, i))]; let d = `M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`; for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2); d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; } return d + (closed ? "Z" : ""); };
   const rr = (x, y, w, h, r) => { const c = r * .3; return [[x + r, y], [x + w - r, y], [x + w - c, y + c], [x + w, y + r], [x + w, y + h - r], [x + w - c, y + h - c], [x + w - r, y + h], [x + r, y + h], [x + c, y + h - c], [x, y + h - r], [x, y + r], [x + c, y + c]]; };
-  const frames = (svg, S, amp, seg) => { svg.innerHTML = [1, 2, 3].map(k => { const rnd = R(k * 977 + S.length); return `<g class="f f${k}">` + S.map(e => `<path d="${path(e.p, e.c, rnd, amp, seg)}" fill="${e.f || "none"}" stroke="${e.s || "none"}" stroke-width="${e.w || 0}"/>`).join("") + "</g>"; }).join(""); };
+  // Três versões do mesmo contorno; o navegador passa de uma para a outra sem corte.
+  const flow = v => `<animate attributeName="d" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${[...v, v[0]].join(";")}"/>`;
+  const frames = (svg, S, amp, seg) => { const F = [1, 2, 3].map(k => { const rnd = R(k * 977 + S.length); return S.map(e => path(e.p, e.c, rnd, amp, seg)); }); svg.innerHTML = S.map((e, i) => `<path d="${F[0][i]}" fill="${e.f || "none"}" stroke="${e.s || "none"}" stroke-width="${e.w || 0}">${flow(F.map(x => x[i]))}</path>`).join(""); };
 
   const fr = document.getElementById("desk-fr");
   const bar = desk.querySelector(".desk-bar");
@@ -50,6 +52,10 @@
   }
   desk.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) cats.find(c => c.dataset.g === pinned)?.click(); });
 
-  // Pausa o traço tremido quando a área sai da tela.
-  new IntersectionObserver(([e]) => desk.closest(".desk-wrap").classList.toggle("is-paused", !e.isIntersecting)).observe(desk);
+  // O traço para fora da tela e com redução de movimento.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), svgs = desk.closest(".desk-wrap").querySelectorAll("svg.bl");
+  let visible = false;
+  const sync = () => { for (const s of svgs) visible && !calm.matches ? s.unpauseAnimations() : s.pauseAnimations(); };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(desk);
+  calm.addEventListener("change", sync); sync();
 })();
