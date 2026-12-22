@@ -37,7 +37,7 @@ site/
   astro.config.mjs
   package.json
   package-lock.json
-vercel.json               configuração de build e headers
+  vercel.json             configuração de build e headers
 .github/workflows/site.yml
 ~~~
 
@@ -49,7 +49,7 @@ site/src/dados/perfil.ts
 
 ## Vercel
 
-O projeto usa site/ como Root Directory na Vercel. O vercel.json mantém o framework como Astro, define npm ci + npm run build e adiciona headers de segurança.
+O projeto usa site/ como Root Directory na Vercel. Por isso o vercel.json fica dentro de site/: na raiz do repositório ele é ignorado. O arquivo mantém o framework como Astro, define npm ci + npm run build e adiciona headers de segurança.
 
 Antes de usar um domínio próprio, atualize a propriedade site em astro.config.mjs e o sitemap em public/robots.txt.
 
