@@ -87,33 +87,4 @@ export const areas = [
   },
 ];
 
-export const casos = [
-  {
-    titulo: "Artigos no Google e na IA",
-    categoria: "Case profissional",
-    papel: "SEO · GEO · AEO · conteúdo",
-    texto: "Acompanhamento mensal e otimização de cerca de 20 artigos de um blog B2B, no Google e nas respostas de IA.",
-    href: "/projetos/artigos-seo-geo/",
-  },
-  {
-    titulo: "Redesign de site institucional B2B",
-    categoria: "Case profissional",
-    papel: "web · SEO · conteúdo",
-    texto: "Redesign do site WordPress de uma empresa B2B de tecnologia e análise de dados, com estrutura de conteúdo, tema próprio, SEO técnico e performance.",
-    href: "/projetos/site-institucional/",
-  },
-  {
-    titulo: "Marketing em empresa de tecnologia",
-    categoria: "Experiência profissional",
-    papel: "marketing · SEO · conteúdo · web",
-    texto: "Atuação em marketing digital, com foco em estratégia de conteúdo, SEO e evolução de experiências web.",
-  },
-  {
-    titulo: "Vireo Digital",
-    categoria: "Projeto paralelo",
-    papel: "estratégia · marketing · produto",
-    texto: "Projeto voltado à aplicação de estratégia, posicionamento, design, performance e tecnologia na construção de soluções digitais.",
-  },
-];
-
 

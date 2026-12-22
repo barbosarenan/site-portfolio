@@ -17,7 +17,7 @@ Os três cases profissionais descrevem projetos reais e preservam a identidade d
 ${link("Início", "/", "Apresentação e trabalhos selecionados.")}
 ${link("Sobre Renan Barbosa", "/sobre/", "Trajetória, formação, competências e ferramentas.")}
 ${link("Serviços freelance", "/servicos/", "Escopo para sites, SEO, GEO, AEO e edição de vídeo; orçamento por e-mail.")}
-${link("Projetos", "/projetos/", "Índice de cases profissionais e projeto paralelo.")}
+${link("Projetos", "/projetos/", "Índice dos cases profissionais.")}
 
 ## Cases profissionais
 

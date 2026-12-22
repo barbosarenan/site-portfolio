@@ -1,14 +1,5 @@
 // Conteúdo em inglês das páginas /en/. Os textos em português ficam em perfil.ts e nas próprias páginas.
 
-export const projectsEn = [
-  {
-    titulo: "Vireo Digital",
-    categoria: "Side project",
-    papel: "strategy · marketing · product",
-    texto: "A project focused on applying strategy, positioning, design, performance and technology to build digital solutions.",
-  },
-];
-
 export const trajetoriaEn = [
   { quando: "2024 · today", titulo: "Marketing Analyst", texto: "Technical SEO, B2B content, WordPress, GEO and AI-assisted routines at a technology company. In 2024, I also worked in outbound prospecting as an SDR.", atual: true },
   { quando: "2023", titulo: "Digital marketing intern", texto: "My start in marketing at a technology company." },
