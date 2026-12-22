@@ -12,6 +12,9 @@ const switchLabel = en ? "ler esta página em português" : "view this page in E
 <header class="hd2">
   <div class="wrap hd2-in">
     <a href={home} class="hd2-name" aria-label={en ? "Renan Barbosa, home" : "Renan Barbosa, início"}><Fragment set:html={logo} /><span>Renan Barbosa</span></a>
+    {/* Celular: as três barras abrem o menu (popover nativo). Computador: o mesmo conteúdo fica na linha. */}
+    <button class="hd2-bars" type="button" popovertarget="menu" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <div class="hd2-menu" id="menu" popover>
     <nav class="hd2-nav" aria-label={en ? "Main navigation" : "Navegação principal"}>
       <a href={current === "projects" ? Astro.url.pathname : home + "#trabalhos"} aria-current={current === "projects" ? "page" : undefined}>{en ? "Work" : "Trabalhos"}</a>
       <a href={current === "services" ? Astro.url.pathname : home + "#servicos"} aria-current={current === "services" ? "page" : undefined}>{en ? "Services" : "Serviços"}</a>
@@ -22,5 +25,19 @@ const switchLabel = en ? "ler esta página em português" : "view this page in E
       <a href={alternative} class="hd2-lang" hreflang={nextLang} lang={nextLang}>{en ? "PT" : "EN"}<span class="sr-only">: {switchLabel}</span></a>
       <a href="#contato" class="hd2-cta">{en ? "Contact" : "Contato"}</a>
     </div>
+    </div>
   </div>
 </header>
+<script is:inline>
+  (() => {
+    const menu = document.getElementById("menu");
+    if (!menu.hidePopover) return;
+    const close = () => menu.matches(":popover-open") && menu.hidePopover();
+    menu.addEventListener("click", event => { if (event.target.closest("a")) close(); });
+    menu.addEventListener("focusout", event => {
+      const to = event.relatedTarget;
+      if (to && !menu.contains(to) && !to.closest(".hd2-bars")) close();
+    });
+    matchMedia("(min-width:761px)").addEventListener("change", close);
+  })();
+</script>
