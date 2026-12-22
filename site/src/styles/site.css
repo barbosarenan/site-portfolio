@@ -240,8 +240,9 @@ p { text-wrap: pretty; }
 .obra-tipo { color: var(--tinta-2); font-size: 1rem; }
 @media (min-width: 760px) {
   .obra:nth-child(1) { grid-column: 1 / 8; }
-  .obra:nth-child(2) { grid-column: 8 / -1; margin-top: clamp(3rem, 8vw, 8rem); }
-  .obra:nth-child(2) .prancha { aspect-ratio: 1; }
+  .obra:nth-child(2) { grid-column: 8 / -1; }
+  /* larguras diferentes, mesma altura: topo e títulos ficam na mesma linha */
+  .obra:nth-child(-n + 2) .prancha { aspect-ratio: auto; height: clamp(16rem, 36vw, 33rem); }
   .obra:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--vao); align-items: end; }
   .obra:nth-child(3) .prancha { grid-column: 1 / 10; aspect-ratio: 21 / 10; }
   .obra:nth-child(3) .obra-texto { grid-column: 10 / -1; }
@@ -382,7 +383,7 @@ p { text-wrap: pretty; }
 @media (max-width: 899px) { .passos-case > div, .destaque { grid-template-columns: minmax(0, 1fr); } .passos-case h3 { max-width: none; } }
 .outros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4) var(--vao); margin-top: var(--e-4); }
 .outros .obra { grid-column: auto; margin: 0; display: flex; }
-.outros .obra .prancha { aspect-ratio: 16 / 10; grid-column: auto; }
+.outros .obra .prancha { aspect-ratio: 16 / 10; height: auto; grid-column: auto; }
 .outros .obra h3 { font-size: var(--t-3); }
 @media (max-width: 759px) { .outros { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; margin-top: var(--e-3); } }
 
