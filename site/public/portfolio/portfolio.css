@@ -455,13 +455,11 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .tl3 li{position:relative;display:grid;align-content:start;gap:4px}
 .tl3-dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);margin-bottom:12px}
 .tl3-dot path{fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-/* "Hoje": mancha de aquarela que muda de forma, centrada no mesmo ponto das outras bolinhas */
-.tl3-now .tl3-dot{width:64px;height:64px;margin:-18px 0 -6px -18px;overflow:visible}
-.tl3-now .tinta path{stroke:none}
-.tl3-now .tinta .tinta-base{fill:#EE9A5B;stroke:#BF4E1C;stroke-width:1.6;stroke-opacity:.75}
-.tl3-now .tinta .tinta-a{fill:#E0692A;fill-opacity:.85}
-.tl3-now .tinta .tinta-b{fill:#B23E14;fill-opacity:.65}
-.tl3-now .tinta .tinta-c{fill:#FFCB73;fill-opacity:.9}
+.tl3-now .tl3-dot{width:44px;height:44px;margin:-8px 0 4px -8px;overflow:visible}
+.tl3-now .tl3-dot path{fill:none;stroke-width:1.3}
+.tl3-base{fill:#F0D3BE}
+.tl3-wash{fill:#D48B60;opacity:.92}
+.tl3-wash2{fill:#E9B48F;opacity:.65}
 .tl3-line,.tl3-arrow{position:absolute;pointer-events:none;overflow:visible}
 .tl3-line path,.tl3-arrow path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .tl3-ghost,.tl3-v{display:none}
@@ -476,7 +474,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   .tl3{overflow:hidden}
   .tl3 ol{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:calc(var(--dot) + 16px)}
   .tl3-dot{position:absolute;left:calc(-1 * (var(--dot) + 16px));top:-2px;margin:0}
-  .tl3-now .tl3-dot{width:56px;height:56px;left:calc(-1 * (var(--dot) + 16px) - 14px);top:-16px;margin:0}
+  .tl3-now .tl3-dot{left:calc(-1 * (var(--dot) + 16px) - 8px);top:-10px;margin:0}
   .tl3-h,.tl3-arrow{display:none}
   .tl3 li:not(:last-child)::after{content:"";position:absolute;left:calc(-1 * (var(--dot) + 16px) + var(--dot)/2 - 2px);top:calc(var(--dot) - 4px);bottom:-24px;width:4px;background:var(--ink);
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='60'%3E%3Cpath d='M2 0c-.8 10 .9 20 0 30s.8 20 0 30' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y;
@@ -501,37 +499,40 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 
 /* Sobre: ferramentas como área de trabalho desenhada à mão */
 .desk-wrap{display:grid;justify-items:center}
-.desk{position:relative;isolation:isolate;width:100%;padding:22px clamp(28px,4vw,52px) 48px}
+.desk{position:relative;isolation:isolate;width:100%;padding:22px clamp(28px,4vw,52px) 26px}
 .desk-fr{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.desk-bar{display:flex;align-items:center;gap:9px;min-height:32px;margin:0 0 26px;padding:0 6px;color:var(--ink);font-weight:700}
-.desk-bar .marca{width:auto;height:24px}
-/* Ferramentas em janelas, uma por área */
-.pastas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
-.pasta{--n:3;grid-column:span 3;padding:14px 12px 16px;border:1px solid var(--art-line);border-radius:var(--r-btn);background:color-mix(in srgb,var(--card) 72%,transparent)}
-.pasta-seo{--n:5;grid-column:span 5}
-.pasta-video{--n:2;grid-column:span 2}
-.pasta h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:0 6px;font-size:1rem;letter-spacing:-.01em}
-.pasta h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--dc);box-shadow:0 0 0 1.5px var(--dot-line)}
-.pasta ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px 4px}
-.app{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center}
+.desk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 30px;padding:0 10px;color:var(--muted);font-size:.85rem}
+.desk-marca{display:inline-flex;align-items:center;gap:8px;margin-right:6px}
+.desk-marca .marca{width:auto;height:22px}
+.desk-bar b{color:var(--ink);font-family:var(--display)}
+.desk-cats{display:flex;flex-wrap:wrap;gap:2px 4px}
+.cat{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 10px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 .85rem/1 var(--font);cursor:pointer;transition:background-color var(--dur-1) ease,color var(--dur-1) ease}
+.cat i{width:9px;height:9px;border-radius:50%;background:var(--dc);box-shadow:0 0 0 1.5px var(--dot-line)}
+.cat:hover,.cat[aria-pressed="true"]{background:var(--fill);color:var(--on-fill)}
+.cat:focus-visible{outline-offset:1px}
+.desk-icons{list-style:none;padding:6px 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:26px 8px;justify-content:center}
+.app{display:grid;justify-items:center;gap:8px;text-align:center;transition:opacity var(--dur-2) ease}
 .app-ic{position:relative;display:grid;place-items:center;width:72px;height:72px}
 .app-fr{position:absolute;inset:0;width:100%;height:100%}
 .app-ic .cut-svg{position:relative;width:38px;height:38px;translate:-1px -1px}
-.app-n{text-wrap:balance;max-width:112px;color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.25}
-.pasta-sites{--dc:#9FD3B0}
-.pasta-seo{--dc:#E07A45}
-.pasta-org{--dc:#FDFCFA}
-.pasta-ia{--dc:#F2C94C}
-.pasta-video{--dc:#E9A0B0}
+.app-dot{position:absolute;top:0;right:2px;width:12px;height:12px;border:var(--stroke) solid var(--dot-line);border-radius:50%;background:var(--dc)}
+.app-n{text-wrap:balance;max-width:112px;padding:2px 7px;border-radius:6px;color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.25}
+:is(.app,.cat)[class*="-sites"]{--dc:#9FD3B0}
+:is(.app,.cat)[class*="-seo"]{--dc:#E07A45}
+:is(.app,.cat)[class*="-org"]{--dc:#FDFCFA}
+:is(.app,.cat)[class*="-ia"]{--dc:#F2C94C}
+:is(.app,.cat)[class*="-video"]{--dc:#E9A0B0}
+.desk:is([data-g="sites"],[data-g="seo"],[data-g="org"],[data-g="ia"],[data-g="video"]) .app{opacity:.22}
+.desk[data-g="sites"] .app-sites,.desk[data-g="seo"] .app-seo,.desk[data-g="org"] .app-org,.desk[data-g="ia"] .app-ia,.desk[data-g="video"] .app-video{opacity:1}
 .desk-stand{width:min(240px,60%);height:auto;margin-top:-4px}
-@media(max-width:1000px){.pastas{grid-template-columns:repeat(2,minmax(0,1fr))}.pasta{--n:2;grid-column:auto}:is(.pasta-sites,.pasta-seo){--n:5;grid-column:1/-1}.pasta-video{--n:1;grid-column:1/-1;justify-self:start;min-width:calc(50% - 7px)}}
-
+@media(min-width:861px){.desk-icons{grid-template-columns:repeat(7,minmax(0,112px));column-gap:clamp(8px,1.6vw,24px)}}
+@media(max-width:860px){.desk-icons{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* 6. Celular: menos caixas e menos texto. Cada grade vira um card só, dividido em linhas;
    o que se repete em outra parte da página (rótulos, etiquetas, miniaturas) sai de cena. */
 @media(max-width:760px){
   :root{--s-sec:48px;--inset:16px;--inset-lg:20px}
   .back-inicio,.eyeline,.svc-mais,.svc-list p,:is(.com-link,.tools-section>.section-intro)>p,#trabalhos .com-link>.quiet,.related .quiet,
-  :is(.case-hero,.detail-grid) .pills,.case-hero>.case-art,:is(.contact,.career-hero) .label,.career-hero .quiet,#trabalhos .work-copy>p,.related-card>:not(h3),.desk-stand{display:none}
+  :is(.case-hero,.detail-grid) .pills,.case-hero>.case-art,:is(.contact,.career-hero) .label,.career-hero .quiet,#trabalhos .work-copy>p,.related-card>:not(h3){display:none}
 
   :is(.work-grid,.detail-grid,.bento,.related-grid){gap:0;overflow:clip;border:var(--stroke) solid var(--line-strong);border-radius:var(--r-card);background:var(--card);box-shadow:var(--sh-card)}
   :is(.work-card,.detail-grid>article,.bento>article,.related-card){border:0;border-radius:0;background:none;box-shadow:none}
@@ -588,23 +589,25 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   .tl3 li>p:last-child{margin-top:0;font-size:.95rem;line-height:1.4}
   .tl3 h3{font-size:1.1rem}
 
-  /* Ferramentas: a tela inteira em uma grade só */
-  .desk{padding:22px 30px 36px 26px}
-  .desk-bar{margin-bottom:20px;padding:0}
-  .pastas{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 2px}
-  .pasta,.pasta ul{display:contents}
-  .pasta h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-  .app{gap:2px}
+  /* Ferramentas: mesmo monitor, ícones menores e quatro por linha */
+  .desk{padding:20px 31px 34px 24px}
+  .desk-bar{justify-content:center;gap:2px 14px;margin-bottom:20px;padding:0}
+  .desk-marca{flex-basis:100%;margin:0;padding-left:6px;min-height:28px}
+  .desk-cats{justify-content:center;gap:0}
+  .cat{gap:4px;padding:4px 6px;font-size:.78rem}
+  .desk-icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 2px;padding:0}
+  .app{align-content:start;gap:2px}
   .app-ic{width:54px;height:54px}
   .app-ic .cut-svg{width:28px;height:28px}
-  .app-n{font-size:.75rem;line-height:1.2}
+  .app-dot{width:10px;height:10px}
+  .app-n{padding:0;font-size:.75rem;line-height:1.2}
 
   .wrap.contact{gap:16px}
   .footer-inner>div{gap:0 11px}
   .footer a{font-size:.85rem}
 }
 
-@media(max-width:350px){.pastas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.desk-icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Cursor de marca, só com mouse e fora do alto contraste */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none){
@@ -619,6 +622,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   .hd2-bars i{background:ButtonText}
   .button::after,.quiet::after,.passos>li::after{forced-color-adjust:none;background:CanvasText!important}
   :is(.button,.back a,.hd2-cta,.work-card,.related-card,.contact,.case-hero,.tl3,.bento-main,.bento-card,.bento-soft,.como-grid li,.detail-grid>article,.svc-chip){box-shadow:none;border-color:CanvasText}
+  .app{opacity:1!important}
 }
 
 /* 7. Movimento: discreto, uma vez, e nunca com redução de movimento */

@@ -36,6 +36,22 @@
   const stand = document.getElementById("desk-stand");
   if (stand) frames(stand, [{ p: [[96, 0], [144, 0], [150, 40], [90, 40]], c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.4 }, { p: rr(40, 38, 160, 18, 9), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.4 }], 2, 30);
 
+  // Categorias: botões de alternância. Clique (ou toque) fixa o filtro; passar o mouse só pré-visualiza.
+  const cats = [...desk.querySelectorAll(".cat")];
+  let pinned = null;
+  const show = g => { if (g) desk.dataset.g = g; else delete desk.dataset.g; };
+  for (const c of cats) {
+    c.setAttribute("aria-pressed", "false");
+    c.addEventListener("click", () => {
+      pinned = pinned === c.dataset.g ? null : c.dataset.g;
+      for (const o of cats) o.setAttribute("aria-pressed", String(o.dataset.g === pinned));
+      show(pinned);
+    });
+    c.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(c.dataset.g); });
+    c.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(pinned); });
+  }
+  desk.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) cats.find(c => c.dataset.g === pinned)?.click(); });
+
   // O traço para fora da tela e com redução de movimento.
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), svgs = desk.closest(".desk-wrap").querySelectorAll("svg.bl");
   let visible = false;
