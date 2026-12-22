@@ -9,7 +9,6 @@
 /* ---------- Fontes (auto-hospedadas: a CSP só aceita o próprio domínio) ---------- */
 @font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Literata"; src: url("/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Literata"; src: url("/fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
 /* Reservas com a mesma largura média das fontes finais, para a troca não mover o texto. */
 @font-face { font-family: "Familjen reserva"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 94%; ascent-override: 102%; descent-override: 29%; line-gap-override: 0%; }
 @font-face { font-family: "Literata reserva"; src: local("Georgia"), local("Gelasio"), local("Noto Serif"); size-adjust: 101%; }
@@ -278,15 +277,6 @@ p { text-wrap: pretty; }
   .linhas .fim { justify-self: start; text-align: left; }
 }
 
-/* Lista de artigos: título e resumo, com a data na margem. */
-.artigos-lista > li { grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 6fr); }
-.artigos-lista h3 { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); }
-.artigos-lista time { font-size: 1rem; color: var(--tinta-2); }
-@media (max-width: 899px) {
-  .artigos-lista > li { grid-template-columns: minmax(0, 1fr); }
-  .artigos-lista time { order: 3; }
-}
-
 /* ---------- Abertura das páginas internas ---------- */
 .abre { padding-top: clamp(2.5rem, 1.5rem + 4vw, 6rem); display: grid; gap: var(--e-3); justify-items: start; }
 .abre h1 { max-width: 17ch; }
@@ -306,7 +296,7 @@ p { text-wrap: pretty; }
 .hero + .secao { padding-top: clamp(2.5rem, 2rem + 1.5vw, 4rem); }
 @media (min-width: 900px) and (max-height: 760px) { .hero .indice { width: min(100%, 76vh); justify-self: end; } }
 
-/* Índice vivo: cada ponto é uma página do site, ligada à frente de trabalho a que pertence. */
+/* Índice vivo: cada ponto é um projeto ou serviço, ligada à frente de trabalho a que pertence. */
 .indice { container-type: inline-size; }
 .indice-quadro { position: relative; }
 .indice svg { width: 100%; height: auto; overflow: visible; }
@@ -401,37 +391,6 @@ p { text-wrap: pretty; }
 .provas { display: flex; flex-wrap: wrap; column-gap: 1.75rem; align-items: center; margin-top: var(--e-2); }
 .secao > .apoio { margin-top: var(--e-2); }
 @media (max-width: 599px) { .provas { flex-direction: column; align-items: flex-start; } }
-
-/* ---------- Artigo ---------- */
-.artigo { --coluna: 42rem; }
-.artigo > *, .artigo-fim { width: min(var(--coluna), 100% - 2 * var(--margem)); margin-inline: auto; }
-.artigo header { padding-top: clamp(.75rem, 2vw, 2rem); display: grid; gap: var(--e-3); justify-items: start; }
-.artigo h1 { font-size: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem); line-height: 1.03; }
-.artigo-dados { display: flex; flex-wrap: wrap; column-gap: 1.25rem; color: var(--tinta-2); font-size: 1rem; }
-.artigo-dados a { display: inline-block; padding-block: .25rem; margin-block: -.25rem; }
-.prosa { margin-top: var(--e-4); padding-top: var(--e-4); border-top: 1px solid var(--linha); font: 400 clamp(1.125rem, 1.07rem + .25vw, 1.25rem)/1.72 var(--leitura); overflow-wrap: break-word; }
-.prosa > * + * { margin-top: 1.35em; }
-.prosa h2 { font: 640 clamp(1.5rem, 1.3rem + 1vw, 2.125rem)/1.14 var(--sans); letter-spacing: -.02em; margin-top: 2em; }
-.prosa h2 + * { margin-top: .8em; }
-.prosa h3 { font: 640 1.375rem/1.25 var(--sans); margin-top: 1.8em; }
-.prosa ul, .prosa ol { padding-left: 1.4em; }
-.prosa li + li { margin-top: .5em; }
-.prosa li::marker { color: var(--cobre-texto); }
-.prosa strong { font-weight: 700; }
-.prosa blockquote { margin-inline: 0; padding-left: 1.4em; border-left: 3px solid var(--cobre); }
-.prosa blockquote p { font-size: 1.1em; }
-.prosa table { width: 100%; border-collapse: collapse; font: 400 1rem/1.5 var(--sans); }
-.prosa :is(th, td) { text-align: left; vertical-align: top; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--linha); }
-.prosa th { font-weight: 640; border-bottom-color: var(--tinta); }
-@media (max-width: 429px) { .prosa table { font-size: .9375rem; } .prosa :is(th, td) { padding-right: .6rem; hyphens: auto; overflow-wrap: break-word; } .prosa :is(th, td):last-child { padding-right: 0; } }
-.prosa code { font-size: .9em; background: var(--papel-fundo); padding: .1em .35em; }
-.prosa pre { overflow-x: auto; padding: 1.25rem; background: var(--papel-fundo); }
-.prosa img { width: 100%; }
-.autoria { margin-top: var(--e-5); padding-top: var(--e-3); border-top: 1px solid var(--linha); display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; }
-.autoria img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; }
-.autoria p { font-size: 1rem; color: var(--tinta-2); }
-.autoria a { color: var(--tinta); font-weight: 600; }
-.autoria .acoes { column-gap: 1.25rem; row-gap: 0; }
 
 /* ---------- 404 ---------- */
 .perdido { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--vao); align-items: center; padding-top: var(--e-5); }

@@ -11,16 +11,15 @@ const c = en ? {
   descricao: "Professional cases, a demo project and personal projects by Renan Barbosa in SEO, GEO, content and web.",
   curto: "Projects", h1: "SEO, content and web projects.",
   abertura: "Professional cases and demo projects, with the context, decisions and my role in each.",
-  cases: "Professional cases", outros: "Projects and experiments", lab: "Prototypes and code in the AI Lab", labHref: "/en/lab/",
+  cases: "Professional cases", outros: "Other projects",
 } : {
   titulo: "Projetos de SEO, conteúdo e web · " + perfil.nome,
   descricao: "Cases profissionais, projeto demonstrativo e projetos pessoais de Renan Barbosa em SEO, GEO, conteúdo e web.",
   curto: "Projetos", h1: "Projetos de SEO, conteúdo e web.",
   abertura: "Cases profissionais e estudos demonstrativos, com o contexto, as decisões e o meu papel em cada trabalho.",
-  cases: "Cases profissionais", outros: "Projetos e experimentação", lab: "Protótipos e código no AI Lab", labHref: "/lab/",
+  cases: "Cases profissionais", outros: "Outros projetos",
 };
 // Os cases profissionais ficam nas pranchas. O Compasso vem depois, sempre marcado como demonstrativo.
-// Protótipos com código ficam no AI Lab.
 const compasso = {
   titulo: "Compasso", categoria: "Projeto demonstrativo, empresa fictícia",
   texto: "Diagnóstico, arquitetura de conteúdo e uma página navegável para um software fictício de agendamento.", href: "/projetos/compasso/",
@@ -43,7 +42,7 @@ const lista = {
     <ul class="obras" role="list">{ordemCases.map((k) => <Obra chave={k} idioma={idioma} />)}</ul>
   </section>
   <section class="moldura secao" aria-labelledby="t-outros">
-    <div class="cabeca"><h2 id="t-outros">{c.outros}</h2><a class="link" href={c.labHref}>{c.lab}</a></div>
+    <h2 id="t-outros">{c.outros}</h2>
     <ul class="linhas" role="list">
       {projetos.map((p) => (
         <li>

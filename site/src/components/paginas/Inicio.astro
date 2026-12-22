@@ -2,8 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import FiguraIndice from "../FiguraIndice.astro";
 import Obra from "../Obra.astro";
-import LinhaArtigo from "../LinhaArtigo.astro";
-import { getCollection } from "astro:content";
 import { ordemCases } from "../../dados/cases";
 import { perfil } from "../../dados/perfil";
 const { idioma = "pt" } = Astro.props;
@@ -21,7 +19,6 @@ const c = {
       { titulo: "Quero melhorar o site que já tenho", texto: "Reviso páginas e conteúdo, identifico o que está atrapalhando a busca e organizo as melhorias por prioridade.", link: "Conversar sobre SEO", assunto: "Auditoria e melhorias de SEO" },
       { id: "edicao-de-video", titulo: "Preciso editar vídeos", texto: "Edito vídeos para YouTube e preparo cortes verticais para Shorts e Reels, com atenção ao ritmo e à clareza da mensagem.", link: "Conversar sobre vídeo", assunto: "Projeto de edição de vídeo" },
     ],
-    artigos: "Artigos recentes", artigosTodos: "Todos os artigos",
     sobre: "Um pouco sobre mim", sobreTexto: "Sou analista de marketing em Campinas. Comecei pela informática e hoje junto SEO, conteúdo B2B e WordPress no meu trabalho.", sobreLink: "Ver experiência e formação", sobreHref: "/sobre/", foto: "Retrato de Renan Barbosa",
     contato: { titulo: "Tem um projeto em mente?", texto: "Me conta o que você precisa e, se já tiver um site, manda o link no e-mail.", assunto: "Projeto de site ou SEO" },
   },
@@ -38,14 +35,10 @@ const c = {
       { titulo: "Improve an existing website", texto: "I review pages and content, identify what limits search visibility and prioritize improvements.", link: "Talk about SEO", assunto: "SEO audit and improvements" },
       { id: "edicao-de-video", titulo: "Edit videos", texto: "I edit YouTube videos and create vertical cuts for Shorts and Reels, focusing on pacing and clarity.", link: "Talk about video editing", assunto: "Video editing project" },
     ],
-    artigos: "Recent articles", artigosTodos: "All articles",
     sobre: "A little about me", sobreTexto: "I’m a marketing analyst in Campinas, Brazil. I started in IT and now work across SEO, B2B content and WordPress.", sobreLink: "See experience and education", sobreHref: "/en/about/", foto: "Portrait of Renan Barbosa",
     contato: { titulo: "Have a project in mind?", texto: "Tell me what you need. If you already have a site, include its link in your email.", assunto: "Website or SEO project" },
   },
 }[idioma];
-const recentes = (await getCollection(idioma === "en" ? "articles" : "artigos", ({ data }) => !data.rascunho))
-  .sort((a, b) => b.data.data - a.data.data).slice(0, 3);
-const artigosHref = idioma === "en" ? "/en/articles/" : "/artigos/";
 ---
 <Base titulo={c.titulo} descricao={c.descricao} idioma={idioma} contato={c.contato}>
   <section class="moldura hero" aria-labelledby="hero-titulo">
@@ -73,11 +66,6 @@ const artigosHref = idioma === "en" ? "/en/articles/" : "/artigos/";
         </li>
       ))}
     </ul>
-  </section>
-
-  <section class="moldura secao" aria-labelledby="t-artigos">
-    <div class="cabeca"><h2 id="t-artigos">{c.artigos}</h2><a class="link" href={artigosHref}>{c.artigosTodos}</a></div>
-    <ul class="linhas artigos-lista" role="list">{recentes.map((a) => <LinhaArtigo artigo={a} idioma={idioma} />)}</ul>
   </section>
 
   <section class="moldura secao sobre-resumo" aria-labelledby="t-sobre">

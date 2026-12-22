@@ -25,7 +25,6 @@ const { titulo, texto, assunto } = { ...t.contatoPadrao, ...contato };
           {t.rotas.map((r) => <li><a href={r.href}>{r.texto}</a></li>)}
           <li><a href={perfil.linkedin} rel="me noopener">LinkedIn</a></li>
           <li><a href={perfil.github} rel="me noopener">GitHub</a></li>
-          {idioma === "pt" && <li><a href="/rss.xml">RSS</a></li>}
           <li><a href={destinoIdioma} hreflang={textos[outro].lang} lang={textos[outro].lang}>{textos[outro].nomeIdioma}</a></li>
         </ul>
       </nav>

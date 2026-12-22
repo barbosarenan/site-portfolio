@@ -1,37 +1,35 @@
 ---
-// Índice vivo do site: cada ponto é uma página publicada, ligada à frente de trabalho a que pertence.
-// É montado no build a partir das coleções: um artigo novo vira um ponto novo, sem editar este arquivo.
-// O desenho é um extra visual (aria-hidden); os botões e a legenda são o conteúdo acessível, e as mesmas
-// páginas estão nas listas da home, de Projetos e de Artigos.
-import { getCollection } from "astro:content";
+// Índice vivo do trabalho: cada ponto é um projeto ou serviço real, ligado às frentes de que faz parte.
+// Sai de src/dados no build: um serviço novo em servicos.ts vira um ponto novo.
+// O desenho é um extra visual (aria-hidden); os botões e a legenda são o conteúdo acessível, e os mesmos
+// itens estão nas páginas de Projetos e de Serviços.
 import { cases } from "../dados/cases";
-import { textos } from "../i18n";
+import { servicos } from "../dados/servicos";
 const { idioma = "pt" } = Astro.props;
 const en = idioma === "en";
-const base = textos[idioma].artigosBase;
+const projetosHref = en ? "/en/projects/" : "/projetos/";
+const s = servicos[idioma];
+const [sites, videos] = s.grupos;
 
 const frentes = [
-  { nome: en ? "Sites" : "Sites", sobre: en ? "about websites" : "sobre sites", inicio: cases[idioma].web },
-  { nome: "SEO", sobre: en ? "about SEO and content" : "sobre SEO e conteúdo", inicio: cases[idioma].seo },
-  { nome: en ? "AI" : "IA", sobre: en ? "about AI in marketing" : "sobre IA no marketing", inicio: { titulo: "AI Lab", href: en ? "/en/lab/" : "/lab/" } },
-  { nome: en ? "Video" : "Vídeo", sobre: en ? "about video" : "sobre vídeo", inicio: cases[idioma].video },
+  { nome: "Sites", de: en ? "for websites" : "de sites", inicio: cases[idioma].web },
+  { nome: "SEO", de: en ? "for SEO and content" : "de SEO e conteúdo", inicio: cases[idioma].seo },
+  { nome: en ? "AI" : "IA", de: en ? "for AI search" : "de busca com IA", inicio: { titulo: sites.itens[2].titulo, href: s.rota } },
+  { nome: en ? "Video" : "Vídeo", de: en ? "for video" : "de vídeo", inicio: cases[idioma].video },
 ];
-const temas = [/^(ux|portf[oó]lio|copywriting)$/, /^(seo|geo|conte[uú]do|content|search console|mensura[cç][aã]o|measurement|planejamento|planning)$/, /^(ia|ai)$/];
-type No = { titulo: string; href: string; tipo: string; f: number[]; r: number };
-const nomeCase = en ? "Case study" : "Case", nomeArtigo = en ? "Article" : "Artigo";
-const artigos: No[] = (await getCollection(en ? "articles" : "artigos", ({ data }) => !data.rascunho))
-  .sort((a, b) => (a.data.ordem ?? 999) - (b.data.ordem ?? 999))
-  .map((a) => {
-    const f = temas.flatMap((t, i) => (a.data.tags.some((tag: string) => t.test(tag)) ? [i] : []));
-    return { titulo: a.data.titulo, href: base + a.id + "/", tipo: nomeArtigo, f: f.length ? f : [1], r: 9 };
-  });
+// Frentes: 0 sites, 1 SEO e conteúdo, 2 busca com IA, 3 vídeo.
+type No = { titulo: string; href: string; tipo: string; f: number[]; r: number; servico?: boolean };
+const nomeCase = en ? "Case study" : "Case profissional", nomeServico = en ? "Service" : "Serviço";
+const servico = (titulo: string, f: number[]): No => ({ titulo, href: s.rota, tipo: nomeServico, f, r: 12, servico: true });
+const frentesSites = [[0, 1], [1], [1, 2]];
 const nos: No[] = [
-  { ...cases[idioma].web, tipo: nomeCase, f: [0, 1], r: 17 },
-  { titulo: "Compasso", href: "/projetos/compasso/", tipo: en ? "Demo project (in Portuguese)" : "Projeto demonstrativo", f: [0, 1], r: 12 },
-  { ...cases[idioma].seo, tipo: nomeCase, f: [1, 2], r: 17 },
-  { titulo: "AI Lab", href: en ? "/en/lab/" : "/lab/", tipo: en ? "Experiments" : "Experimentos", f: [2], r: 12 },
-  { ...cases[idioma].video, tipo: nomeCase, f: [3], r: 17 },
-  ...artigos,
+  { ...cases[idioma].web, tipo: nomeCase, f: [0, 1], r: 21 },
+  { ...cases[idioma].seo, tipo: nomeCase, f: [1, 2], r: 21 },
+  { ...cases[idioma].video, tipo: nomeCase, f: [3], r: 21 },
+  { titulo: "Compasso", href: "/projetos/compasso/", tipo: en ? "Demo project (in Portuguese)" : "Projeto demonstrativo", f: [0, 1], r: 16 },
+  { titulo: "Vireo Digital", href: projetosHref, tipo: en ? "Side project" : "Projeto paralelo", f: [0], r: 16 },
+  ...sites.itens.map((i, n) => servico(i.titulo, frentesSites[n] ?? [1])),
+  ...videos.itens.map((i) => servico(i.titulo, [3])),
 ];
 
 // Posição: ordena pela frente média e distribui na largura; a altura alterna para vizinhos não se tocarem.
@@ -43,15 +41,18 @@ const passo = 560 / (ordenados.length - 1);
 const pontos = ordenados.map((n, i) => {
   // os extremos ficam mais baixos, para a copa formar um arco
   const x = 40 + i * passo, arco = Math.pow(Math.abs(x - 320) / 280, 2) * 70;
-  return { ...n, x, y: n.r === 17 ? 40 + arco + (i % 2) * 46 : alturas[i % alturas.length] + 30 + arco * 0.6 };
+  return { ...n, x, y: n.r === 21 ? 40 + arco + (i % 2) * 46 : alturas[i % alturas.length] + 30 + arco * 0.6 };
 });
 const haste = (n: { x: number; y: number }, f: number) => {
   const x0 = cx[f], dx = n.x - x0;
   return `M${x0} ${cy} C ${x0 + dx * 0.12} ${cy - 150}, ${n.x - dx * 0.1} ${n.y + 150}, ${n.x.toFixed(1)} ${n.y.toFixed(1)}`;
 };
-const total = (i: number) => nos.filter((n) => n.f.includes(i)).length;
-const paginas = (n: number) => (en ? `${n} ${n === 1 ? "page" : "pages"}` : `${n} ${n === 1 ? "página" : "páginas"}`);
-const convite = en ? "Each dot is a page on this site. Pick a field." : "Cada ponto é uma página deste site. Escolha uma frente.";
+const conta = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+const frase = (i: number) => {
+  const daqui = nos.filter((n) => n.f.includes(i)), sv = daqui.filter((n) => n.servico).length, pr = daqui.length - sv;
+  return `${conta(pr, en ? "project" : "projeto", en ? "projects" : "projetos")} ${en ? "and" : "e"} ${conta(sv, en ? "service" : "serviço", en ? "services" : "serviços")} ${frentes[i].de}`;
+};
+const convite = en ? "Each dot is a project or service. Pick a field." : "Cada ponto é um projeto ou serviço. Escolha uma frente.";
 ---
 <div class="indice" data-indice>
   <div class="indice-quadro">
@@ -65,13 +66,13 @@ const convite = en ? "Each dot is a page on this site. Pick a field." : "Cada po
       {cx.map((x) => <><circle class="disco" cx={x} cy={cy} r={R} /><circle cx={x} cy={cy} r={R} fill="url(#ret)" mask="url(#som)" opacity=".8" /></>)}
       {pontos.map((n, i) => (
         <a class={`no ${n.f.map((f) => "f" + f).join(" ")}`} href={n.href} tabindex="-1" data-titulo={n.titulo} data-tipo={n.tipo} style={`--i:${i}`}>
-          <circle class="alvo" cx={n.x} cy={n.y} r="19" /><circle class="ponto" cx={n.x} cy={n.y} r={n.r} />
+          <circle class="alvo" cx={n.x} cy={n.y} r={Math.max(24, n.r + 5)} /><circle class="ponto" cx={n.x} cy={n.y} r={n.r} />
         </a>
       ))}
     </svg>
     {frentes.map((f, i) => (
       <button class="frente" type="button" aria-pressed="false" data-n={i} style={`left:${(cx[i] / 640) * 100}%;top:${(cy / 575) * 100}%`}
-        data-total={paginas(total(i))} data-sobre={f.sobre} data-inicio={f.inicio.titulo} data-href={f.inicio.href}>{f.nome}</button>
+        data-total={frase(i)} data-inicio={f.inicio.titulo} data-href={f.inicio.href}>{f.nome}</button>
     ))}
   </div>
   <p class="legenda" aria-live="polite" data-convite={convite} data-comece={en ? "Start with" : "Comece por"}>{convite}</p>
@@ -87,7 +88,7 @@ const convite = en ? "Each dot is a page on this site. Pick a field." : "Cada po
       if (!b) { delete figura.dataset.frente; legenda.textContent = legenda.dataset.convite!; return; }
       figura.dataset.frente = b.dataset.n;
       const link = Object.assign(document.createElement("a"), { href: b.dataset.href!, textContent: b.dataset.inicio! });
-      legenda.replaceChildren(forte(`${b.dataset.total} ${b.dataset.sobre}.`), ` ${legenda.dataset.comece} `, link, ".");
+      legenda.replaceChildren(forte(`${b.dataset.total}.`), ` ${legenda.dataset.comece} `, link, ".");
     };
     for (const b of botoes) {
       b.addEventListener("click", () => {

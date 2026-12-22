@@ -131,25 +131,4 @@ export const casos = [
   },
 ];
 
-// Repositórios públicos em github.com/barbosarenan exibidos no AI Lab.
-export const repositorios = [
-  { nome: "personal-bot-web", titulo: "Personal Bot · painel", texto: "Painel web do protótipo de automação que integra API, WhatsApp e banco de dados.", linguagem: "TypeScript", cor: "#3178C6", estagio: "Protótipo" },
-  { nome: "personal-bot-api", titulo: "Personal Bot · API", texto: "API do mesmo protótipo, separada do painel.", linguagem: "TypeScript", cor: "#3178C6", estagio: "Protótipo" },
-  { nome: "site-portfolio", titulo: "Este portfólio", texto: "Código aberto deste site: Astro, conteúdo em Markdown, SEO técnico e deploy na Vercel.", linguagem: "Astro", cor: "#E0582F", estagio: "No ar" },
-  { nome: "vireo-digital", titulo: "Vireo Digital", texto: "Site do projeto paralelo de estratégia e produto digital.", linguagem: "HTML", cor: "#E34C26", estagio: "Projeto" },
-  { nome: "nlw-spacetime", titulo: "Cápsula do tempo", texto: "Aplicação web responsiva feita em evento de programação.", linguagem: "HTML", cor: "#E34C26", estagio: "Estudo" },
-];
-
-export const lab = [
-  {
-    titulo: "IA no fluxo de conteúdo",
-    stack: "LLMs · prompting · auditoria",
-    texto: "IA como camada de análise e aceleração, mantendo a decisão editorial humana.",
-  },
-  {
-    titulo: "Vireo Strategos",
-    stack: "agentes · automação · estratégia",
-    texto: "Conceito de agente de IA desenvolvido para explorar aplicações em estratégia e operação de marketing.",
-  },
-];
 

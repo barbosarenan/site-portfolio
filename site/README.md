@@ -28,7 +28,6 @@ site/
   src/
     components/           cabeçalho, rodapé, pranchas dos cases, figura do índice
     components/paginas/   uma página por arquivo, em PT e EN (recebe idioma)
-    content/artigos/      artigos em Markdown
     dados/perfil.ts       conteúdo profissional centralizado
     dados/cases.ts        textos dos três cases, PT e EN
     dados/servicos.ts     textos da página de serviços, PT e EN
@@ -47,24 +46,6 @@ vercel.json               configuração de build e headers
 As informações profissionais recorrentes ficam em:
 
 site/src/dados/perfil.ts
-
-Os artigos ficam em:
-
-site/src/content/artigos/
-
-Front matter de artigo:
-
-~~~yaml
----
-titulo: "Título"
-resumo: "Descrição curta"
-data: 2026-09-20
-tags: ["seo", "ia"]
-rascunho: false
----
-~~~
-
-Use rascunho: true para manter um artigo fora do site e do RSS.
 
 ## Vercel
 

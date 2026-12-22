@@ -17,27 +17,6 @@ export const projectsEn = [
   },
 ];
 
-export const labEn = [
-  {
-    titulo: "AI in the content workflow",
-    stack: "LLMs · prompting · auditing",
-    texto: "AI as a layer for analysis and speed, while the editorial decision stays human.",
-  },
-  {
-    titulo: "Vireo Strategos",
-    stack: "agents · automation · strategy",
-    texto: "An AI agent concept built to explore uses in marketing strategy and operations.",
-  },
-];
-
-export const reposEn = {
-  "personal-bot-web": { titulo: "Personal Bot · dashboard", texto: "Web dashboard for the automation prototype that connects an API, WhatsApp and a database.", estagio: "Prototype" },
-  "personal-bot-api": { titulo: "Personal Bot · API", texto: "API for the same prototype, kept separate from the dashboard.", estagio: "Prototype" },
-  "site-portfolio": { titulo: "This portfolio", texto: "Open source code for this site: Astro, Markdown content, technical SEO and deployment on Vercel.", estagio: "Live" },
-  "vireo-digital": { titulo: "Vireo Digital", texto: "Website for the side project on strategy and digital products.", estagio: "Project" },
-  "nlw-spacetime": { titulo: "Time capsule", texto: "Responsive web app built during a coding event.", estagio: "Study" },
-};
-
 export const trajetoriaEn = [
   { quando: "2024 · today", titulo: "Marketing Analyst", texto: "Technical SEO, B2B content, WordPress, GEO and AI-assisted routines at a technology company. In 2024, I also worked in outbound prospecting as an SDR.", atual: true },
   { quando: "2023", titulo: "Digital marketing intern", texto: "My start in marketing at a technology company." },

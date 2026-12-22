@@ -1,9 +1,0 @@
----
-import Artigo from "../../../components/paginas/Artigo.astro";
-import { getCollection } from "astro:content";
-export async function getStaticPaths() {
-  const artigos = await getCollection("articles", ({ data }) => !data.rascunho);
-  return artigos.map((a) => ({ params: { slug: a.id }, props: { a, todos: artigos, alternativa: "/artigos/" + a.data.pt + "/" } }));
-}
----
-<Artigo {...Astro.props} idioma="en" />
