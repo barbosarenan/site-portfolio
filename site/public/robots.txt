@@ -2,6 +2,4 @@
 User-agent: *
 Allow: /
 
-# As demonstrações usam noindex. Mantenha o rastreamento liberado
-# para que os buscadores possam ler essa diretiva.
 Sitemap: https://barbosarenan.com.br/sitemap-index.xml

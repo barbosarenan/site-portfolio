@@ -2,40 +2,36 @@
 import Base from "../../layouts/Base.astro";
 import Obra from "../Obra.astro";
 import { ordemCases } from "../../dados/cases";
-import { perfil, casos, idPessoa, compassoSchema, siteInstitucionalSchema, artigosSeoSchema } from "../../dados/perfil";
+import { perfil, casos, idPessoa, siteInstitucionalSchema, artigosSeoSchema } from "../../dados/perfil";
 import { projectsEn } from "../../dados/en";
 const { idioma = "pt" } = Astro.props;
 const en = idioma === "en";
 const c = en ? {
   titulo: "SEO, content and web projects · " + perfil.nome,
-  descricao: "Professional cases, a demo project and personal projects by Renan Barbosa in SEO, GEO, content and web.",
+  descricao: "Professional cases and a side project by Renan Barbosa in SEO, GEO, content and web.",
   curto: "Projects", h1: "SEO, content and web projects.",
-  abertura: "Professional cases and demo projects, with the context, decisions and my role in each.",
-  cases: "Professional cases", outros: "Other projects",
+  abertura: "Professional cases, with the context, decisions and my role in each.",
+  cases: "Professional cases", outros: "Other project",
 } : {
   titulo: "Projetos de SEO, conteúdo e web · " + perfil.nome,
-  descricao: "Cases profissionais, projeto demonstrativo e projetos pessoais de Renan Barbosa em SEO, GEO, conteúdo e web.",
+  descricao: "Cases profissionais e projeto paralelo de Renan Barbosa em SEO, GEO, conteúdo e web.",
   curto: "Projetos", h1: "Projetos de SEO, conteúdo e web.",
-  abertura: "Cases profissionais e estudos demonstrativos, com o contexto, as decisões e o meu papel em cada trabalho.",
-  cases: "Cases profissionais", outros: "Outros projetos",
+  abertura: "Cases profissionais, com o contexto, as decisões e o meu papel em cada trabalho.",
+  cases: "Cases profissionais", outros: "Outro projeto",
 };
-// Os cases profissionais ficam nas pranchas. O Compasso vem depois, sempre marcado como demonstrativo.
-const compasso = {
-  titulo: "Compasso", categoria: "Projeto demonstrativo, empresa fictícia",
-  texto: "Diagnóstico, arquitetura de conteúdo e uma página navegável para um software fictício de agendamento.", href: "/projetos/compasso/",
-};
+// Os cases profissionais ficam nas pranchas.
 const outros = casos.filter((i) => i.categoria !== "Experiência profissional" && i.categoria !== "Case profissional");
-const projetos = en ? projectsEn : [compasso, ...outros];
+const projetos = en ? projectsEn : outros;
 const item = (p) => ({ "@type": "CreativeWork", name: p.titulo, description: p.texto, genre: p.categoria, author: { "@id": idPessoa } });
 const itens = en
   ? [{ "@id": perfil.site + "/en/projects/institutional-website/#case" }, { "@id": perfil.site + "/en/projects/seo-geo-articles/#case" }, { "@id": perfil.site + "/en/projects/youtube-video-production/#case" }, ...projectsEn.map(item)]
-  : [{ "@id": siteInstitucionalSchema["@id"] }, { "@id": artigosSeoSchema["@id"] }, { "@id": perfil.site + "/projetos/producao-videos-youtube/#case" }, { "@id": compassoSchema["@id"] }, ...outros.map(item)];
+  : [{ "@id": siteInstitucionalSchema["@id"] }, { "@id": artigosSeoSchema["@id"] }, { "@id": perfil.site + "/projetos/producao-videos-youtube/#case" }, ...outros.map(item)];
 const lista = {
   "@type": "ItemList", name: (en ? "Projects by " : "Projetos de ") + perfil.nome,
   itemListElement: itens.map((i, n) => ({ "@type": "ListItem", position: n + 1, item: i })),
 };
 ---
-<Base idioma={idioma} titulo={c.titulo} descricao={c.descricao} tipoPagina="CollectionPage" tituloCurto={c.curto} schema={en ? [lista] : [siteInstitucionalSchema, artigosSeoSchema, compassoSchema, lista]}>
+<Base idioma={idioma} titulo={c.titulo} descricao={c.descricao} tipoPagina="CollectionPage" tituloCurto={c.curto} schema={en ? [lista] : [siteInstitucionalSchema, artigosSeoSchema, lista]}>
   <header class="moldura abre"><h1>{c.h1}</h1><p class="abertura-texto">{c.abertura}</p></header>
   <section class="moldura secao" aria-labelledby="t-cases">
     <h2 id="t-cases">{c.cases}</h2>

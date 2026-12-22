@@ -11,7 +11,7 @@ export const textos = {
       { href: "/servicos/", texto: "Serviços" },
       { href: "/sobre/", texto: "Sobre" },
     ],
-    nomesTrilha: { projetos: "Projetos", sobre: "Sobre", compasso: "Compasso", "site-institucional": "Site institucional B2B", "artigos-seo-geo": "Artigos no Google e na IA", servicos: "Serviços" },
+    nomesTrilha: { projetos: "Projetos", sobre: "Sobre", "site-institucional": "Site institucional B2B", "artigos-seo-geo": "Artigos no Google e na IA", servicos: "Serviços" },
     nomeInicio: "Início",
     pularConteudo: "Pular para o conteúdo",
     abrirMenu: "Abrir menu",

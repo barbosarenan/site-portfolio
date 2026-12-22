@@ -21,10 +21,8 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (page) => {
       const caminho = new URL(page).pathname;
-      // Keep only canonical public HTML. The demos remain crawlable so noindex can be read.
-      return !caminho.startsWith("/demonstracoes/")
-        && !caminho.startsWith("/materiais/")
-        && !/^\/404(?:\/|\.html)?$/.test(caminho)
+      // Keep only canonical public HTML.
+      return !/^\/404(?:\/|\.html)?$/.test(caminho)
         && !/\.(?:txt|xml|md)(?:\/)?$/i.test(caminho);
     },
     serialize: (item) => {

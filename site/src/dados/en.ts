@@ -2,14 +2,6 @@
 
 export const projectsEn = [
   {
-    titulo: "Compasso",
-    categoria: "Demo project · fictional company",
-    papel: "SEO · content · web",
-    texto: "Diagnosis, content architecture and a browsable page for a fictional scheduling software. The full case is in Portuguese.",
-    href: "/projetos/compasso/",
-    link: "Read the case (in Portuguese)",
-  },
-  {
     titulo: "Vireo Digital",
     categoria: "Side project",
     papel: "strategy · marketing · product",

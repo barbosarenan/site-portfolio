@@ -23,21 +23,6 @@ export const perfil = {
 export const idPessoa = perfil.site + "/#renan";
 export const idSite = perfil.site + "/#site";
 
-// Case Compasso como obra criativa: deixa explícito que é demonstrativo e fictício.
-export const compassoSchema = {
-  "@type": "CreativeWork",
-  "@id": perfil.site + "/projetos/compasso/#case",
-  name: "Compasso: SEO e arquitetura de conteúdo",
-  description: "Projeto demonstrativo de SEO e conteúdo para uma empresa fictícia de agendamento online, com diagnóstico, arquitetura da página e demonstração navegável.",
-  url: perfil.site + "/projetos/compasso/",
-  genre: "Projeto demonstrativo",
-  creativeWorkStatus: "Demonstrativo · empresa e briefing fictícios",
-  inLanguage: "pt-BR",
-  author: { "@id": idPessoa },
-  about: ["SEO", "Arquitetura de conteúdo", "Copywriting", "Experiência do usuário"],
-  encoding: { "@type": "MediaObject", contentUrl: perfil.site + "/materiais/compasso-estudo.md", encodingFormat: "text/markdown" },
-};
-
 // Case profissional do redesign institucional: sem nome de empresa, dados internos ou métricas.
 export const siteInstitucionalSchema = {
   "@type": "CreativeWork",

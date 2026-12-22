@@ -19,7 +19,6 @@ export const servicos = {
         provas: [
           { href: "/projetos/site-institucional/", texto: "Case de redesign de site" },
           { href: "/projetos/artigos-seo-geo/", texto: "Case dos artigos no Google e na IA" },
-          { href: "/projetos/compasso/", texto: "Projeto demonstrativo Compasso" },
         ],
       },
       {

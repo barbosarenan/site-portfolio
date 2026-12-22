@@ -10,14 +10,14 @@ export async function GET({ site }) {
 
 > Portfólio de Renan Barbosa, analista de marketing em Campinas, São Paulo, Brasil. Atua com SEO técnico, conteúdo B2B, sites em WordPress e IA aplicada à análise e à revisão editorial. Também oferece serviços freelance de criação de sites, SEO e edição de vídeo.
 
-Os três cases profissionais descrevem projetos reais e preservam a identidade da empresa e os dados internos. Nenhum deles divulga ganhos de tráfego ou conversão. O Compasso é um estudo demonstrativo com empresa, produto e briefing fictícios, não uma entrega a cliente. O site está disponível em português (principal) e em inglês.
+Os três cases profissionais descrevem projetos reais e preservam a identidade da empresa e os dados internos. Nenhum deles divulga ganhos de tráfego ou conversão. O site está disponível em português (principal) e em inglês.
 
 ## Páginas principais
 
 ${link("Início", "/", "Apresentação e trabalhos selecionados.")}
 ${link("Sobre Renan Barbosa", "/sobre/", "Trajetória, formação, competências e ferramentas.")}
 ${link("Serviços freelance", "/servicos/", "Escopo para sites, SEO, GEO, AEO e edição de vídeo; orçamento por e-mail.")}
-${link("Projetos", "/projetos/", "Índice de cases profissionais e projetos demonstrativos.")}
+${link("Projetos", "/projetos/", "Índice de cases profissionais e projeto paralelo.")}
 
 ## Cases profissionais
 
@@ -38,8 +38,6 @@ ${link("From recording to YouTube", "/en/projects/youtube-video-production/")}
 
 ## Optional
 
-${link("Compasso", "/projetos/compasso/", "Estudo demonstrativo para um software fictício de agendamento.")}
-${link("Estudo Compasso em Markdown", "/materiais/compasso-estudo.md")}
 ${link("Sitemap XML", "/sitemap-index.xml")}
 - [Contato por e-mail](mailto:${perfil.email}): canal público para propostas de trabalho.
 `;

@@ -282,7 +282,6 @@ a:hover { text-decoration-color: var(--orange); }
 .migalhas a:hover { text-decoration-color: var(--orange); }
 .migalhas [aria-current] { max-width: 48ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
 .migalhas + .abertura { padding-top: 40px; }
-.migalhas + .compasso-case .case-abertura { padding-top: 24px; }
 
 /* ---------- Rodapé ---------- */
 .rodape { margin-top: 0; color: var(--text); }
