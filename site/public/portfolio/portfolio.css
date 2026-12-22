@@ -1,7 +1,7 @@
 /* ==========================================================================
    Portfólio Renan Barbosa: folha única, organizada em camadas lógicas.
    1. Fontes  2. Tokens  3. Base  4. Componentes  5. Páginas  6. Celular  7. Movimento
-   Temas claro e escuro: só os tokens mudam. Traço "desenhado à mão": bordas firmes de 2px e sombra dura.
+   Só tema claro. Traço "desenhado à mão": bordas firmes de 2px e sombra dura.
    Cada bloco de informação fica num card, para não se misturar com o fundo.
    ========================================================================== */
 
@@ -10,8 +10,8 @@
 
 /* 2. Tokens */
 :root{
-  color-scheme:light;
-  /* cor: tema claro em tom de papel, sem branco puro */
+  color-scheme:only light;   /* o navegador não escurece a página por conta própria */
+  /* cor: tom de papel, sem branco puro */
   --page:#E4E1D5;          /* fundo */
   --page-top:#E8E5DA;--page-end:#DFDCCF;   /* degradê discreto do fundo */
   --glow:rgba(120,170,138,.16);
@@ -33,7 +33,7 @@
   --accent-big:#B9501F;    /* laranja para título grande */
   --accent-text:#96411C;   /* laranja para texto pequeno */
   --art-line:#B9C5BA;--art-bar:#E6E9DE;--art-mark:#8FAE99;   /* miniaturas */
-  --dot-line:#0F2E20;      /* contorno das bolinhas de categoria, igual nos dois temas */
+  --dot-line:#0F2E20;      /* contorno das bolinhas de categoria */
   --tile:#F8F5EC;          /* fundo dos ícones de ferramentas */
   --wall-1:#E3EADF;--wall-2:#EFE5D6;   /* tela da área de trabalho */
   --scroll:#50775B #D6D3C6;
@@ -65,19 +65,6 @@
   /* movimento */
   --ease-out:cubic-bezier(.25,.75,.3,1);   /* chega devagar, sem tranco */
   --dur-1:220ms;--dur-2:420ms;--dur-3:760ms;
-}
-/* tema escuro: ThemeHead.astro define data-theme a partir do sistema ou da escolha no botão */
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --page:#131D18;--page-top:#16211B;--page-end:#111A15;--glow:rgba(88,140,108,.16);
-  --card:#1C2A23;--sage:#283B31;--warm:#3B2C24;
-  --ink:#EDE9DD;--fill:#2A6041;--fill-hover:#33704D;--on-fill-warm:#F8CDB2;
-  --muted:#B5C4B8;--line:#364A3E;--line-strong:#8CA894;--shadow-ink:#3A5545;
-  --marca:#F4F1EA;
-  --accent-big:#EE9461;--accent-text:#F0A47C;
-  --art-line:#4A6154;--art-bar:#23342B;--art-mark:#6F9480;
-  --tile:#EDE9DD;--wall-1:#1F3027;--wall-2:#2B2A22;
-  --scroll:#6F9480 #1C2A23;
 }
 
 /* 3. Base */
@@ -142,7 +129,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .hd2-in{display:flex;align-items:center;gap:8px 16px;min-height:60px;padding:0 8px 0 22px;
 }
 .hd2-name{display:inline-flex;flex:none;align-items:center;gap:9px;min-height:44px;font:700 clamp(1.05rem,1rem + .4vw,1.25rem)/1 var(--display);letter-spacing:-.02em;color:var(--marca);text-decoration:none;white-space:nowrap}
-/* Logo "duas tintas": o desenho fica em src/marca/logo.svg; no tema escuro, o verde vira creme */
+/* Logo "duas tintas": o desenho fica em src/marca/logo.svg */
 .hd2-name .marca{flex:none;width:auto;height:25px}
 .marca-r{fill:var(--marca)}
 .hd2-nav{display:flex;gap:2px;margin-left:auto}
@@ -152,14 +139,6 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .hd2-act{display:flex;align-items:center;gap:6px}
 .hd2-lang{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);font:600 .82rem/1 var(--font);text-decoration:none;transition:background-color var(--dur-1) ease}
 .hd2-lang:hover{background:var(--sage)}
-/* Tema: o espaço fica reservado antes do JS, para o cabeçalho não pular */
-.site-theme-toggle{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background-color var(--dur-1) ease}
-.site-theme-toggle[hidden]{visibility:hidden}
-.site-theme-toggle:hover{background:var(--sage)}
-.site-theme-toggle svg{grid-area:1/1;pointer-events:none}
-.theme-sun,:root[data-theme="dark"] .theme-moon{opacity:0;transform:rotate(-18deg) scale(.7)}
-:root[data-theme="dark"] .theme-sun{opacity:1;transform:none}
-@media(prefers-reduced-motion:no-preference){.site-theme-toggle[data-theme-interacted] svg{transition:opacity 190ms ease-out,transform 220ms var(--ease-out)}}
 .hd2-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:var(--stroke) solid var(--line-strong);border-radius:var(--r-btn);background:var(--fill);color:var(--on-fill);box-shadow:var(--sh-control);font:700 1rem/1.2 var(--display);letter-spacing:-.01em;text-decoration:none;transition:translate var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out)}
 @media(hover:hover) and (pointer:fine){.hd2-cta:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--shadow-ink)}}
 .hd2-cta:active{transition-duration:90ms;translate:3px 3px;box-shadow:0 0 0 var(--shadow-ink)}
@@ -193,7 +172,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   .hd2-act{display:contents}
   .hd2-cta{order:-1}
   .hd2-nav{order:-2}
-  .site-theme-toggle{margin:0 0 0 auto}
+  .hd2-lang{margin-left:auto}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){
   .hd2-menu{opacity:0;translate:0 -8px;transition:opacity var(--dur-1) ease,translate var(--dur-1) var(--ease-out),overlay var(--dur-1),display var(--dur-1);transition-behavior:allow-discrete}
