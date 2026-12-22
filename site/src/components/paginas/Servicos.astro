@@ -25,7 +25,7 @@ const catalogo = {
     <section class="wrap section">
       <header class="section-intro"><h2>{g.titulo}</h2>{g.nota && <p>{g.nota}</p>}</header>
       <div class="detail-grid tres">
-        {g.itens.map((s) => <article><h3>{s.titulo}</h3><p>{s.texto}</p><ul class="pills" role="list"><li>{s.entrega}</li></ul></article>)}
+        {g.itens.map((s) => <article id={s.id}><h3>{s.titulo}</h3><p>{s.texto}</p><ul class="pills" role="list"><li>{s.entrega}</li></ul></article>)}
       </div>
       <p class="provas"><span>{c.exemplos}</span>{g.provas.map((p) => <a class="quiet" href={p.href}>{p.texto}</a>)}</p>
     </section>
@@ -33,6 +33,6 @@ const catalogo = {
 
   <section class="wrap section" aria-labelledby="t-como">
     <header class="section-intro"><h2 id="t-como">{c.como}</h2></header>
-    <ol class="como-grid tres" role="list">{c.etapas.map((e, i) => <li><span class="como-n" aria-hidden="true">{i + 1}</span><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ol>
+    <ol class="como-grid tres passos" role="list">{c.etapas.map((e) => <li><h3>{e.titulo}</h3><p>{e.texto}</p></li>)}</ol>
   </section>
 </Moldura>

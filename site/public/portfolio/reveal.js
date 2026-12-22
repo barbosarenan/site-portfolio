@@ -1,7 +1,8 @@
 // Entrada suave dos cards que ainda não estão na tela. Sem JS ou com redução de movimento, nada fica escondido.
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  if (calm.matches || !("IntersectionObserver" in window)) return;
+  // No celular os cards são linhas de uma lista: aparecem na hora, sem esperar a rolagem.
+  if (calm.matches || matchMedia("(max-width: 760px)").matches || !("IntersectionObserver" in window)) return;
   const targets = document.querySelectorAll(
     ".work-card, .como-grid > li, .detail-grid > article, .related-grid > li, .bento > article:not(.bento-soft)",
   );

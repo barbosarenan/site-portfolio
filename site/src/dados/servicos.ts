@@ -12,8 +12,8 @@ export const servicos = {
       {
         titulo: "Sites e visibilidade na busca",
         itens: [
-          { titulo: "Criação de site", texto: "Site institucional ou landing page, do conteúdo ao código, com SEO técnico desde o início.", entrega: "Estrutura e site no ar" },
-          { titulo: "Auditoria e otimização de SEO", texto: "Diagnóstico técnico e de conteúdo do seu site, com prioridades definidas e as correções aplicadas.", entrega: "Diagnóstico e correções" },
+          { id: "sites", titulo: "Criação de site", texto: "Site institucional ou landing page, do conteúdo ao código, com SEO técnico desde o início.", entrega: "Estrutura e site no ar" },
+          { id: "seo", titulo: "Auditoria e otimização de SEO", texto: "Diagnóstico técnico e de conteúdo do seu site, com prioridades definidas e as correções aplicadas.", entrega: "Diagnóstico e correções" },
           { titulo: "Presença nas respostas de IA", texto: "Ajustes para o conteúdo ser encontrado e citado por ferramentas de IA: respostas diretas, dados estruturados e links internos.", entrega: "GEO e AEO" },
         ],
         provas: [
@@ -24,7 +24,7 @@ export const servicos = {
       {
         titulo: "Edição de vídeo",
         itens: [
-          { titulo: "Cortes e vídeos verticais", texto: "Shorts, Reels e TikTok, a partir de vídeos longos ou de material bruto.", entrega: "Vertical 9:16" },
+          { id: "video", titulo: "Cortes e vídeos verticais", texto: "Shorts, Reels e TikTok, a partir de vídeos longos ou de material bruto.", entrega: "Vertical 9:16" },
           { titulo: "Vídeos para YouTube", texto: "Edição de vídeos longos: cortes, ritmo, trilha e legendas.", entrega: "Vídeo longo" },
           { titulo: "Institucional e produto", texto: "Apresentação de empresa, demonstração de produto e unboxing.", entrega: "Vídeo de marca" },
         ],
@@ -52,8 +52,8 @@ export const servicos = {
       {
         titulo: "Websites and SEO, GEO and AEO",
         itens: [
-          { titulo: "Website development", texto: "An institutional website or landing page, from content to code, with technical SEO from the start.", entrega: "Structure and live site" },
-          { titulo: "SEO audit and optimization", texto: "Technical and content diagnosis of your website, with clear priorities and the fixes applied.", entrega: "Diagnosis and fixes" },
+          { id: "sites", titulo: "Website development", texto: "An institutional website or landing page, from content to code, with technical SEO from the start.", entrega: "Structure and live site" },
+          { id: "seo", titulo: "SEO audit and optimization", texto: "Technical and content diagnosis of your website, with clear priorities and the fixes applied.", entrega: "Diagnosis and fixes" },
           { titulo: "Presence in AI answers", texto: "Changes that help AI tools find and cite your content: direct answers, structured data and internal links.", entrega: "GEO and AEO" },
         ],
         provas: [
@@ -64,7 +64,7 @@ export const servicos = {
       {
         titulo: "Video editing",
         itens: [
-          { titulo: "Short-form and vertical video", texto: "Shorts, Reels and TikTok, cut from long videos or raw footage.", entrega: "Vertical 9:16" },
+          { id: "video", titulo: "Short-form and vertical video", texto: "Shorts, Reels and TikTok, cut from long videos or raw footage.", entrega: "Vertical 9:16" },
           { titulo: "YouTube videos", texto: "Long-form editing: cuts, pacing, music and captions.", entrega: "Long-form" },
           { titulo: "Company and product videos", texto: "Company presentations, product demos and unboxing videos.", entrega: "Brand video" },
         ],
