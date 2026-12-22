@@ -237,18 +237,13 @@ p { text-wrap: pretty; }
 .obra:hover h3 a { text-decoration-color: var(--cobre); text-decoration-thickness: 2px; }
 .obra-texto { display: grid; gap: .6rem; max-width: 34rem; }
 .obra-tipo { color: var(--tinta-2); font-size: 1rem; }
+/* Três cases na mesma fila. O subgrid mantém títulos, textos e tipos alinhados entre as colunas. */
 @media (min-width: 760px) {
-  .obra:nth-child(1) { grid-column: 1 / 8; }
-  .obra:nth-child(2) { grid-column: 8 / -1; }
-  /* larguras diferentes, mesma altura: topo e títulos ficam na mesma linha */
-  .obra:nth-child(-n + 2) .prancha { aspect-ratio: auto; height: clamp(16rem, 36vw, 33rem); }
-  .obra:nth-child(3) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: var(--vao); align-items: end; }
-  .obra:nth-child(3) .prancha { grid-column: 1 / 10; aspect-ratio: 21 / 10; }
-  .obra:nth-child(3) .obra-texto { grid-column: 10 / -1; }
-}
-@media (min-width: 760px) and (max-width: 1099px) {
-  .obra:nth-child(3) .prancha { grid-column: 1 / 9; }
-  .obra:nth-child(3) .obra-texto { grid-column: 9 / -1; }
+  .obras { row-gap: .6rem; }
+  .obras .obra { grid-column: span 4; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: .6rem; }
+  .obras .prancha { margin-bottom: .65rem; }
+  .obras .obra-texto { display: contents; }
+  .obras .obra h3 { font-size: clamp(1.25rem, .85rem + 1.1vw, 1.875rem); }
 }
 @media (max-width: 759px) {
   .obra { grid-column: 1 / -1; gap: 1rem; }
