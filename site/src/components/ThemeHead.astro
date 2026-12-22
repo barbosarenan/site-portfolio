@@ -1,6 +1,38 @@
-<!-- O site usa só o tema claro, independente da preferência do sistema.
-     Limpa a escolha antiga do botão de tema para ninguém ficar preso no escuro. -->
 <script is:inline>
-  document.documentElement.dataset.theme = "light";
-  try { localStorage.removeItem("rb-portfolio-theme"); } catch {}
+  (() => {
+    const root = document.documentElement;
+    const key = "rb-portfolio-theme";
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    let preferred;
+    try { preferred = localStorage.getItem(key); } catch {}
+    if (preferred !== "light" && preferred !== "dark") preferred = null;
+    const paint = () => {
+      const dark = (preferred ?? (system.matches ? "dark" : "light")) === "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#131D18" : "#E4E1D5");
+      for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+        button.setAttribute("aria-pressed", String(dark));
+        button.title = dark ? button.dataset.lightTitle : button.dataset.darkTitle;
+      }
+    };
+    paint();
+    system.addEventListener("change", paint);
+    addEventListener("storage", event => {
+      if (event.key !== key && event.key !== null) return;
+      preferred = event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
+      paint();
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          button.dataset.themeInteracted = "";
+          preferred = root.dataset.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem(key, preferred); } catch {}
+          paint();
+        });
+      });
+      paint();
+    }, { once: true });
+  })();
 </script>

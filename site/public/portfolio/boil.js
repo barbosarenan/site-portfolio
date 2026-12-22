@@ -7,7 +7,7 @@ const path=(pts,closed,rnd,amp)=>{const q=sub(pts,closed).map(([x,y])=>[x+(rnd()
 const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 const circ=(cx,cy,r)=>Array.from({length:10},(_,i)=>[cx+r*Math.cos(i*Math.PI/5),cy+r*Math.sin(i*Math.PI/5)]);
 const S=[
- {p:rect(40,48,320,236).map(([x,y])=>[x+9,y+9]),c:1,f:'var(--nb-shadow)',s:'none'},
+ {p:rect(40,48,320,236).map(([x,y])=>[x+9,y+9]),c:1,f:'var(--shadow-ink)',s:'none'},
  {p:rect(40,48,320,236),c:1,f:'var(--card)',s:'var(--ink)',w:2.6},
  {p:[[40,80],[360,80]],s:'var(--ink)',w:2.2},
  ...[60,76,92].map(x=>({p:circ(x,64,4),c:1,f:'var(--ink)',s:'none'})),
@@ -17,13 +17,13 @@ const S=[
  {p:[[112,120],[196,120]],s:'var(--muted)',w:2},
  {p:[[66,168],[238,168]],s:'var(--accent)',w:12,o:.85,r:'mark'},
  {p:[[66,168],[238,168]],s:'var(--ink)',w:2.4},
- {p:rect(250,214,140,100).map(([x,y])=>[x+8,y+8]),c:1,f:'var(--nb-shadow)',s:'none',r:'vid'},
- {p:rect(250,214,140,100),c:1,f:'#2A6041',s:'var(--nb-line)',w:2.6,r:'vid'},
+ {p:rect(250,214,140,100).map(([x,y])=>[x+8,y+8]),c:1,f:'var(--shadow-ink)',s:'none',r:'vid'},
+ {p:rect(250,214,140,100),c:1,f:'#2A6041',s:'var(--line-strong)',w:2.6,r:'vid'},
  {p:[[306,238],[306,278],[340,258]],c:1,f:'#F4F1EA',s:'#F4F1EA',w:2,r:'vid play'},
  {p:[[264,298],[376,298]],s:'#9FC3A8',w:2,r:'vid'},
  {p:[[264,298],[376,298]],s:'#D48B60',w:3.4,r:'vid prog'},
  {p:[[240,150],[240,176],[247,170],[253,183],[258,181],[252,168],[261,167]],c:1,f:'var(--page)',s:'var(--ink)',w:2.2,r:'cur'},
- {p:[[384,40],[388,54],[402,58],[388,62],[384,76],[380,62],[366,58],[380,54]],c:1,f:'var(--accent)',s:'var(--nb-line)',w:2,r:'spark'},
+ {p:[[384,40],[388,54],[402,58],[388,62],[384,76],[380,62],[366,58],[380,54]],c:1,f:'var(--accent)',s:'var(--line-strong)',w:2,r:'spark'},
 ];
 const F=[1,2,3].map(k=>{const rnd=R(k*977);return S.map(e=>path(e.p,e.c,rnd,e.w>6?2.4:2.2))});
 const AQ=['mark','spark','spark2','prog'];

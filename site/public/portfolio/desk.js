@@ -23,13 +23,13 @@
       { p: rr(16, 16, w - 40, h - 40, 16), c: 1, f: "url(#desk-wall)", s: "var(--line-strong)", w: 2 },
       { p: [[16, ly], [w - 24, ly]], s: "var(--line-strong)", w: 2 },
     ], 2.4, 60);
-    fr.insertAdjacentHTML("afterbegin", '<defs><linearGradient id="desk-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF4EF"/><stop offset="1" stop-color="#F7F1E8"/></linearGradient></defs>');
+    fr.insertAdjacentHTML("afterbegin", '<defs><linearGradient id="desk-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--wall-1)"/><stop offset="1" stop-color="var(--wall-2)"/></linearGradient></defs>');
   };
   new ResizeObserver(draw).observe(desk);
 
   for (const s of desk.querySelectorAll(".app-fr")) {
     s.setAttribute("viewBox", "0 0 72 72");
-    frames(s, [{ p: rr(5, 7, 62, 62, 16), c: 1, f: "var(--shadow-ink)" }, { p: rr(3, 3, 62, 62, 16), c: 1, f: "#FFFFFF", s: "var(--line-strong)", w: 2.2 }], 2, 18);
+    frames(s, [{ p: rr(5, 7, 62, 62, 16), c: 1, f: "var(--shadow-ink)" }, { p: rr(3, 3, 62, 62, 16), c: 1, f: "var(--tile)", s: "var(--line-strong)", w: 2.2 }], 2, 18);
   }
   const stand = document.getElementById("desk-stand");
   if (stand) frames(stand, [{ p: [[96, 0], [144, 0], [150, 40], [90, 40]], c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.4 }, { p: rr(40, 38, 160, 18, 9), c: 1, f: "var(--card)", s: "var(--line-strong)", w: 2.4 }], 2, 30);

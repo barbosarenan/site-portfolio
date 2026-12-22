@@ -1,4 +1,5 @@
 ---
+import ThemeButton from "./ThemeButton.astro";
 import logo from "../marca/logo.svg?raw";
 const { idioma, alternative, current } = Astro.props;
 const en = idioma === "en";
@@ -16,6 +17,7 @@ const switchLabel = en ? "ler esta página em português" : "view this page in E
       <a href={current === "services" ? Astro.url.pathname : home + "#servicos"} aria-current={current === "services" ? "page" : undefined}>{en ? "Services" : "Serviços"}</a>
       <a href={about} aria-current={current === "career" ? "page" : undefined}>{en ? "About" : "Sobre"}</a>
     </nav>
+    <ThemeButton idioma={idioma} />
     <div class="hd2-act">
       <a href={alternative} class="hd2-lang" hreflang={nextLang} lang={nextLang}>{en ? "PT" : "EN"}<span class="sr-only">: {switchLabel}</span></a>
       <a href="#contato" class="hd2-cta">{en ? "Contact" : "Contato"}</a>

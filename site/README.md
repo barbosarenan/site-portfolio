@@ -24,7 +24,7 @@ npm run preview
 
 ~~~
 site/
-  public/portfolio/       sistema visual (portfolio.css, tokens no topo), ilustrações e scripts
+  public/portfolio/       sistema visual (portfolio.css, tokens dos temas claro e escuro no topo), ilustrações e scripts
   src/
     portfolio/            conteúdo da home, sobre e cases, PT e EN
     marca/logo.svg       logo do cabeçalho; o favicon fica em public/favicon.svg e favicon.ico
