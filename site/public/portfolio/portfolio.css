@@ -458,11 +458,13 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
 .tl3 li{position:relative;display:grid;align-content:start;gap:4px}
 .tl3-dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);margin-bottom:12px}
 .tl3-dot path{fill:var(--card);stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tl3-now .tl3-dot{width:44px;height:44px;margin:-8px 0 4px -8px;overflow:visible}
-.tl3-now .tl3-dot path{fill:none;stroke-width:1.3}
-.tl3-base{fill:#F0D3BE}
-.tl3-wash{fill:#D48B60;opacity:.92}
-.tl3-wash2{fill:#E9B48F;opacity:.65}
+/* "Hoje": mancha de aquarela que muda de forma, centrada no mesmo ponto das outras bolinhas */
+.tl3-now .tl3-dot{width:64px;height:64px;margin:-18px 0 -6px -18px;overflow:visible}
+.tl3-now .tinta path{stroke:none}
+.tl3-now .tinta .tinta-base{fill:#EE9A5B;stroke:#BF4E1C;stroke-width:1.6;stroke-opacity:.75}
+.tl3-now .tinta .tinta-a{fill:#E0692A;fill-opacity:.85}
+.tl3-now .tinta .tinta-b{fill:#B23E14;fill-opacity:.65}
+.tl3-now .tinta .tinta-c{fill:#FFCB73;fill-opacity:.9}
 .tl3-line,.tl3-arrow{position:absolute;pointer-events:none;overflow:visible}
 .tl3-line path,.tl3-arrow path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .tl3-ghost,.tl3-v{display:none}
@@ -477,7 +479,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.025em}
   .tl3{overflow:hidden}
   .tl3 ol{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:calc(var(--dot) + 16px)}
   .tl3-dot{position:absolute;left:calc(-1 * (var(--dot) + 16px));top:-2px;margin:0}
-  .tl3-now .tl3-dot{left:calc(-1 * (var(--dot) + 16px) - 8px);top:-10px;margin:0}
+  .tl3-now .tl3-dot{width:56px;height:56px;left:calc(-1 * (var(--dot) + 16px) - 14px);top:-16px;margin:0}
   .tl3-h,.tl3-arrow{display:none}
   .tl3 li:not(:last-child)::after{content:"";position:absolute;left:calc(-1 * (var(--dot) + 16px) + var(--dot)/2 - 2px);top:calc(var(--dot) - 4px);bottom:-24px;width:4px;background:var(--ink);
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='60'%3E%3Cpath d='M2 0c-.8 10 .9 20 0 30s.8 20 0 30' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y;
