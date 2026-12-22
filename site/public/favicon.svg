@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>RB · Renan Barbosa</title>
+  <title>Renan Barbosa</title>
   <rect width="64" height="64" rx="12" fill="#2A6041"/>
-  <g fill="none" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M11 45V19h9c9 0 9 13 0 13h-9m9 0 8 13"/>
-    <path d="M36 45V19h9c9 0 9 13 0 13h-9m9 0h1c10 0 10 13 0 13H36"/>
-  </g>
+  <path fill="#F4F1EA" d="M16 12H28V17.5C31.2 13.8 35.6 12 41 12C44.4 12 47.4 12.7 50 14L45.5 25C43.6 24.3 41.8 24 40 24C32.8 24 28 28.6 28 36.5V52H16Z"/>
 </svg>

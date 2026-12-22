@@ -1,4 +1,5 @@
 ---
+import logo from "../marca/logo.svg?raw";
 const { idioma, alternative, current } = Astro.props;
 const en = idioma === "en";
 const home = en ? "/en/" : "/";
@@ -9,11 +10,11 @@ const switchLabel = en ? "ler esta página em português" : "view this page in E
 <a class="skip" href="#conteudo">{en ? "Skip to content" : "Pular para o conteúdo"}</a>
 <header class="hd2">
   <div class="wrap hd2-in">
-    <a href={home} class="hd2-name" aria-label={en ? "Renan Barbosa, home" : "Renan Barbosa, início"}>renan<span class="hd2-sl" aria-hidden="true">/</span>barbosa</a>
+    <a href={home} class="hd2-name" aria-label={en ? "Renan Barbosa, home" : "Renan Barbosa, início"}><Fragment set:html={logo} /><span>Renan Barbosa</span></a>
     <nav class="hd2-nav" aria-label={en ? "Main navigation" : "Navegação principal"}>
       <a href={current === "projects" ? Astro.url.pathname : home + "#trabalhos"} aria-current={current === "projects" ? "page" : undefined}>{en ? "Work" : "Trabalhos"}</a>
       <a href={current === "services" ? Astro.url.pathname : home + "#servicos"} aria-current={current === "services" ? "page" : undefined}>{en ? "Services" : "Serviços"}</a>
-      <a href={about} aria-current={current === "career" ? "page" : undefined}>{en ? "About" : "Trajetória"}</a>
+      <a href={about} aria-current={current === "career" ? "page" : undefined}>{en ? "About" : "Sobre"}</a>
     </nav>
     <div class="hd2-act">
       <a href={alternative} class="hd2-lang" hreflang={nextLang} lang={nextLang}>{en ? "PT" : "EN"}<span class="sr-only">: {switchLabel}</span></a>

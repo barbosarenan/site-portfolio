@@ -1,4 +1,4 @@
-// Trajetória: "área de trabalho" desenhada à mão, no mesmo traço tremido da home.
+// Sobre: "área de trabalho" desenhada à mão, no mesmo traço tremido da home.
 (() => {
   const desk = document.getElementById("desk");
   if (!desk) return;

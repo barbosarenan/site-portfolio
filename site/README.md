@@ -26,7 +26,8 @@ npm run preview
 site/
   public/portfolio/       sistema visual (portfolio.css, tokens no topo), ilustrações e scripts
   src/
-    portfolio/            conteúdo da home, trajetória e cases, PT e EN
+    portfolio/            conteúdo da home, sobre e cases, PT e EN
+    marca/logo.svg       logo do cabeçalho; o favicon fica em public/favicon.svg e favicon.ico
     components/           PortfolioView (essas páginas), Moldura (Projetos, Serviços, 404), cabeçalho e rodapé
     components/paginas/   Projetos e Serviços, PT e EN (recebe idioma)
     dados/perfil.ts       conteúdo profissional centralizado

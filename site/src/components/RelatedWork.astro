@@ -23,9 +23,9 @@ const work = {
 const related = (Object.keys(work) as (keyof typeof work)[]).filter(key => key !== current);
 ---
 <nav class="wrap related" aria-labelledby="mais-cases">
-  <div class="related-head">
+  <div class="section-intro com-link">
     <h2 id="mais-cases">{en ? "Other work" : "Outros trabalhos"}</h2>
-    <a class="related-index" href={en ? "/en/projects/" : "/projetos/"}>{en ? "All projects" : "Ver todos os projetos"} <span aria-hidden="true">↗</span></a>
+    <a class="quiet" href={en ? "/en/projects/" : "/projetos/"}>{en ? "All projects" : "Ver todos os projetos"}</a>
   </div>
   <ul class="related-grid" role="list">
     {related.map(key => (

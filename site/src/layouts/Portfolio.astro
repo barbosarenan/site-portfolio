@@ -165,15 +165,15 @@ const ano = new Date().getFullYear();
     )}
     {tipo === "article" && <meta property="article:author" content={new URL(idioma === "en" ? "/en/about/" : "/sobre/", site).href} />}
 
-    <link rel="icon" href="/favicon-rb.png" type="image/png" sizes="64x64" />
-    <link rel="icon" href="/favicon.svg?v=rb" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=r" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=r" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(grafo)} />
     <!-- Vercel Web Analytics: sem cookies; o script é servido pela própria Vercel depois que a análise é ativada no projeto. -->
     <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script is:inline defer src="/_vercel/insights/script.js"></script>
-    <link rel="stylesheet" href="/portfolio/portfolio.css?v=12" />
+    <link rel="stylesheet" href="/portfolio/portfolio.css?v=13" />
   </head>
 
   <body>

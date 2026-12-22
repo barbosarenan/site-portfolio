@@ -29,7 +29,7 @@ const lista = {
 };
 ---
 <Moldura atual="projects" idioma={idioma} titulo={c.titulo} descricao={c.descricao} tipoPagina="CollectionPage" tituloCurto={c.curto} schema={en ? [lista] : [siteInstitucionalSchema, artigosSeoSchema, lista]} contato={c.contato}>
-  <header class="wrap abre"><h1>{c.h1}</h1><p>{c.abertura}</p></header>
+  <header class="wrap case-hero abre"><h1>{c.h1}</h1><p>{c.abertura}</p></header>
   <section class="wrap section" aria-labelledby="t-cases">
     <header class="section-intro"><h2 id="t-cases">{c.cases}</h2></header>
     <Fragment set:html={en ? trabalhosEn : trabalhosPt} />
